@@ -19,8 +19,6 @@ RUN dnf install -y https://extras.getpagespeed.com/release-latest.rpm \
                    rpm-sign autoconf automake binutils bison \
                    flex make patch pkgconfig redhat-rpm-config \
                    rpm-build gperftools gperftools-devel ncurses-compat-libs
-
-# Egle dependences
 RUN dnf install -y llvm graphviz lld clang python3 gcc-gfortran \
                    glibc-devel python3-pip svn openssl openssl-devel \
                    boost boost-devel llvm-devel java-11-openjdk-devel \
@@ -49,6 +47,12 @@ RUN cd /dkrPkgs \
     && cd Python-3.8*/ \
     && ./configure --enable-optimizations --prefix=/usr/local \
     && make install
+# Install SystemVerilog formatter
+RUN mkdir -p /srcPkgs \
+    && cd /srcPkgs \
+    && wget https://github.com/chipsalliance/verible/releases/download/v0.0-2985-g1cb5eb21/verible-v0.0-2985-g1cb5eb21-CentOS-7.9.2009-Core-x86_64.tar.gz \
+    && mkdir -p verible \
+    && tar xzvf verible-*-x86_64.tar.gz -C verible --strip-components 1
 
 # Append any packages you need here
 # RUN yum install -y ...
@@ -65,15 +69,17 @@ RUN useradd -r -g $GID -u $UID -m -d /home/dev-user -s /sbin/nologin -c "User" d
 RUN echo "dev-user     ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
 USER dev-user
 
-# Install Rust and Egg
-RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+# Install Python formatter
+ENV PATH="${PATH}:/home/dev-user/.local/bin"
+RUN pip3 install --user --upgrade pip \
+    && pip3 install yapf colorlog 
 
 # Add environment variables
 ENV vhls $VHLS_PATH
 RUN printf "\
 \nsource ${vhls}/Vitis_HLS/2020.2/settings64.sh \
 \nexport LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:\$LIBRARY_PATH \
-\nexport PATH=/workspace/bin:/home/dev-user/.local/bin:/workspace/llvm/build/bin:\$PATH \
+\nexport PATH=/workspace/bin:/home/dev-user/.local/bin:/workspace/llvm/build/bin:/srcPkgs/verible/bin:\$PATH \
 \n# Thread setup \
 \nexport nproc=\$(grep -c ^processor /proc/cpuinfo) \
 \n# Terminal color... \
@@ -91,7 +97,6 @@ RUN printf "\
 \nautocmd BufWritePost *.cc  silent! !clang-format -i <afile> \
 \nautocmd BufWritePost *.py  silent! !yapf -i <afile> \
 \nautocmd BufWritePost *.sv  silent! !verible-verilog-format --inplace <afile> \
-\nautocmd BufWritePost *.rs  silent! !rustfmt <afile> \
 \nautocmd BufWritePost *.v  silent! !verible-verilog-format --inplace <afile> \
 \nautocmd BufWritePost * redraw! \
 \n" >> /home/dev-user/.vimrc
