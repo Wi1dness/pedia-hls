@@ -25,8 +25,7 @@ RUN dnf install -y llvm graphviz lld clang python3 gcc-gfortran \
                    scala parallel \
     && dnf --enablerepo=powertools install -y \
                    doxygen graphviz-devel glibc-static libstdc++-static
-RUN dnf install -y llvm clang gmp-devel pcre-devel \
-                   openssl openssl-devel llvm-devel
+RUN dnf install -y gmp-devel pcre-devel
 RUN dnf --enablerepo=powertools install texinfo -y
 
 # Build the following packages from source:
@@ -95,7 +94,7 @@ RUN printf "\
 \nautocmd BufWritePost *.h   silent! !clang-format -i <afile> \
 \nautocmd BufWritePost *.hpp silent! !clang-format -i <afile> \
 \nautocmd BufWritePost *.cc  silent! !clang-format -i <afile> \
-\nautocmd BufWritePost *.py  silent! !yapf -i <afile> \
+\nautocmd BufWritePost *.py  silent! !python3 -m black -i <afile> \
 \nautocmd BufWritePost *.sv  silent! !verible-verilog-format --inplace <afile> \
 \nautocmd BufWritePost *.v  silent! !verible-verilog-format --inplace <afile> \
 \nautocmd BufWritePost * redraw! \
