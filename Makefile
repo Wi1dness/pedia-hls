@@ -10,6 +10,11 @@ build-docker:
 shell: build-docker
 	docker run -it --hostname pedia-centos8 -u $(user) -v $(vhls):$(vhls) -v $(shell pwd):/workspace pedia-centos8:latest /bin/bash
 
+# Enter Docker container
+build:
+	bash scripts/build-llvm.sh	
+	bash scripts/build-hls-extract.sh	
+
 # Sync and update submodules
 sync:
 	git submodule sync
