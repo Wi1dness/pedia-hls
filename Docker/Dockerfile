@@ -78,7 +78,7 @@ ENV vhls $VHLS_PATH
 RUN printf "\
 \nsource ${vhls}/Vitis_HLS/2020.2/settings64.sh \
 \nexport LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:\$LIBRARY_PATH \
-\nexport PATH=/workspace/bin:/home/dev-user/.local/bin:/workspace/llvm/build/bin:/srcPkgs/verible/bin:\$PATH \
+\nexport PATH=/dkrPkgs/cmake-3.20.3/bin:/workspace/tools:/home/dev-user/.local/bin:/workspace/llvm/build/bin:/srcPkgs/verible/bin:\$PATH \
 \n# Thread setup \
 \nexport nproc=\$(grep -c ^processor /proc/cpuinfo) \
 \n# Terminal color... \
@@ -94,7 +94,7 @@ RUN printf "\
 \nautocmd BufWritePost *.h   silent! !clang-format -i <afile> \
 \nautocmd BufWritePost *.hpp silent! !clang-format -i <afile> \
 \nautocmd BufWritePost *.cc  silent! !clang-format -i <afile> \
-\nautocmd BufWritePost *.py  silent! !python3 -m black -i <afile> \
+\nautocmd BufWritePost *.py  silent! !yapf -i <afile> \
 \nautocmd BufWritePost *.sv  silent! !verible-verilog-format --inplace <afile> \
 \nautocmd BufWritePost *.v  silent! !verible-verilog-format --inplace <afile> \
 \nautocmd BufWritePost * redraw! \

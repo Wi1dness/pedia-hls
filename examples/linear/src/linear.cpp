@@ -1,6 +1,5 @@
 // =====================================
-//     Mase HLS Hardware
-//     Model: seq_blocks_0
+//     Linear layer
 // =====================================
 #include <algorithm>
 #include <ap_axi_sdata.h>
@@ -11,10 +10,11 @@
 #include <math.h>
 #include <stdint.h>
 #include <string.h>
+
 using namespace std;
 
 void linear(float bias[100], float data_in[1][3072], float weight[100][3072],
-                  float data_out[1][100]) {
+            float data_out[1][100]) {
   float v4 = 0.000000;
   float v5[3072][100];
   float v6;
@@ -70,4 +70,15 @@ b0:
       data_out[weight4][weight5] = data_in6;
     }
   }
+}
+
+int main() {
+  float bias[100];
+  float data_in[1][3072];
+  float weight[100][3072];
+  float data_out[1][100];
+
+  linear(bias, data_in, weight, data_out);
+
+  return 0;
 }
