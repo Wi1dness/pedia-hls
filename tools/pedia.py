@@ -7,6 +7,46 @@ import sys, os, time, logging, colorlog, glob, subprocess, multiprocessing, shut
 from multiprocessing import Process, Queue
 
 
+class HLSConfig:
+
+    def __init__(bitwidth=32, dimension=None, interface=None, is_input=True):
+        self.bitwidth = bitwidth
+        self.dimension = dimension
+        self.interface = interface
+        self.is_input = is_input
+
+
+def getTopConfig(top):
+    # Parse output from HLS pass
+    # hls_config = []
+    # len(hls_config) == top.arg_count()
+    data_in = HLSConfig(bitwidth=32,
+                        dimension=(100, ),
+                        interface="handshake",
+                        is_input=True)
+    hls_config.append(data_in)
+    weight = HLSConfig(bitwidth=32,
+                       dimension=(100, ),
+                       interface="handshake",
+                       is_input=True)
+    hls_config.append(weight)
+    data_out = HLSConfig(bitwidth=32,
+                         dimension=(100, ),
+                         interface="handshake",
+                         is_input=False)
+    hls_config.append(data_out)
+    bias = HLSConfig(bitwidth=32,
+                     dimension=(100, ),
+                     interface="handshake",
+                     is_input=True)
+    hls_config.append(bias)
+    return hls_conifg
+
+
+top = "linear"
+hls_config = getTopConfig(top)
+
+
 # ---------- logger --------------
 def _get_logger(name: str,
                 logFile: str = "",
@@ -104,7 +144,8 @@ class Pedia:
         cmd = ["vitis_hls", "vhls.tcl"]
         result = self.execute(cmd, log_output=self.debug, cwd=cwd)
         if result:
-            self.report(f"Command failed {result}: {subprocess.list2cmdline(cmd)}")
+            self.report(
+                f"Command failed {result}: {subprocess.list2cmdline(cmd)}")
 
         # Extract the interface information for the HLS design
         llvm_in = os.path.join(cwd, top, "solution1", ".autopilot", "db",
@@ -118,7 +159,8 @@ class Pedia:
         ]
         result = self.execute(cmd, log_output=self.debug, cwd=cwd)
         if result:
-            self.report(f"Command failed {result}: {subprocess.list2cmdline(cmd)}")
+            self.report(
+                f"Command failed {result}: {subprocess.list2cmdline(cmd)}")
 
         # TODO: Run test bench space exploration
 
