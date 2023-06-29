@@ -6,6 +6,7 @@ module lfsr # (
 ) (
   input  clk,
   input  reset,
+  input  [LFSR_LENGTH-1:0] threshold,
   output block
 );
   // tap coefs for lfsr lengthing from 32 downto 1
@@ -69,6 +70,6 @@ module lfsr # (
     end
   end
 
-  assign block = seq_curr[LFSR_LENGTH];
+  assign block = seq_curr >= threshold;
 
 endmodule
