@@ -62,8 +62,8 @@ module checker # (
 
   assign wr_valid = dut_valid;
   assign dut_ready = wr_ready;
-  assign ref_ready = ref_valid & ret_valid;
-  assign ret_ready = ref_valid & ret_valid;
+  assign ref_ready = !ref_valid | ret_valid;
+  assign ret_ready = !ret_valid | ref_valid;
   assign ref_hs = ref_valid & ref_ready;
   assign ret_hs = ret_valid & ret_ready;
 
