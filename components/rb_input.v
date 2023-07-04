@@ -1,12 +1,11 @@
 module rb # (
   parameter LFSR_LENGTH = 16,
-  parameter LFSR_SEED   = 16'hFFFF,
-  parameter THRESHOLD   = 16'h8000,
   parameter DATA_WIDTH  = 64
 ) (
   input clk,
   input reset,
 
+  input  [LFSR_LENGTH:1] lfsr_seed,
   input  [LFSR_LENGTH-1:0] threshold,
 
   // input port
@@ -23,11 +22,11 @@ module rb # (
   wire block;
 
   lfsr # (
-    .LFSR_LENGTH    (LFSR_LENGTH    ),
-    .LFSR_SEED      (LFSR_SEED      )
+    .LFSR_LENGTH    (LFSR_LENGTH    )
   ) lfsr_inst (
     .clk            (clk            ),
     .reset          (reset          ),
+    .lfsr_seed      (lfsr_seed      ),
     .threshold      (threshold      ),
     .block          (block          )
   );

@@ -2,11 +2,11 @@ module lfsr # (
   // length from 2 to 32 is available
   parameter LFSR_LENGTH = 32,
   // use non-zero seed to avoid startup lockup
-  parameter [LFSR_LENGTH:1] LFSR_SEED = 32'hFFFFFFFF
+  parameter [LFSR_LENGTH:1] LFSR_SEED = 32'hFFFFFFFF,
+  parameter THRESHOLD = 32'h80000000
 ) (
   input  clk,
   input  reset,
-  input  [LFSR_LENGTH-1:0] threshold,
   output block
 );
   // tap coefs for lfsr lengthing from 32 downto 1
@@ -70,6 +70,6 @@ module lfsr # (
     end
   end
 
-  assign block = seq_curr >= threshold;
+  assign block = seq_curr >= THRESHOLD;
 
 endmodule
