@@ -1,11 +1,15 @@
 module lfsr # (
+  parameter RB_ID = 0,
+  parameter ID_WIDTH = 2,
   // length from 2 to 32 is available
   parameter LFSR_LENGTH = 32
 ) (
   input  clk,
   input  reset,
-  input  [LFSR_LENGTH:1] lfsr_seed,
-  input  [LFSR_LENGTH-1:0] threshold,
+  input  start,
+  input  param_valid,
+  output param_ready,
+  input  [LFSR_LENGTH+ID_WIDTH-1:0] param_data,
   output block
 );
   // tap coefs for lfsr lengthing from 32 downto 1
@@ -44,8 +48,28 @@ module lfsr # (
     32'b00000000_00000000_00000000_00000001   //  1
   };
 
+  wire param_hs = param_valid & param_ready & (param_data[ID_WIDTH-1:0] == RB_ID);
   reg [1:LFSR_LENGTH] seq_curr;
   reg [1:LFSR_LENGTH] seq_next;
+
+  reg [LFSR_LENGTH:1] lfsr_seed;
+  reg [LFSR_LENGTH-1:0] threshold;
+
+  reg seed_threshold_flag;
+
+  always @(posedge clk) begin
+    if (param_hs) begin
+      seed_threshold_flag <= ~seed_threshold_flag;
+      lfsr_seed <= seed_threshold_flag ? param_data[LFSR_LENGTH+ID_WIDTH-1:ID_WIDTH] : lfsr_seed;
+      threshold <= ~seed_threshold_flag ? param_data[LFSR_LENGTH+ID_WIDTH-1:ID_WIDTH] : threshold;
+    end
+
+    if (reset) begin
+      seed_threshold_flag <= 1'b1;
+      lfsr_seed <= 0;
+      threshold <= 0;
+    end
+  end
 
   always @(*) begin : seq_next_gen
     integer i;
@@ -59,8 +83,10 @@ module lfsr # (
   end
 
   always @(posedge clk) begin
-    seq_curr <= seq_next;
-    
+    seq_curr <= lfsr_seed;
+    if (start)
+      seq_curr <= seq_next;
+
     if (reset) begin : reverse_seed_bit_order
       integer i;
       for (i=1; i<=LFSR_LENGTH; i=i+1) begin
@@ -70,5 +96,6 @@ module lfsr # (
   end
 
   assign block = seq_curr >= threshold;
+  assign param_ready = 1'b1;
 
 endmodule

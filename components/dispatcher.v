@@ -1,5 +1,5 @@
 module dispatcher # (
-  /* place holder for sw params */
+/* place holder for gen param */
 ) (
   input clk,
   input rst,
@@ -54,27 +54,30 @@ module dispatcher # (
   input  [AXI_ID_WIDTH-1:0] bid,
   input  [AXI_RESP_WIDTH-1:0] bresp,
 
-  /* place holder for sw ports*/
-  output [NUM_VAR-1:0] fork_valid,
-  input  [NUM_VAR-1:0] fork_ready
+/* place holder for gen port */
+  output test_start
 );
 
-  localparam IDX_WIDTH = $clog2(NUM_VAR);
+/* place holder for gen localparam */
+  localparam START_CNT_WIDTH = $clog2(START_TRIGGER);
+
   wire raddr_hs, rdata_hs;
   wire unpack;
   wire end_of_fetch;
-  wire [NUM_VAR-1:0] fork_hs;
-  wire [NUM_VAR-1:0] port_empty;
+  wire [NUM_PORT-1:0] fork_valid, fork_ready;
+  wire [NUM_PORT-1:0] fork_hs;
+  wire [NUM_PORT-1:0] port_empty;
   reg  [AXI_ADDR_WIDTH-1:0] raddr;
+  reg  [START_CNT_WIDTH-1:0] start_cnt;
 
-  /* place holder for sw sig defs */
+/* place holder for gen def */
 
   // read request channel
   assign arvalid  = ~end_of_fetch;
   assign arid     = 0;
   assign araddr   = raddr;
   assign arlen    = 8'd255; // 256 transfer
-  assign arsize   = 3'b111; // 128 bits
+  assign arsize   = 3'b100; // 128 bits
   assign arburst  = 2'b01;  // incr
   assign arlock   = 0;
   assign arcache  = 0;
@@ -85,7 +88,7 @@ module dispatcher # (
   assign raddr_hs = arvalid & arready;
 
   always @(posedge clk) begin
-      raddr <= rdata_hs ? raddr + 16 : raddr;
+      raddr <= raddr_hs ? raddr + 16*256 : raddr;
     if (rst)
       raddr <= DDR_BASE;
   end
@@ -110,7 +113,7 @@ module dispatcher # (
 
   assign bready   = 0;
 
-  /* place holder for sw logic */
+/* place holder for gen logic */
 
   always @(posedge clk) begin
     if (rdata_hs)
@@ -119,11 +122,32 @@ module dispatcher # (
       packed_data <= 0;
   end
 
+  always @(posedge clk) begin
+      if (rdata_hs)
+        transfer_cnt <= unpack ? TRANSFER_CNT_MAX-1 : transfer_cnt-1;
+      else
+        transfer_cnt <= &(fork_hs | port_empty) ? TRANSFER_CNT_MAX : transfer_cnt;
+      if (rst)
+        transfer_cnt <= TRANSFER_CNT_MAX;
+  end
+
+  always @(posedge clk) begin
+    if (start_cnt == START_TRIGGER)
+      start_cnt <= start_cnt;
+    else if (&(fork_hs | port_empty))
+      start_cnt <= start_cnt + 1;
+
+    if (rst) begin
+      start_cnt <= 0;
+    end
+  end
+
+  assign test_start = (start_cnt == START_TRIGGER);
   assign end_of_fetch = &port_empty;
   assign rdata_hs = rvalid & rready;
   assign unpack = (transfer_cnt == 0);
-  assign fork_valid = {NUM_VAR{unpack}} & ~port_empty;
-  assign fork_hs = fork_valid & {NUM_VAR{&fork_ready}};
-  assign rready = &fork_ready & unpack | ~unpack;
+  assign fork_valid = {NUM_PORT{unpack & (&(fork_ready | port_empty))}} & ~port_empty;
+  assign fork_hs = fork_valid & fork_ready;
+  assign rready = &(fork_ready | port_empty) & unpack | ~unpack;
 
 endmodule
