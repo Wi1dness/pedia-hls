@@ -64,11 +64,12 @@ module dispatcher # (
   wire raddr_hs, rdata_hs;
   wire unpack;
   wire end_of_fetch;
+  wire [NUM_PORT-1:0] map_valid, map_ready, map_hs;
   wire [NUM_PORT-1:0] fork_valid, fork_ready;
-  wire [NUM_PORT-1:0] fork_hs;
   wire [NUM_PORT-1:0] port_empty;
   reg  [AXI_ADDR_WIDTH-1:0] raddr;
   reg  [START_CNT_WIDTH-1:0] start_cnt;
+  reg  [1:0] start_delay;
 
 /* place holder for gen def */
 
@@ -113,6 +114,8 @@ module dispatcher # (
 
   assign bready   = 0;
 
+/* place holder for gen inst */
+
 /* place holder for gen logic */
 
   always @(posedge clk) begin
@@ -126,7 +129,7 @@ module dispatcher # (
       if (rdata_hs)
         transfer_cnt <= unpack ? TRANSFER_CNT_MAX-1 : transfer_cnt-1;
       else
-        transfer_cnt <= &(fork_hs | port_empty) ? TRANSFER_CNT_MAX : transfer_cnt;
+        transfer_cnt <= &(map_hs | port_empty) ? TRANSFER_CNT_MAX : transfer_cnt;
       if (rst)
         transfer_cnt <= TRANSFER_CNT_MAX;
   end
@@ -134,7 +137,7 @@ module dispatcher # (
   always @(posedge clk) begin
     if (start_cnt == START_TRIGGER)
       start_cnt <= start_cnt;
-    else if (&(fork_hs | port_empty))
+    else if (&(map_hs | port_empty))
       start_cnt <= start_cnt + 1;
 
     if (rst) begin
@@ -142,12 +145,17 @@ module dispatcher # (
     end
   end
 
-  assign test_start = (start_cnt == START_TRIGGER);
+  always @(posedge clk) begin
+    start_delay <= {start_delay[0], (start_cnt == START_TRIGGER)};
+    if (rst)
+      start_delay <= 0;
+  end
+
+  assign test_start = start_delay[1];
   assign end_of_fetch = &port_empty;
   assign rdata_hs = rvalid & rready;
   assign unpack = (transfer_cnt == 0);
-  assign fork_valid = {NUM_PORT{unpack & (&(fork_ready | port_empty))}} & ~port_empty;
-  assign fork_hs = fork_valid & fork_ready;
-  assign rready = &(fork_ready | port_empty) & unpack | ~unpack;
-
+  assign map_valid = {NUM_PORT{unpack & (&(map_ready | port_empty))}} & ~port_empty;
+  assign map_hs = map_valid & map_ready;
+  assign rready = &(map_ready | port_empty) & unpack | ~unpack;
 endmodule

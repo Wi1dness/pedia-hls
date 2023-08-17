@@ -109,7 +109,7 @@ def getPortMapping(parallelism, ports):
 
     return portwidth, portmap
 
-def dispatcherEmit(parallelism, start_trigger, ports, bus=AXIConfig()):
+def dispatcherEmit(parallelism, start_trigger, ports, bus=AXIConfig(), flag_width=1):
     start_trigger += parallelism * 2
     for port in ports:
         port.size += parallelism * 2
@@ -148,12 +148,15 @@ def dispatcherEmit(parallelism, start_trigger, ports, bus=AXIConfig()):
         "  output [{paral}-1:0] {name}_param_valid,\n"
         "  input  [{paral}-1:0] {name}_sti_ready,\n"
         "  input  [{paral}-1:0] {name}_param_ready,\n"
-        "  output [{portwidth}-{flag_bit}-1:0] {name}_sti,\n"
-        "  output [{portwidth}-{flag_bit}-1:0] {name}_param,\n"
+        "  output [{portwidth}-{flag_bit}-1:0] {name}_data,\n"
     )
     port_gen = ""
 
-    def_fmt = "  reg  [{size_bits}-1:0] {name}_cnt;\n"
+    def_fmt = (
+        "  reg  [{size_bits}-1:0] {name}_cnt;\n"
+        "  wire [{portwidth}-1:0] map_{name}_data;\n"
+        "  wire [{portwidth}-1:0] fork_{name}_data;\n"
+    )
     def_gen = (
         "  reg  [{}-1:0] transfer_cnt;\n"
         "  reg  [{}-1:0] packed_data;\n\n"
@@ -161,28 +164,50 @@ def dispatcherEmit(parallelism, start_trigger, ports, bus=AXIConfig()):
 
     logic_fmt = (
         "  always @(posedge clk) begin\n"
-        "    {name}_cnt <= fork_hs[{index}] ? {name}_cnt-1 : {name}_cnt;\n"
+        "    {name}_cnt <= map_hs[{index}] ? {name}_cnt-1 : {name}_cnt;\n"
         "    if (rst)\n"
         "      {name}_cnt <= {size};\n"
         "  end\n\n"
-        "  assign {name}_sti_valid = {{PARALLELISM{{fork_valid[{index}] & ~packed_data[{lbit}] & (&{name}_sti_ready)}}}};\n"
-        "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & packed_data[{lbit}] & (&{name}_param_ready)}}}};\n"
-        "  assign {name}_sti = packed_data[{hbit}:{lbit}+1];\n"
-        "  assign {name}_param = packed_data[{hbit}:{lbit}+1];\n\n"
+        "  assign {name}_sti_valid = {{PARALLELISM{{fork_valid[{index}] & ~fork_{name}_data[0]}}}};\n"
+        "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & fork_{name}_data[0]}}}};\n"
+        "  assign {name}_data = fork_{name}_data[{portwidth}-1:{flag_width}];\n"
+        "  assign map_{name}_data = packed_data[{hbit}:{lbit}];\n\n"
     )
     logic_gen = ""
 
     fork_ready_expr = []
-    for i in range(portnum):
-        port = ports[i]
-        port_gen += port_fmt.format(name=port.name, portwidth=portwidth[i], paral=parallelism, flag_bit=1)
-        def_gen += def_fmt.format(size_bits=port.size.bit_length(), name=port.name)
-        logic_gen += logic_fmt.format(name=port.name, index=i, size=port.size, hbit=portmap[i][-1], lbit=portmap[i][0])
-        fork_ready_expr.append("packed_data[{lbit}] ? &{name}_param_ready : &{name}_sti_ready".format(lbit=portmap[i][0], name=port.name))
+    for i, port in enumerate(ports):
+        port_gen += port_fmt.format(name=port.name, portwidth=portwidth[i], paral=parallelism, flag_bit=flag_width)
+        def_gen += def_fmt.format(size_bits=port.size.bit_length(), name=port.name, portwidth=portwidth[i])
+        logic_gen += logic_fmt.format(name=port.name, index=i, size=port.size, hbit=portmap[i][-1], lbit=portmap[i][0], portwidth=portwidth[i], flag_width=flag_width)
+        fork_ready_expr.append("&{name}_param_ready | &{name}_sti_ready".format(lbit=portmap[i][0], name=port.name))
 
     empty_check_expr = ["{}_cnt == 0".format(port.name) for port in ports]
-    logic_gen += "assign port_empty = {{{}}};\n".format(functools.reduce(lambda x, y: x+", "+y, empty_check_expr[::-1]))
-    logic_gen += "assign fork_ready = {{{}}};\n".format(functools.reduce(lambda x, y: x+", "+y, fork_ready_expr[::-1]))
+    logic_gen += "  assign port_empty = {{{}}};\n".format(functools.reduce(lambda x, y: x+", "+y, empty_check_expr[::-1]))
+    logic_gen += "  assign fork_ready = {{{}}};\n".format(functools.reduce(lambda x, y: x+", "+y, fork_ready_expr[::-1]))
+
+    inst_gen = ""
+    pipe = VerilogComponent(
+        name="pipe",
+        template=(
+          "pipe # (\n"
+          "  .DW   ({2})\n"
+          ") pipe_{0}_inst (\n"
+          "  .clk    (clk),\n"
+          "  .rst    (rst),\n\n"
+
+          "  .i_valid  (map_valid[{1}]),\n"
+          "  .i_ready  (map_ready[{1}]),\n"
+          "  .i_data   (map_{0}_data),\n\n"
+
+          "  .o_valid  (fork_valid[{1}]),\n"
+          "  .o_ready  (fork_ready[{1}]),\n"
+          "  .o_data   (fork_{0}_data)\n\n"
+          ");\n"
+        )
+    )
+    for i, port in enumerate(ports):
+        inst_gen += pipe.instantiation(port.name, i, portwidth[i])
 
     with open("./components/dispatcher.v", mode="r") as f:
         vtemplate = f.read()
@@ -196,11 +221,14 @@ def dispatcherEmit(parallelism, start_trigger, ports, bus=AXIConfig()):
     ).replace(
         "/* place holder for gen def */", def_gen
     ).replace(
+        "/* place holder for gen inst */", inst_gen
+    ).replace(
         "/* place holder for gen logic */", logic_gen
     ))
 
-def tbTopEmit(top, parallelism, ports, bus=AXIConfig()):
+def tbTopEmit(top, parallelism, ports, bus=AXIConfig(), flag_width=1):
     rb_id_width = 1 if parallelism == 1 else (parallelism-1).bit_length()
+    portwidth, portmap = getPortMapping(parallelism, ports)
 
     top_fmt = (
         "module {top}_top # (\n"
@@ -282,8 +310,7 @@ def tbTopEmit(top, parallelism, ports, bus=AXIConfig()):
         "  .{0}_param_valid     ({0}_param_valid    ),\n"
         "  .{0}_sti_ready       ({0}_sti_ready      ),\n"
         "  .{0}_param_ready     ({0}_param_ready    ),\n"
-        "  .{0}_sti             ({0}_sti            ),\n"
-        "  .{0}_param           ({0}_param          ),\n"
+        "  .{0}_data            ({0}_data           ),\n"
     )
     dut_inst_port_in_fmt = {
         'handshake': (
@@ -375,7 +402,7 @@ def tbTopEmit(top, parallelism, ports, bus=AXIConfig()):
 
             "  .mem_valid    ({0}_sti_valid[{1}]),\n"
             "  .mem_ready    ({0}_sti_ready[{1}]),\n"
-            "  .mem_data     ({0}_sti),\n\n"
+            "  .mem_data     ({0}_data),\n\n"
 
             "  .dut_valid    ({0}_i_valid[{1}]),\n"
             "  .dut_ready    ({0}_i_ready[{1}]),\n"
@@ -399,7 +426,7 @@ def tbTopEmit(top, parallelism, ports, bus=AXIConfig()):
 
             "  .param_valid  ({0}_param_valid[{1}]),\n"
             "  .param_ready  ({0}_param_ready[{1}]),\n"
-            "  .param_data   ({0}_param), \n\n"
+            "  .param_data   ({0}_data), \n\n"
 
             "  .i_valid      ({0}_i_valid[{1}]),\n"
             "  .i_ready      ({0}_i_ready[{1}]),\n"
@@ -430,7 +457,7 @@ def tbTopEmit(top, parallelism, ports, bus=AXIConfig()):
 
             "  .mem_valid  ({0}_sti_valid[{1}]),\n"
             "  .mem_ready  ({0}_sti_ready[{1}]),\n"
-            "  .mem_data   ({0}_sti)\n"
+            "  .mem_data   ({0}_data)\n"
             ");\n"
         )
     )
@@ -461,11 +488,10 @@ def tbTopEmit(top, parallelism, ports, bus=AXIConfig()):
         [(
             "wire [{parallelism}-1:0] {name}_param_valid;\n"
             "wire [{parallelism}-1:0] {name}_param_ready;\n"
-            "wire [{data_width}+{rb_id_width}-1:0] {name}_param;\n"
             "wire [{parallelism}-1:0] {name}_sti_valid;\n"
             "wire [{parallelism}-1:0] {name}_sti_ready;\n"
-            "wire [{data_width}-1:0] {name}_sti;\n"
-        ).format(parallelism=parallelism, name=port.name, data_width=port.bitwidth, rb_id_width=rb_id_width) for port in ports]
+            "wire [{portwidth}-{flag_width}-1:0] {name}_data;\n"
+        ).format(parallelism=parallelism, name=port.name, data_width=port.bitwidth, rb_id_width=rb_id_width, portwidth=portwidth[i], flag_width=flag_width) for i, port in enumerate(ports)]
     ) + '\n'.join(
         [(
             "wire [{parallelism}-1:0] {name}_i_valid;\n"
@@ -547,9 +573,9 @@ def tbTopEmit(top, parallelism, ports, bus=AXIConfig()):
 
     return top_gen
 
-def verilogEmit(top, parallelism, start_trigger, ports):
+def verilogEmit(top, parallelism, start_trigger, ports, bus=AXIConfig(), flag_width=1):
 
-    return dispatcherEmit(parallelism, start_trigger, ports), tbTopEmit(top, parallelism, ports)
+    return dispatcherEmit(parallelism, start_trigger, ports, bus, flag_width), tbTopEmit(top, parallelism, ports, bus, flag_width)
 
 # TODO
 def getRBParam(parallelism, ports, flag_width=1, bus=AXIConfig()):

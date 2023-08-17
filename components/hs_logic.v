@@ -4,6 +4,7 @@ module hs_logic # (
   input clk,
   input reset,
 
+  input start,
   input block,
 
   // input port
@@ -17,17 +18,36 @@ module hs_logic # (
   output [DATA_WIDTH-1:0] o_data
 );
 
-  reg inflight;
+  reg  inflight;
+  wire pipe_valid, pipe_ready;
+  wire [DATA_WIDTH-1:0] pipe_data;
 
-  assign i_ready = (block & ~inflight) ? 1'b0 : o_ready;
-  assign o_valid = (block & ~inflight) ? 1'b0 : i_valid;
-  assign o_data  = i_data;
+  pipe # (
+    .DW   (DATA_WIDTH)
+  ) pipe_rb_inst (
+    .clk    (clk),
+    .rst    (reset),
+
+    .i_valid  (pipe_valid),
+    .i_ready  (pipe_ready),
+    .i_data   (pipe_data),
+
+    .o_valid  (o_valid),
+    .o_ready  (o_ready),
+    .o_data   (o_data)
+  );
+
+  assign i_ready = (block & ~inflight) ? 1'b0 : pipe_ready;
+  assign pipe_valid = (block & ~inflight) ? 1'b0 : i_valid;
+  assign pipe_data  = i_data;
 
   always @(posedge clk) begin
-    if (~block)
-      inflight <= o_valid & ~o_ready;
-    else
-      inflight <= inflight & i_valid & ~o_ready;
+    if (start) begin
+      if (~block)
+        inflight <= o_valid & ~o_ready;
+      else
+        inflight <= inflight & i_valid & ~o_ready;
+    end
 
     if (reset)
       inflight <= 1'b0;

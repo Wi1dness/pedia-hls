@@ -45,6 +45,7 @@ module rb # (
   ) hs_logic_inst (
     .clk            (clk            ),
     .reset          (reset          ),
+    .start          (start          ),
     .block          (block          ),
     .i_valid        (i_valid        ),
     .i_ready        (i_ready        ),

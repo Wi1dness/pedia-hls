@@ -8,9 +8,9 @@ module lfsr # (
   input  reset,
   input  start,
   input  param_valid,
-  output param_ready,
+  output reg param_ready,
   input  [LFSR_LENGTH+ID_WIDTH-1:0] param_data,
-  output block
+  output reg block
 );
   // tap coefs for lfsr lengthing from 32 downto 1
   localparam [32*32:1] COEFS = {              // len: taps
@@ -52,24 +52,9 @@ module lfsr # (
   reg [1:LFSR_LENGTH] seq_curr;
   reg [1:LFSR_LENGTH] seq_next;
 
-  reg [LFSR_LENGTH:1] lfsr_seed;
   reg [LFSR_LENGTH-1:0] threshold;
 
   reg seed_threshold_flag;
-
-  always @(posedge clk) begin
-    if (param_hs) begin
-      seed_threshold_flag <= ~seed_threshold_flag;
-      lfsr_seed <= seed_threshold_flag ? param_data[LFSR_LENGTH+ID_WIDTH-1:ID_WIDTH] : lfsr_seed;
-      threshold <= ~seed_threshold_flag ? param_data[LFSR_LENGTH+ID_WIDTH-1:ID_WIDTH] : threshold;
-    end
-
-    if (reset) begin
-      seed_threshold_flag <= 1'b1;
-      lfsr_seed <= 0;
-      threshold <= 0;
-    end
-  end
 
   always @(*) begin : seq_next_gen
     integer i;
@@ -83,19 +68,32 @@ module lfsr # (
   end
 
   always @(posedge clk) begin
-    seq_curr <= lfsr_seed;
-    if (start)
-      seq_curr <= seq_next;
-
-    if (reset) begin : reverse_seed_bit_order
-      integer i;
-      for (i=1; i<=LFSR_LENGTH; i=i+1) begin
-        seq_curr[i] <= lfsr_seed[i];
+    if (param_hs) begin
+      seed_threshold_flag <= ~seed_threshold_flag;
+      if (seed_threshold_flag) begin
+        seq_curr <= param_data[LFSR_LENGTH+ID_WIDTH-1:ID_WIDTH];
+      end else begin 
+        threshold <= param_data[LFSR_LENGTH+ID_WIDTH-1:ID_WIDTH];
+        param_ready <= 1'b0;
       end
+    end else begin
+      seq_curr <= start ? seq_next : seq_curr;
+    end
+
+    if (reset) begin
+      seq_curr <= 0;
+      threshold <= 0;
+      seed_threshold_flag <= 1'b1;
+      param_ready = 1'b1;
     end
   end
 
-  assign block = seq_curr >= threshold;
-  assign param_ready = 1'b1;
+  always @(posedge clk) begin
+    if (start)
+      block <= (seq_curr < threshold);
+
+    if (reset)
+      block <= 0;
+  end
 
 endmodule
