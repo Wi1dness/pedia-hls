@@ -482,6 +482,7 @@ def tbTopEmit(top, parallelism, ports, bus=AXIConfig(), flag_width=1):
         "wire [{parallelism}-1:0] ap_done;\n"
         "wire [{parallelism}-1:0] ap_idle;\n"
         "wire [{parallelism}-1:0] ap_ready;\n"
+        "reg  [{parallelism}-1:0] input_end;\n"
         "reg  [{parallelism}-1:0] output_end;\n"
         "wire [{parallelism}-1:0] chk_done;\n\n"
     ).format(parallelism=parallelism) + '\n'.join(
@@ -510,13 +511,20 @@ def tbTopEmit(top, parallelism, ports, bus=AXIConfig(), flag_width=1):
 
     glue_logic = (
         "always @(posedge clk) begin\n"
+        "  input_end <= ap_ready | input_end;\n\n"
+
+        "  if(rst)\n"
+        "    input_end <= 0;\n"
+        "end\n\n"
+
+        "always @(posedge clk) begin\n"
         "  output_end <= ap_done | output_end;\n\n"
 
         "  if(rst)\n"
         "    output_end <= 0;\n"
         "end\n\n"
 
-        "assign ap_start = {{{parallelism}{{start}}}} & ~output_end & ~ap_done;\n"
+        "assign ap_start = {{{parallelism}{{start}}}} & ~input_end & ~ap_ready;\n"
         "assign done = &output_end & &chk_done;\n"
     ).format(parallelism=parallelism) + (
         "assign chk_done = {{{chk_done_expr}}};\n"
