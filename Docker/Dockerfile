@@ -78,7 +78,7 @@ ENV vhls $VHLS_PATH
 RUN printf "\
 \nsource ${vhls}/Vitis_HLS/2020.2/settings64.sh \
 \nexport LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:\$LIBRARY_PATH \
-\nexport PATH=/dkrPkgs/cmake-3.20.3/bin:/workspace/tools:/home/dev-user/.local/bin:/workspace/llvm/build/bin:/srcPkgs/verible/bin:\$PATH \
+\nexport PATH=/workspace/dass/bin:/workspace/dass/llvm/build/bin:/dkrPkgs/cmake-3.20.3/bin:/workspace/tools:/home/dev-user/.local/bin:/srcPkgs/verible/bin:\$PATH \
 \n# Thread setup \
 \nexport nproc=\$(grep -c ^processor /proc/cpuinfo) \
 \n# Terminal color... \

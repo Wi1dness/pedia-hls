@@ -12,6 +12,7 @@ shell: build-docker
 
 # Enter Docker container
 build:
+	bash scripts/build-dass.sh	
 	bash scripts/build-llvm.sh	
 	bash scripts/build-hls-extract.sh	
 
