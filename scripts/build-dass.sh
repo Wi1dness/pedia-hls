@@ -26,9 +26,25 @@ cmake ../llvm -DLLVM_ENABLE_PROJECTS="clang;polly" \
 make -j $th
 
 # Build Dynamatic
-$DASS/bin/build-dynamatic
+mkdir -p $DASS/dhls/elastic-circuits/build
+cd $DASS/dhls/elastic-circuits/build
+cmake .. \
+ -DLLVM_ROOT=../../../llvm/build \
+ -DCMAKE_C_COMPILER=$(which gcc) \
+ -DCMAKE_CXX_COMPILER=$(which g++) \
+ -DCMAKE_BUILD_TYPE=DEBUG
+make -j
+
 # Build DASS
-$DASS/bin/build-dass
+mkdir -p $DASS/dass/build
+cd $DASS/dass/build
+cmake .. \
+ -DLLVM_ROOT=../../llvm/build \
+ -DDHLS_ROOT=../dhls/elastic-circuits \
+ -DCMAKE_C_COMPILER=$(which gcc) \
+ -DCMAKE_CXX_COMPILER=$(which g++) \
+ -DCMAKE_BUILD_TYPE=DEBUG
+make -j
 
 # Build buffering tool in Dynamatic
 mkdir -p $DASS/dhls/Buffers/bin

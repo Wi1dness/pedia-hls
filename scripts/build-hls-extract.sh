@@ -11,7 +11,7 @@ PEDIA=${SCRIPT_DIR}/..
 mkdir -p $PEDIA/hls_extract/build
 cd $PEDIA/hls_extract/build
 cmake .. \
- -DLLVM_ROOT=../../llvm/build \
+ -DLLVM_ROOT=../../dass/llvm/build \
  -DCMAKE_C_COMPILER=$(which gcc) \
  -DCMAKE_CXX_COMPILER=$(which g++) \
  -DCMAKE_BUILD_TYPE=DEBUG

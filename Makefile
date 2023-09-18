@@ -12,8 +12,7 @@ shell: build-docker
 
 # Enter Docker container
 build:
-	bash scripts/build-dass.sh	
-	bash scripts/build-llvm.sh	
+	bash scripts/build-dass.sh
 	bash scripts/build-hls-extract.sh	
 
 # Sync and update submodules
@@ -21,3 +20,6 @@ sync:
 	git submodule sync
 	git submodule update --init --recursive
 	
+clean:
+	(cd dass; make clean)
+	rm -rf hls_extract/build
