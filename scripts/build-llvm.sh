@@ -1,4 +1,5 @@
 #!/bin/bash
+# This is a script to build LLVM in Pedia
 
 # Avoid system crashes
 th=$(($(grep -c ^processor /proc/cpuinfo) / 2))
