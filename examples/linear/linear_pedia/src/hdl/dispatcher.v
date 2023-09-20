@@ -1,5 +1,5 @@
 module dispatcher # (
-  parameter DDR_BASE = 49'h800000000,
+  parameter DDR_BASE = 49'h0,
   parameter AXI_ADDR_WIDTH = 49,
   parameter AXI_DATA_WIDTH = 128,
   parameter AXI_STRB_WIDTH = AXI_DATA_WIDTH/8,

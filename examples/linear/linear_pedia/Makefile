@@ -1,7 +1,7 @@
 .PHONY: build clean
 
-PRJ_PATH = linear_pedia
-PRJ_NAME = $(PRJ_PATH)
+PRJ_NAME = linear_pedia
+PRJ_PATH = $(PRJ_NAME)
 
 build: clean
 	vivado -nolog -nojournal -notrace -source prjbuild.tcl

@@ -15,9 +15,9 @@ update_ip_catalog -rebuild
 # setup design sources and constraints
 add_files [ glob ./src/hdl/*.v ]
 add_files [ glob ./src/misc/*.coe ]
-import_files [ glob ./src/ip/*.xci ]
+create_ip -name "${hlsModuleName}" -vendor xilinx.com -library hls -version 1.0 -module_name "${hlsModuleName}_dut"
+set_property generate_synth_checkpoint false [ get_files *.xci ]
 add_files -fileset constrs_1 [ glob ./src/constr/*.xdc ]
-update_compile_order -fileset sources_1
 
 # create block design
 source [ glob ./src/bd/bd.tcl ]
@@ -28,6 +28,7 @@ add_files -norecurse $bd_wrapper
 set_property -name "top" -value "top_wrapper" -objects $obj
 
 # setup simulation sources
+add_files -fileset sim_1 [ glob ./src/misc/*.ddr ]
 add_files -fileset sim_1 [ glob ./src/sim/*.v ]
 set_property top sim_top [ get_filesets sim_1 ]
 
@@ -53,4 +54,4 @@ open_run impl_1
 report_timing_summary -file $outputDir/post_route_timing_summary.rpt
 report_utilization -file $outputDir/post_route_util.rpt
 
-# exit
+#exit

@@ -1,0 +1,5 @@
+hls_prj
+*.log
+*.str
+.Xil
+/*/*/*_pedia

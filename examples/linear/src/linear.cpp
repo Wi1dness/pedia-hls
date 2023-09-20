@@ -90,16 +90,12 @@ b0:
 
 void ddr_sim(float bias[10], float data_in[1][200], float weight[10][200],
             float data_out[1][10]) {
-	FILE *fp = fopen("ddr.sti", "w+");
+	FILE *fp = fopen("linear.sti", "w+");
 	uint32_t bias_uint[10], data_in_uint[1][200], weight_uint[10][200], data_out_uint[1][10];
 	memcpy(bias_uint, bias, 10*sizeof(float));
 	memcpy(data_in_uint, data_in, 1*200*sizeof(float));
 	memcpy(weight_uint, weight, 10*200*sizeof(float));
 	memcpy(data_out_uint, data_out, 1*10*sizeof(float));
-	for (int i=0; i<10; i++) {
-		fprintf(fp, "%x,", bias_uint[i]);
-	}
-	fprintf(fp, "\n");
 	for (int i=0; i<1; i++) {
 		for (int j=0; j<200; j++) {
 			fprintf(fp, "%x,", data_in_uint[i][j]);
@@ -117,7 +113,10 @@ void ddr_sim(float bias[10], float data_in[1][200], float weight[10][200],
 			fprintf(fp, "%x,", data_out_uint[i][j]);
 		}
 	}
-
+	fprintf(fp, "\n");
+	for (int i=0; i<10; i++) {
+		fprintf(fp, "%x,", bias_uint[i]);
+	}
 	fclose(fp);
 }
 
