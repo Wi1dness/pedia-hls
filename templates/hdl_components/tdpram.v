@@ -14,6 +14,10 @@ module tdpram # (
   output mem_ready,
   input  [DATA_WIDTH-1:0] mem_data,
 
+  output dut_valid,
+  input  dut_ready,
+  output [DATA_WIDTH-1:0] dut_data,
+
   input  ena,
   input  wea,
   input  [ADDR_WIDTH-1:0] addra,
@@ -27,22 +31,28 @@ module tdpram # (
   output [DATA_WIDTH-1:0] doutb
 );
 
-wire ena_mux, wea_mux;
-reg  [ADDR_WIDTH-1:0] addra_r;
-wire [ADDR_WIDTH-1:0] addra_mux;
+wire ena_mux, wea_mux, enb_mux, web_mux;
+reg  [ADDR_WIDTH-1:0] addr_r;
+wire [ADDR_WIDTH-1:0] addra_mux, addrb_mux;
 wire [DATA_WIDTH-1:0] dina_mux;
 
 always @(posedge clk) begin
-  addra_r <= (mem_valid & mem_ready) ? (addra_r + 1) : addra_r;
+  addr_r <= (start & ~check)       ? 0 :
+    (ena_mux & wea_mux || enb_mux) ? (addr_r + 1) : addr_r;
   if (rst)
-    addra_r <= 0;
+    addr_r <= 0;
 end
 
 assign mem_ready = 1'b1;
 assign ena_mux   = start ? ena   : mem_valid;
 assign wea_mux   = start ? wea   : mem_valid;
-assign addra_mux = start ? addra : addra_r;
+assign addra_mux = start ? addra : addr_r;
 assign dina_mux  = start ? dina  : mem_data;
+assign dut_valid = check;
+assign enb_mux   = check ? dut_ready  : enb;
+assign web_mux   = check ? 1'b0       : web;
+assign addrb_mux = check ? addr_r     : addrb;
+assign dut_data  = doutb;
 
 xpm_memory_tdpram #(
   .ADDR_WIDTH_A(ADDR_WIDTH),
@@ -83,13 +93,13 @@ xpm_memory_tdpram #(
   .sbiterra(),
   .sbiterrb(),
   .addra(addra_mux),
-  .addrb(addrb),
+  .addrb(addrb_mux),
   .clka(clk),
   .clkb(clk),
   .dina(dina_mux),
   .dinb(dinb),
   .ena(ena_mux),
-  .enb(enb),
+  .enb(enb_mux),
   .injectdbiterra(0),
   .injectdbiterrb(0),
   .injectsbiterra(0),
@@ -100,7 +110,7 @@ xpm_memory_tdpram #(
   .rstb(rst),
   .sleep(0),
   .wea(wea_mux),
-  .web(web)
+  .web(web_mux)
 );
 
 endmodule
