@@ -1,5 +1,6 @@
+`timescale 1ns/1ps
 module dispatcher # (
-/* place holder for gen param */
+{param}
 ) (
   input clk,
   input rst,
@@ -54,11 +55,11 @@ module dispatcher # (
   input  [AXI_ID_WIDTH-1:0] bid,
   input  [AXI_RESP_WIDTH-1:0] bresp,
 
-/* place holder for gen port */
+{port}
   output test_start
 );
 
-/* place holder for gen localparam */
+{localparam}
   localparam START_CNT_WIDTH = $clog2(START_TRIGGER);
 
   wire raddr_hs, rdata_hs;
@@ -71,7 +72,7 @@ module dispatcher # (
   reg  [START_CNT_WIDTH-1:0] start_cnt;
   reg  [1:0] start_delay;
 
-/* place holder for gen def */
+{def}
 
   // read request channel
   assign arvalid  = ~end_of_fetch;
@@ -114,13 +115,13 @@ module dispatcher # (
 
   assign bready   = 0;
 
-/* place holder for gen inst */
+{inst}
 
-/* place holder for gen logic */
+{logic}
 
   always @(posedge clk) begin
     if (rdata_hs)
-      packed_data <= {packed_data, rdata};
+      packed_data <= {{packed_data, rdata}};
     if (rst)
       packed_data <= 0;
   end
@@ -146,7 +147,7 @@ module dispatcher # (
   end
 
   always @(posedge clk) begin
-    start_delay <= {start_delay[0], (start_cnt == START_TRIGGER)};
+    start_delay <= {{start_delay[0], (start_cnt == START_TRIGGER)}};
     if (rst)
       start_delay <= 0;
   end
@@ -155,7 +156,8 @@ module dispatcher # (
   assign end_of_fetch = &port_empty;
   assign rdata_hs = rvalid & rready;
   assign unpack = (transfer_cnt == 0);
-  assign map_valid = {NUM_PORT{unpack & (&(map_ready | port_empty))}} & ~port_empty;
+  assign map_valid = {{NUM_PORT{{unpack & (&(map_ready | port_empty))}}}} & ~port_empty;
   assign map_hs = map_valid & map_ready;
   assign rready = &(map_ready | port_empty) & unpack | ~unpack;
+
 endmodule

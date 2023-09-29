@@ -1,4 +1,5 @@
-module lfsr # (
+`timescale 1ns/1ps
+module lfsr_outer # (
   parameter RB_ID = 0,
   parameter ID_WIDTH = 2,
   // length from 2 to 32 is available

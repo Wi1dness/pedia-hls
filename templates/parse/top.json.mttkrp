@@ -1,0 +1,62 @@
+{
+    "parallelism": 1,
+    "start": 12288,
+    "ports": [
+        {
+            "name": "A",
+            "bitwidth": 512,
+            "depth": 12288,
+            "lfsr_width": [
+                32
+            ],
+            "buffer_depth": [
+                12288
+            ],
+            "interface": "stream",
+            "is_input": true,
+            "is_output": false
+        },
+        {
+            "name": "B",
+            "bitwidth": 512,
+            "depth": 256,
+            "lfsr_width": [
+                32
+            ],
+            "buffer_depth": [
+                256
+            ],
+            "interface": "stream",
+            "is_input": true,
+            "is_output": false
+        },
+        {
+            "name": "C",
+            "bitwidth": 512,
+            "depth": 256,
+            "lfsr_width": [
+                32
+            ],
+            "buffer_depth": [
+                256
+            ],
+            "interface": "stream",
+            "is_input": true,
+            "is_output": false
+        },
+        {
+            "name": "D",
+            "bitwidth": 512,
+            "depth": 192,
+            "lfsr_width": [
+                32
+            ],
+            "buffer_depth": [
+                192
+            ],
+            "interface": "stream",
+            "is_input": false,
+            "is_output": true
+        }
+    ]
+}

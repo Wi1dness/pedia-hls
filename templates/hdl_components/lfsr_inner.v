@@ -1,13 +1,15 @@
-module lfsr # (
+`timescale 1ns/1ps
+module lfsr_inner # (
   // length from 2 to 32 is available
   parameter LFSR_LENGTH = 32,
   // use non-zero seed to avoid startup lockup
-  parameter [LFSR_LENGTH:1] LFSR_SEED = 32'hFFFFFFFF,
+  parameter LFSR_SEED = 32'hFFFFFFFF,
   parameter THRESHOLD = 32'h80000000
 ) (
   input  clk,
   input  reset,
-  output block
+  input  start,
+  output reg block
 );
   // tap coefs for lfsr lengthing from 32 downto 1
   localparam [32*32:1] COEFS = {              // len: taps
@@ -60,16 +62,18 @@ module lfsr # (
   end
 
   always @(posedge clk) begin
-    seq_curr <= seq_next;
-    
-    if (reset) begin : reverse_seed_bit_order
-      integer i;
-      for (i=1; i<=LFSR_LENGTH; i=i+1) begin
-        seq_curr[i] <= LFSR_SEED[i];
-      end
-    end
+    seq_curr <= start ? seq_next : seq_curr;
+  
+    if (reset)
+        seq_curr <= LFSR_SEED;
   end
 
-  assign block = seq_curr >= THRESHOLD;
+  always @(posedge clk) begin
+    if (start)
+      block <= (seq_curr < THRESHOLD);
+
+    if (reset)
+      block <= 0;
+  end
 
 endmodule

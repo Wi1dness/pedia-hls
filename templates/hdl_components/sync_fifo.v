@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module sync_fifo # (
   parameter DATA_WIDTH = 1024,
   parameter DATA_DEPTH = 32,

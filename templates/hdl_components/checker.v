@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module chker # (
   parameter DATA_WIDTH = 128,
   parameter FIFO_DEPTH = 32,

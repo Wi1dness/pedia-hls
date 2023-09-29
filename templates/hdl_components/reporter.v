@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module reporter # (
   parameter PARALLELISM = 1,    // should be less than 2^16
   parameter AXI_ADDR_WIDTH = 8,

@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module forward_rs #(
   parameter DW = 32
 ) (

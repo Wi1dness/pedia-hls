@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module pipe # (
   parameter DW = 32
 ) (

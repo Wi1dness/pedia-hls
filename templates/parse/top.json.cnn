@@ -1,0 +1,48 @@
+{
+    "parallelism": 1,
+    "start": 5376,
+    "ports": [
+        {
+            "name": "cin",
+            "bitwidth": 512,
+            "depth": 5376,
+            "lfsr_width": [
+                32
+            ],
+            "buffer_depth": [
+                5376
+            ],
+            "interface": "stream",
+            "is_input": true,
+            "is_output": false
+        },
+        {
+            "name": "w",
+            "bitwidth": 512,
+            "depth": 864,
+            "lfsr_width": [
+                32
+            ],
+            "buffer_depth": [
+                864
+            ],
+            "interface": "stream",
+            "is_input": true,
+            "is_output": false
+        },
+        {
+            "name": "cout",
+            "bitwidth": 512,
+            "depth": 2352,
+            "lfsr_width": [
+                32
+            ],
+            "buffer_depth": [
+                2352
+            ],
+            "interface": "stream",
+            "is_input": false,
+            "is_output": true
+        }
+    ]
+}

@@ -1,0 +1,34 @@
+{
+    "parallelism": 1,
+    "start": 1,
+    "ports": [
+        {
+            "name": "a",
+            "bitwidth": 32,
+            "depth": 1,
+            "lfsr_width": [
+                32
+            ],
+            "buffer_depth": [
+                1
+            ],
+            "interface": "bram",
+            "is_input": true,
+            "is_output": true
+        },
+        {
+            "name": "c",
+            "bitwidth": 32,
+            "depth": 1,
+            "lfsr_width": [
+                32
+            ],
+            "buffer_depth": [
+                1
+            ],
+            "interface": "bram",
+            "is_input": true,
+            "is_output": true
+        }
+    ]
+}

@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module hs_logic # (
   parameter DATA_WIDTH = 32
 ) (

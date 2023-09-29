@@ -1,17 +1,14 @@
-module rb # (
-  parameter RB_ID = 0,
-  parameter ID_WIDTH = 2,
+`timescale 1ns/1ps
+module rb_inner # (
   parameter LFSR_LENGTH = 16,
+  parameter LFSR_SEED   = 16'hFFFF,
+  parameter THRESHOLD   = 16'h8000,
   parameter DATA_WIDTH  = 64
 ) (
   input clk,
   input reset,
 
   input start,
-
-  input  param_valid,
-  output param_ready,
-  input  [LFSR_LENGTH+ID_WIDTH-1:0] param_data,
 
   // input port
   input  i_valid,
@@ -26,17 +23,14 @@ module rb # (
 
   wire block;
 
-  lfsr # (
-    .RB_ID          (RB_ID          ),
-    .ID_WIDTH       (ID_WIDTH       ),
-    .LFSR_LENGTH    (LFSR_LENGTH    )
+  lfsr_inner # (
+    .LFSR_LENGTH    (LFSR_LENGTH    ),
+    .LFSR_SEED      (LFSR_SEED      ),
+    .THRESHOLD      (THRESHOLD      )
   ) lfsr_inst (
     .clk            (clk            ),
     .reset          (reset          ),
     .start          (start          ),
-    .param_valid    (param_valid    ),
-    .param_ready    (param_ready    ),
-    .param_data     (param_data     ),
     .block          (block          )
   );
 
