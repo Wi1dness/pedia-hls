@@ -2,9 +2,9 @@
 import os, re, sys, math, random, shutil, json
 
 instTemplate = {
-    'pipe' : (
+    'pipe_in_dispatcher' : (
         "pipe # (\n"
-        "  .DW   ({portwidth})\n"
+        "  .DW   ({portwidth}+3)\n"
         ") pipe_{name}_inst (\n"
         "  .clk    (clk),\n"
         "  .rst    (rst),\n\n"
@@ -80,8 +80,8 @@ instTemplate = {
         "  .clk          (clk),\n"
         "  .rst          (rst),\n\n"
 
-        "  .mem_valid    ({{name}}_sti_valid[{index}]),\n"
-        "  .mem_ready    ({{name}}_sti_ready[{index}]),\n"
+        "  .mem_valid    ({{name}}_tv_valid[{index}]),\n"
+        "  .mem_ready    ({{name}}_tv_ready[{index}]),\n"
         "  .mem_data     ({{name}}_data),\n\n"
 
         "  .dut_valid    ({{name}}_i_valid[{index}]),\n"
@@ -134,8 +134,8 @@ instTemplate = {
         "  .dut_ready  ({{name}}_o_ready[{index}]),\n"
         "  .dut_data   ({{name}}_o_data[{index}]),\n\n"
 
-        "  .mem_valid  ({{name}}_sti_valid[{index}]),\n"
-        "  .mem_ready  ({{name}}_sti_ready[{index}]),\n"
+        "  .mem_valid  ({{name}}_tv_valid[{index}]),\n"
+        "  .mem_ready  ({{name}}_tv_ready[{index}]),\n"
         "  .mem_data   ({{name}}_data)\n"
         ");\n"
     ),
@@ -237,8 +237,9 @@ def getRBParam(topConfig):
         for index in range(topConfig['parallelism']):
             seed_range = 2 ** port['lfsr_width'][index]
             threshold_range = (int(seed_range/4), int(seed_range*3/4))
-            port['seed'].append(random.choice(range(seed_range)))
-            port['threshold'].append(random.choice(range(threshold_range[0], threshold_range[1])))
+            port['seed'].append(random.choice(range(1, seed_range)))
+            # port['threshold'].append(random.choice(range(threshold_range[0], threshold_range[1])))
+            port['threshold'].append(int(seed_range/2))
 
 def getTestVec(topConfig, outputdir):
     for port in topConfig['ports']:
@@ -262,7 +263,7 @@ def getTestVec(topConfig, outputdir):
                     line = f.readline()
 
     for port in topConfig['ports']:
-        maxlen = topConfig['streamlen'] if port['interface'] == "stream" else topConfig['bramlen']
+        maxlen = topConfig['streamlen'] if port['protocol'] == "stream" else topConfig['bramlen']
         if port['is_input']:
             port['tvin'] = padList(port['tvin'], maxlen, 0)
         if port['is_output']:
@@ -287,13 +288,13 @@ def dumpDDRInitFile(topConfig, prjConfig, outputdir):
         packed_data.append(threshold | topConfig['param_mask'])
 
     # All Zero Delimiter
-    packed_data.append(0)
+    # packed_data.append(0)
 
     # Updata BRAM Input
     for index in range(topConfig['bramlen']):
         tv = 0
         for port in topConfig['ports']:
-            if port['interface'] == "BRAM" and port['is_input']:
+            if port['protocol'] == "bram" and port['is_input']:
                 tv = tv | (port['tvin'][index] << (topConfig['flag_width'] + port['portmap'][0]))
         packed_data.append(tv)
 
@@ -301,7 +302,7 @@ def dumpDDRInitFile(topConfig, prjConfig, outputdir):
     for index in range(topConfig['streamlen']):
         tv = 0
         for port in topConfig['ports']:
-            if port['interface'] == "stream":
+            if port['protocol'] == "stream":
                 tv = tv | ((port['tvin'][index] if port['is_input'] else port['tvout'][index]) << (topConfig['flag_width'] + port['portmap'][0]))
         packed_data.append(tv)
 
@@ -309,7 +310,7 @@ def dumpDDRInitFile(topConfig, prjConfig, outputdir):
     for index in range(topConfig['bramlen']):
         tv = 0
         for port in topConfig['ports']:
-            if port['interface'] == "BRAM" and port['is_output']:
+            if port['protocol'] == "bram" and port['is_output']:
                 tv = tv | (port['tvout'][index] << (topConfig['flag_width'] + port['portmap'][0]))
         packed_data.append(tv)
 
@@ -409,8 +410,8 @@ def emitVTop(top, topConfig, prjConfig, outputdir):
         (
             "wire [{parallelism}-1:0] {name}_param_valid;\n"
             "wire [{parallelism}-1:0] {name}_param_ready;\n"
-            "wire [{parallelism}-1:0] {name}_sti_valid;\n"
-            "wire [{parallelism}-1:0] {name}_sti_ready;\n"
+            "wire [{parallelism}-1:0] {name}_tv_valid;\n"
+            "wire [{parallelism}-1:0] {name}_tv_ready;\n"
             "wire [{portwidth}-{flag_width}-1:0] {name}_data;\n"
         ).format(**port, **topConfig) for port in topConfig['ports']
     ])
@@ -470,9 +471,9 @@ def emitVTop(top, topConfig, prjConfig, outputdir):
     # Instantiate Module Dispatcher
     dispatcherPort = [
         (
-            "  .{name}_sti_valid       ({name}_sti_valid      ),\n"
+            "  .{name}_tv_valid       ({name}_tv_valid      ),\n"
             "  .{name}_param_valid     ({name}_param_valid    ),\n"
-            "  .{name}_sti_ready       ({name}_sti_ready      ),\n"
+            "  .{name}_tv_ready       ({name}_tv_ready      ),\n"
             "  .{name}_param_ready     ({name}_param_ready    ),\n"
             "  .{name}_data            ({name}_data           ),\n"
         ).format(**port) for port in topConfig['ports']
@@ -480,12 +481,12 @@ def emitVTop(top, topConfig, prjConfig, outputdir):
     VTopConfig['inst'] += instTemplate['dispatcher'].format(''.join(dispatcherPort))
 
     # Instantiate Module Buffer
-    bufferInsts = [instTemplate['buffer'].format(index=index).format(**port) for index, port in enumerate(topConfig['ports']) if port['interface'] == "stream" and port['is_input']]
+    bufferInsts = [instTemplate['buffer'].format(index=index).format(**port) for index, port in enumerate(topConfig['ports']) if port['protocol'] == "stream" and port['is_input']]
     VTopConfig['inst'] += ''.join(bufferInsts)
 
     # Instantiate Module Tdpram
     # TODO
-    tdpramInsts = [instTemplate['tdpram'].format(index=index).format(**port) for index, port in enumerate(topConfig['ports']) if port['interface'] == "bram" and port['is_input']]
+    tdpramInsts = [instTemplate['tdpram'].format(index=index).format(**port) for index, port in enumerate(topConfig['ports']) if port['protocol'] == "bram" and port['is_input']]
     VTopConfig['inst'] += ''.join(tdpramInsts)
 
     # Instantiate Module RB
@@ -503,16 +504,16 @@ def emitVTop(top, topConfig, prjConfig, outputdir):
     for index in range(parallelism):
         HLSPorts = ""
         for port in topConfig['ports']:
-            interface = port['interface']
-            if  interface == "bram":
+            protocol = port['protocol']
+            if  protocol == "bram":
                 # TODO
                 HLSPorts += HLSPortTemplate['bram'].format()
-            elif interface == "stream":
+            elif protocol == "stream":
                 io = 'in' if port['is_input'] else 'out'
                 HLSPorts += HLSPortTemplate['stream'][io].format(index=index, **port)
-            elif interface == "ap_ctrl_hs":
+            elif protocol == "ap_ctrl_hs":
                 pass
-            elif interface == "start_end":
+            elif protocol == "start_end":
                 pass
         HLSInst = instTemplate['HLS'].format(top=top, index=index, ports=HLSPorts)
         VTopConfig['inst'] += HLSInst
@@ -530,77 +531,102 @@ def emitDispatcher(topConfig, prjConfig, outputdir):
     bus = prjConfig['M_AXI']
     transfer_cnt = math.ceil(topConfig['bits']/bus['data_width'])
 
-    param_fmt = (
-        "  parameter DDR_BASE = {addr_width}'h{ddr_base:x},\n"
-        "  parameter AXI_ADDR_WIDTH = {addr_width},\n"
-        "  parameter AXI_DATA_WIDTH = {data_width},\n"
-        "  parameter AXI_STRB_WIDTH = AXI_DATA_WIDTH/8,\n"
-        "  parameter AXI_ID_WIDTH = {id_width},\n"
-        "  parameter AXI_USER_WIDTH = {user_width},\n"
-        "  parameter AXI_RESP_WIDTH = {resp_width}"
-    )
-    port_fmt = (
-        "  output [{parallelism}-1:0] {name}_sti_valid,\n"
-        "  output [{parallelism}-1:0] {name}_param_valid,\n"
-        "  input  [{parallelism}-1:0] {name}_sti_ready,\n"
-        "  input  [{parallelism}-1:0] {name}_param_ready,\n"
-        "  output [{portwidth}-{flag_width}-1:0] {name}_data,\n"
-    )
-    localparam_fmt = (
-        "  localparam NUM_PORT = {portnum};\n"
-        "  localparam PARALLELISM = {parallelism};\n"
-        "  localparam START_TRIGGER = {start_trigger};\n"
-        "  localparam TRANSFER_CNT_MAX = {transfer_cnt};\n"
-    )
-    def_fmt = (
-        "  reg  [{depth_bits}-1:0] {name}_cnt;\n"
-        "  wire [{portwidth}-1:0] map_{name}_data;\n"
-        "  wire [{portwidth}-1:0] fork_{name}_data;\n"
-    )
-    logic_fmt = (
-        "  always @(posedge clk) begin\n"
-        "    {name}_cnt <= map_hs[{index}] ? {name}_cnt-1 : {name}_cnt;\n"
-        "    if (rst)\n"
-        "      {name}_cnt <= {depth};\n"
-        "  end\n\n"
-        "  assign {name}_sti_valid = {{PARALLELISM{{fork_valid[{index}] & ~fork_{name}_data[0]}}}};\n"
-        "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & fork_{name}_data[0]}}}};\n"
-        "  assign {name}_data = fork_{name}_data[{portwidth}-1:{flag_width}];\n"
-        "  assign map_{name}_data = packed_data[{portmap[1]}:{portmap[0]}];\n\n"
-    )
+    port_fmt = {
+        'stream' : (
+            "  output [{parallelism}-1:0] {name}_tv_valid,\n"
+            "  output [{parallelism}-1:0] {name}_param_valid,\n"
+            "  input  [{parallelism}-1:0] {name}_tv_ready,\n"
+            "  input  [{parallelism}-1:0] {name}_param_ready,\n"
+            "  output [{portwidth}-{flag_width}-1:0] {name}_data,\n"
+        ),
+        'bram' : (
+            "  output [{parallelism}-1:0] {name}_tv_valid,\n"
+            "  output [{parallelism}-1:0] {name}_pec_valid,\n"
+            "  input  [{parallelism}-1:0] {name}_tv_ready,\n"
+            "  input  [{parallelism}-1:0] {name}_pec_ready,\n"
+            "  output [{portwidth}-{flag_width}-1:0] {name}_data,\n"
+        )
+    }
+    def_fmt = {
+        'stream' : (
+            "  reg  [{depth_bits}-1:0] {name}_cnt;\n"
+            "  wire [{portwidth}+3-1:0] map_{name}_data;\n"
+            "  wire [{portwidth}+3-1:0] fork_{name}_data;\n"
+        ),
+        'bram' : (
+            "  reg  [{depth_bits}-1:0] {name}_tv_cnt;\n"
+            "  reg  [{depth_bits}-1:0] {name}_pec_cnt;\n"
+            "  wire [{portwidth}+3-1:0] map_{name}_data;\n"
+            "  wire [{portwidth}+3-1:0] fork_{name}_data;\n"
+        )
+    }
+    logic_fmt = {
+        'stream' : (
+            "  always @(posedge clk) begin\n"
+            "    {name}_cnt <= map_hs[{index}] ? {name}_cnt-1 : {name}_cnt;\n"
+            "    if (rst)\n"
+            "      {name}_cnt <= {depth};\n"
+            "  end\n\n"
+            # "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & ~fork_{name}_data[0]}}}};\n"
+            # "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & fork_{name}_data[0]}}}};\n"
+            "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_STREAM)}}}};\n"
+            "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_RB)}}}};\n"
+            "  assign fork_ready[{index}] = ((fork_{name}_data[2:0] == UPDATE_RB) & {name}_param_ready) || ((fork_{name}_data[2:0] == UPDATE_STREAM) & {name}_tv_ready);\n"
+            "  assign {name}_data = fork_{name}_data[{portwidth}-1:{flag_width} + 3];\n"
+            "  assign map_{name}_data = {{packed_data[{portmap[1]}:{portmap[0]}], state_curr}};\n\n"
+        ),
+        'bram' : (
+            "  always @(posedge clk) begin\n"
+            "    {name}_tv_cnt <= (map_hs[{index}] && state_bram) ? {name}_tv_cnt-1 : {name}_tv_cnt;\n"
+            "    {name}_pec_cnt <= (map_hs[{index}] && state_pec) ? {name}_pec_cnt-1 : {name}_pec_cnt;\n"
+            "    if (rst) begin\n"
+            "      {name}_tv_cnt <= {depth};\n"
+            "      {name}_pec_cnt <= {depth};\n"
+            "     end\n"
+            "  end\n\n"
+            # "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & ~fork_{name}_data[0]}}}};\n"
+            # "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & fork_{name}_data[0]}}}};\n"
+            "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_BRAM)}}}};\n"
+            "  assign {name}_pec_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == POSTEXECCHK)}}}};\n"
+            "  assign fork_ready[{index}] = ((fork_{name}_data[2:0] == UPDATE_BRAM) & {name}_tv_ready) || ((fork_{name}_data[2:0] == POSTEXECCHK) & {name}_pec_ready);\n"
+            "  assign {name}_data = fork_{name}_data[{portwidth}-1:{flag_width} + 3];\n"
+            "  assign map_{name}_data = {{packed_data[{portmap[1]}:{portmap[0]}], state_curr}};\n\n"
+        )
+    }
 
     dispatcherConfig = {
-        'param'         : "",
         'port'          : "",
-        'localparam'    : "",
         'def'           : "",
         'inst'          : "",
         'logic'         : ""
     }
-    dispatcherConfig['param'] = param_fmt.format(**bus)
-    dispatcherConfig['localparam'] = localparam_fmt.format(transfer_cnt=transfer_cnt, **topConfig)
-    dispatcherConfig['def'] = (
-        "  reg  [{width}-1:0] transfer_cnt;\n"
-        "  reg  [{bits}-1:0] packed_data;\n\n"
-    ).format(width=transfer_cnt.bit_length(), **topConfig)
 
-    fork_ready_expr = ["&{name}_param_ready | &{name}_sti_ready".format(name=port['name']) for port in topConfig['ports']]
-    empty_check_expr = ["{name}_cnt == 0".format(name=port['name']) for port in topConfig['ports']]
-    dispatcherConfig['logic'] += "  assign fork_ready = {{{}}};\n".format(', '.join(fork_ready_expr[::-1]))
-    dispatcherConfig['logic'] += "  assign port_empty = {{{}}};\n".format(', '.join(empty_check_expr[::-1]))
+    port_mask_fmt = {
+        'stream' : "{name}_cnt == 0",
+        'bram' : "(state_bram & ({name}_tv_cnt == 0)) || (state_pec & ({name}_pec_cnt == 0))"
+    }
+    port_mask = [port_mask_fmt[port['protocol']].format(name=port['name']) for port in topConfig['ports']]
+    bram_mask, stream_mask = 0, 0
+    for i, port in enumerate(topConfig['ports']):
+        bram_mask = bram_mask | mask(i) if port['protocol'] == "bram" else bram_mask
+        stream_mask = stream_mask | mask(i) if port['protocol'] == "stream" else bram_mask
+    dispatcherConfig['logic'] += "  assign port_mask = {{{}}};\n".format(', '.join(port_mask[::-1]))
+    dispatcherConfig['logic'] += "  assign bram_mask = {};\n".format(bram_mask)
+    dispatcherConfig['logic'] += "  assign stream_mask = {};\n".format(stream_mask)
 
     for i, port in enumerate(topConfig['ports']):
-        dispatcherConfig['port']  += port_fmt.format(**port, **topConfig)
-        dispatcherConfig['def']   += def_fmt.format(depth_bits=port['depth'].bit_length(), **port)
-        dispatcherConfig['logic'] += logic_fmt.format(index=i, **port, **topConfig)
-        dispatcherConfig['inst']  += instTemplate['pipe'].format(index=i, **port)
+        dispatcherConfig['port']  += port_fmt[port['protocol']].format(**port, **topConfig)
+        dispatcherConfig['def']   += def_fmt[port['protocol']].format(depth_bits=port['depth'].bit_length(), **port)
+        dispatcherConfig['logic'] += logic_fmt[port['protocol']].format(index=i, **port, **topConfig)
+        dispatcherConfig['inst']  += instTemplate['pipe_in_dispatcher'].format(index=i, **port)
 
-    with open(outputdir+"./src/hdl_components/dispatcher.v", mode="r+") as f:
+    with open("./dispatcher_new_test.v", mode="r+") as f:
+    # with open(outputdir+"./src/hdl_components/dispatcher.v", mode="r+") as f:
         text = f.read()
+        text = text.format(transfer_cnt=transfer_cnt, **topConfig, **bus, **dispatcherConfig)
         f.seek(0, 0)
-        f.truncate(0)
-        text = text.format(**dispatcherConfig)
-        f.wtite(text)
+        # f.truncate(0)
+        # f.write(text)
 
 def getPortMapping(topConfig):
     flag_bit = topConfig['flag_width']
@@ -610,7 +636,6 @@ def getPortMapping(topConfig):
 
     lower_bound = 0
     upper_bound = 0
-    portwidth = []
     portmap = []
 
     for port in ports:
@@ -643,7 +668,7 @@ def getTopConfig(top, outputdir):
                 'depth'         : 200,
                 'lfsr_width'    : [32 for i in range(200)],
                 'buffer_depth'  : [200 for i in range(200)],
-                'interface'     : "stream",
+                'protocol'     : "stream",
                 'is_input'      : True,
                 'is_output'     : False
             },
@@ -653,7 +678,7 @@ def getTopConfig(top, outputdir):
                 'depth'         : 2000,
                 'lfsr_width'    : [32 for i in range(200)],
                 'buffer_depth'  : [2000 for i in range(200)],
-                'interface'     : "stream",
+                'protocol'     : "stream",
                 'is_input'      : True,
                 'is_output'     : False
             },
@@ -663,7 +688,7 @@ def getTopConfig(top, outputdir):
                 'depth'         : 10,
                 'lfsr_width'    : [32 for i in range(200)],
                 'buffer_depth'  : [10 for i in range(200)],
-                'interface'     : "stream",
+                'protocol'     : "stream",
                 'is_input'      : False,
                 'is_output'     : True
             },
@@ -673,33 +698,27 @@ def getTopConfig(top, outputdir):
                 'depth'         : 10,
                 'lfsr_width'    : [32 for i in range(200)],
                 'buffer_depth'  : [10 for i in range(200)],
-                'interface'     : "stream",
+                'protocol'     : "stream",
                 'is_input'      : True,
                 'is_output'     : False
-            },
-            {
-                'name'          : "return",
-                'bitwidth'      : 0,
-                'depth'         : 1,
-                'lfsr_width'    : [32 for i in range(200)],
-                'buffer_depth'  : [1 for i in range(200)],
-                'interface'     : "return",
-                'is_input'      : True,
-                'is_output'     : False
-            },
-        ]
+            }
+        ],
+        'return' : {
+            'protocol' : "ap_ctrl_hs",
+            'bitwidth' : 0
+        }
     }
 
     topConfig['start_trigger'] += 2 * topConfig['parallelism']
     stream_maxlen = 0
     bram_maxlen = 0
     for port in topConfig['ports']:
-        if port['interface'] == "stream":
+        if port['protocol'] == "stream":
             if port['is_input'] and port['is_output']:
                 raise RuntimeError("Stream Ports cannot be bidirectional!")
             stream_maxlen = max(stream_maxlen, port['depth'])
-        bram_maxlen = max(bram_maxlen, port['depth']) if port['interface'] == "BRAM" else bram_maxlen
-        port['depth'] += 2 * topConfig['parallelism']
+        bram_maxlen = max(bram_maxlen, port['depth']) if port['protocol'] == "bram" else bram_maxlen
+        port['depth'] += 2 * topConfig['parallelism'] if port['protocol'] == "stream" else 0
         port['buffer_width'] = [findNextPowerOf2(port['bitwidth'])] * topConfig['parallelism']
         port['buffer_depth'] = [max(16, findNextPowerOf2(depth)) for depth in port['buffer_depth']]
         port['lfsr_width'] = [width if width <= 32 and width > 1 else print("Warning: Unsupported LFSR Width!") for width in port['lfsr_width']]
@@ -712,7 +731,7 @@ def getTopConfig(top, outputdir):
 
     return topConfig
 
-def quick_test(rootdir):
+def quick_test(top, rootdir, outputdir):
     topConfig = getTopConfig(top, outputdir)
 
     prjConfig = {
@@ -727,8 +746,8 @@ def quick_test(rootdir):
             'resp_width' : 2
         },
         'S_AXI'     : {
-            'ddr_base'   : 0x0A0000000,
-            'ddr_range'  : 0x00000100,
+            'periph_base'   : 0x0A0000000,
+            'periph_range'  : 0x00000100,
             'addr_width' : 8,
             'data_width' : 32,
             'id_width'   : 0,
@@ -737,7 +756,7 @@ def quick_test(rootdir):
         }
     }
 
-    # emitDispatcher(topConfig, prjConfig, outputdir)
+    emitDispatcher(topConfig, prjConfig, outputdir)
     # emitVTop(top, topConfig, prjConfig, outputdir)
 
     pass
@@ -745,7 +764,7 @@ def quick_test(rootdir):
 def genPediaPrj(top, rootdir, outputdir):
     if True:
         random.seed(0)
-        quick_test(rootdir)
+        quick_test(top, rootdir, outputdir)
     else:
         random.seed(0)
         if not os.path.exists(outputdir):
@@ -767,13 +786,13 @@ def genPediaPrj(top, rootdir, outputdir):
                 'resp_width' : 2
             },
             'S_AXI'     : {
-                'ddr_base'   : 0x0A0000000,
-                'ddr_range'  : 0x00000100,
-                'addr_width' : 8,
-                'data_width' : 32,
-                'id_width'   : 0,
-                'user_width' : 0,
-                'resp_width' : 2
+                'periph_base'  : 0x0A0000000,
+                'periph_range' : 0x00000100,
+                'addr_width'   : 8,
+                'data_width'   : 32,
+                'id_width'     : 0,
+                'user_width'   : 0,
+                'resp_width'   : 2
             }
 }
 
