@@ -37,7 +37,7 @@ wire [ADDR_WIDTH-1:0] addra_mux, addrb_mux;
 wire [DATA_WIDTH-1:0] dina_mux;
 
 always @(posedge clk) begin
-  addr_r <= (start & ~check)       ? 0 :
+  addr_r <= (start & ~check) ? 0 :
     (ena_mux & wea_mux || enb_mux) ? (addr_r + 1) : addr_r;
   if (rst)
     addr_r <= 0;
@@ -71,8 +71,8 @@ xpm_memory_tdpram #(
   .MESSAGE_CONTROL(0),
   .READ_DATA_WIDTH_A(DATA_WIDTH),
   .READ_DATA_WIDTH_B(DATA_WIDTH),
-  .READ_LATENCY_A(0), 
-  .READ_LATENCY_B(0),
+  .READ_LATENCY_A(1), 
+  .READ_LATENCY_B(1),
   .READ_RESET_VALUE_A("0"),
   .READ_RESET_VALUE_B("0"),
   .RST_MODE_A("SYNC"),
@@ -83,8 +83,8 @@ xpm_memory_tdpram #(
   .WAKEUP_TIME("disable_sleep"),
   .WRITE_DATA_WIDTH_A(DATA_WIDTH),
   .WRITE_DATA_WIDTH_B(DATA_WIDTH),
-  .WRITE_MODE_A("no_change"),
-  .WRITE_MODE_B("no_change")
+  .WRITE_MODE_A("read_first"),
+  .WRITE_MODE_B("read_first")
 ) xpm_memory_tdpram_inst (
   .dbiterra(),
   .dbiterrb(),

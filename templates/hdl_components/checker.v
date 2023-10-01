@@ -8,7 +8,7 @@ module chker # (
   input rst,
 
   // hw tb ctrl
-  output chk_done,
+  output check_end,
   output reg err,
 
   // dut
@@ -60,17 +60,17 @@ module chker # (
     .prog_empty           (ret_prog_empty     )
   );
 
-  assign ref_ready = !ref_valid | ret_valid;
-  assign ret_ready = !ret_valid | ref_valid;
+  assign ref_ready = (!ref_valid | ret_valid) && ~check_end;
+  assign ret_ready = (!ret_valid | ref_valid) && ~check_end;
   assign ref_hs = ref_valid & ref_ready;
   assign ret_hs = ret_valid & ret_ready;
 
-  assign chk_done = out_cnt == NUM_OUT;
+  assign check_end = out_cnt == NUM_OUT;
 
   always @(posedge clk) begin
     if (ref_hs & ret_hs) begin
       err <= err | (ref_data != ret_data);
-      out_cnt <= chk_done ? out_cnt : out_cnt + 1;
+      out_cnt <= check_end ? out_cnt : out_cnt + 1;
     end
     
     if (rst) begin

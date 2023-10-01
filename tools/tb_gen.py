@@ -69,7 +69,7 @@ instTemplate = {
 
         "{}\n"
 
-        "  .test_start   (start)\n"
+        "  .test_start   (test_start)\n"
         ");\n"
     ),
     'buffer' : (
@@ -89,9 +89,33 @@ instTemplate = {
         "  .dut_data     ({{name}}_i_data[{index}])\n"
         ");\n"
     ),
-    # TODO
     'tdpram' : (
-        
+        "tdpram # (\n"
+        "  .DATA_WIDTH  ({{bitwidth}}),\n"
+        "  .DATA_SIZE   ({{depth}}),\n"
+        "  .ADDR_WIDTH  ({{depth_bits}})\n"
+        ") tdpram_{{name}}_inst_{index} (\n"
+        "  .clk         (clk),\n"
+        "  .rst         (rst),\n"
+        "  .start       (test_start),\n"
+        "  .check       (output_end[{index}]),\n"
+        "  .mem_valid   ({{name}}_tv_valid[{index}]),\n"
+        "  .mem_ready   ({{name}}_tv_ready[{index}]),\n"
+        "  .mem_data    ({{name}}_data),\n"
+        "  .dut_valid   ({{name}}_o_valid[{index}]),\n"
+        "  .dut_ready   ({{name}}_o_ready[{index}]),\n"
+        "  .dut_data    ({{name}}_o_data[{index}]),\n"
+        "  .ena         ({{name}}_ena[{index}]),\n"
+        "  .wea         ({{name}}_wea[{index}]),\n"
+        "  .addra       ({{name}}_addra[{index}]),\n"
+        "  .dina        ({{name}}_dina[{index}]),\n"
+        "  .douta       ({{name}}_douta[{index}]),\n"
+        "  .enb         ({{name}}_enb[{index}]),\n"
+        "  .web         ({{name}}_web[{index}]),\n"
+        "  .addrb       ({{name}}_addrb[{index}]),\n"
+        "  .dinb        ({{name}}_dinb[{index}]),\n"
+        "  .doutb       ({{name}}_doutb[{index}])\n"
+        ");\n"
     ),
     'rb_outer' : (
         "rb_outer #(\n"
@@ -103,7 +127,7 @@ instTemplate = {
         "  .clk          (clk),\n"
         "  .reset        (rst),\n\n"
 
-        "  .start        (start),\n\n"
+        "  .start        (test_start),\n\n"
 
         "  .param_valid  ({{name}}_param_valid[{index}]),\n"
         "  .param_ready  ({{name}}_param_ready[{index}]),\n"
@@ -118,27 +142,50 @@ instTemplate = {
         "  .o_data       ({{name}}_o_data[{index}])\n"
         ");\n"
     ),
-    'checker' : (
-        "chker # (\n"
-        "  .DATA_WIDTH   ({{bitwidth}}),\n"
-        "  .FIFO_DEPTH   ({{buffer_depth[{index}]}}),\n"
-        "  .NUM_OUT      ({{depth}}-2*{{parallelism}})\n"
-        ") chker_{{name}}_inst_{index} (\n"
-        "  .clk    (clk),\n"
-        "  .rst    (rst),\n\n"
+    'checker' : {
+        'stream' : (
+            "chker # (\n"
+            "  .DATA_WIDTH   ({{bitwidth}}),\n"
+            "  .FIFO_DEPTH   ({{buffer_depth[{index}]}}),\n"
+            "  .NUM_OUT      ({{depth}})\n"
+            ") chker_{{name}}_inst_{index} (\n"
+            "  .clk    (clk),\n"
+            "  .rst    (rst),\n\n"
 
-        "  .chk_done   ({{name}}_chk_done[{index}]),\n"
-        "  .err        ({{name}}_err[{index}]),\n\n"
+            "  .check_end  ({{name}}_check_end[{index}]),\n"
+            "  .err        ({{name}}_err[{index}]),\n\n"
 
-        "  .dut_valid  ({{name}}_o_valid[{index}]),\n"
-        "  .dut_ready  ({{name}}_o_ready[{index}]),\n"
-        "  .dut_data   ({{name}}_o_data[{index}]),\n\n"
+            "  .dut_valid  ({{name}}_o_valid[{index}]),\n"
+            "  .dut_ready  ({{name}}_o_ready[{index}]),\n"
+            "  .dut_data   ({{name}}_o_data[{index}]),\n\n"
 
-        "  .mem_valid  ({{name}}_tv_valid[{index}]),\n"
-        "  .mem_ready  ({{name}}_tv_ready[{index}]),\n"
-        "  .mem_data   ({{name}}_data)\n"
-        ");\n"
-    ),
+            "  .mem_valid  ({{name}}_tv_valid[{index}]),\n"
+            "  .mem_ready  ({{name}}_tv_ready[{index}]),\n"
+            "  .mem_data   ({{name}}_data)\n"
+            ");\n"
+        ),
+        'bram' : (
+            "chker # (\n"
+            "  .DATA_WIDTH   ({{bitwidth}}),\n"
+            "  .FIFO_DEPTH   ({{buffer_depth[{index}]}}),\n"
+            "  .NUM_OUT      ({{depth}}})\n"
+            ") chker_{{name}}_inst_{index} (\n"
+            "  .clk    (clk),\n"
+            "  .rst    (rst),\n\n"
+
+            "  .check_end  ({{name}}_check_end[{index}]),\n"
+            "  .err        ({{name}}_err[{index}]),\n\n"
+
+            "  .dut_valid  ({{name}}_o_valid[{index}]),\n"
+            "  .dut_ready  ({{name}}_o_ready[{index}]),\n"
+            "  .dut_data   ({{name}}_o_data[{index}]),\n\n"
+
+            "  .mem_valid  ({{name}}_pec_valid[{index}]),\n"
+            "  .mem_ready  ({{name}}_pec_ready[{index}]),\n"
+            "  .mem_data   ({{name}}_data)\n"
+            ");\n"
+        )
+    },
     'reporter' : (
         "reporter # (\n"
         "  .PARALLELISM     (PARALLELISM),\n"
@@ -177,42 +224,81 @@ instTemplate = {
         ");\n"
     ),
     'HLS' : (
-        "{top}_dut {top}_dut_inst_{index} (\n"
+        "{top} {top}_inst_{index} (\n"
         "{ports}\n"
         ");\n"
     )
 }
 
 HLSPortTemplate = {
-    'stream' : {
-        'in' : (
-            "  .{name}_V_dout         ({name}_o_data[{index}]),\n"
-            "  .{name}_V_empty_n      ({name}_o_valid[{index}]),\n"
-            "  .{name}_V_read         ({name}_o_ready[{index}]),\n"
+    'ap_ctrl_hs' : {
+        'block' : (
+            "  .ap_clk         (clk),\n"
+            "  .ap_rst         (rst),\n"
+            "  .ap_start       (ap_start[{index}]),\n"
+            "  .ap_done        (ap_done[{index}]),\n"
+            "  .ap_idle        (ap_idle[{index}]),\n"
+            "  .ap_ready       (ap_ready[{index}])\n"
         ),
-        'out' : (
-            "  .{name}_V_din          ({name}_i_data[{index}]),\n"
-            "  .{name}_V_full_n       ({name}_i_ready[{index}]),\n"
-            "  .{name}_V_write        ({name}_i_valid[{index}]),\n"
-        )
+        'stream' : {
+            'in' : (
+                "  .{name}_V_dout         ({name}_o_data[{index}]),\n"
+                "  .{name}_V_empty_n      ({name}_o_valid[{index}]),\n"
+                "  .{name}_V_read         ({name}_o_ready[{index}]),\n"
+            ),
+            'out' : (
+                "  .{name}_V_din          ({name}_i_data[{index}]),\n"
+                "  .{name}_V_full_n       ({name}_i_ready[{index}]),\n"
+                "  .{name}_V_write        ({name}_i_valid[{index}]),\n"
+            )
+        },
+        'bram' : (
+            "  .{name}_address0 ({name}_addra[{index}]),\n"
+            "  .{name}_ce0      ({name}_ena[{index}]),\n"
+            "  .{name}_we0      ({name}_wea[{index}]),\n"
+            "  .{name}_q0       ({name}_douta[{index}]),\n"
+            "  .{name}_d0       ({name}_dina[{index}]),\n"
+            "  .{name}_address1 ({name}_addrb[{index}]),\n"
+            "  .{name}_ce1      ({name}_enb[{index}]),\n"
+            "  .{name}_we1      ({name}_web[{index}]),\n"
+            "  .{name}_q1       ({name}_doutb[{index}]),\n"
+            "  .{name}_d1       ({name}_dinb[{index}]),\n"
+        ),
     },
-    # TODO
-    'bram' : (
-        ""
-    ),
-    # TODO
-    'ap_ctrl_hs' : (
-        "  .ap_clk         (clk),\n"
-        "  .ap_rst         (rst),\n"
-        "  .ap_start       (ap_start[{index}]),\n"
-        "  .ap_done        (ap_done[{index}]),\n"
-        "  .ap_idle        (ap_idle[{index}]),\n"
-        "  .ap_ready       (ap_ready[{index}])\n"
-    ),
-    # TODO
-    'start_end' : (
-        ""
-    )
+    'start_end' : {
+        'block' : (
+            "  .clk             (clk),\n"
+            "  .rst             (rst),\n"
+            "  .start_in        (start_in[{index}]),\n"
+            "  .start_valid     (start_valid[{index}]),\n"
+            "  .start_ready     (start_ready[{index}]),\n"
+            "  .end_out         (end_out[{index}]),\n"
+            "  .end_valid       (end_valid[{index}]),\n"
+            "  .end_ready       (end_ready[{index}])\n"
+        ),
+        'stream' : {
+            'in' : (
+                "  .{name}_din          ({name}_o_data[{index}]),\n"
+                "  .{name}_valid_in     ({name}_o_valid[{index}]),\n"
+                "  .{name}_ready_out    ({name}_o_ready[{index}]),\n"
+            ),
+            'out' : (
+                ""
+            )
+        },
+        'bram' : (
+            "  .{name}_address0 ({name}_addra[{index}]),\n"
+            "  .{name}_ce0      ({name}_ena[{index}]),\n"
+            "  .{name}_we0      ({name}_wea[{index}]),\n"
+            "  .{name}_dout0    ({name}_dina[{index}]),\n"
+            "  .{name}_din0     ({name}_douta[{index}]),\n"
+            "  .{name}_address1 ({name}_addrb[{index}]),\n"
+            "  .{name}_ce1      ({name}_enb[{index}]),\n"
+            "  .{name}_we1      ({name}_web[{index}]),\n"
+            "  .{name}_dout1    ({name}_dinb[{index}]),\n"
+            "  .{name}_din1     ({name}_doutb[{index}]),\n"
+        )
+    }
 }
 
 def findNextPowerOf2(n):
@@ -242,11 +328,20 @@ def getRBParam(topConfig):
             port['threshold'].append(int(seed_range/2))
 
 def getTestVec(topConfig, outputdir):
+    if not topConfig['return']['void']:
+        fname = outputdir + "./src/misc/output_end.dat"
+        with open(fname, "r") as f:
+                line = f.readline()
+                while line:
+                    if "0x" in line:
+                        topConfig['return']['ref'] = int(line, 16)
+                    line = f.readline()
+
     for port in topConfig['ports']:
         port['tvin'] = []
         port['tvout'] = []
         if port['is_input']:
-            fname = outputdir + "./misc/input_" + port['name'] + ".dat"
+            fname = outputdir + "./src/misc/input_" + port['name'] + ".dat"
             with open(fname, "r") as f:
                 line = f.readline()
                 while line:
@@ -254,7 +349,7 @@ def getTestVec(topConfig, outputdir):
                         port['tvin'].append(int(line, 16))
                     line = f.readline()
         if port['is_output']:
-            fname = outputdir + "./misc/output_" + port['name'] + ".dat"
+            fname = outputdir + "./src/misc/output_" + port['name'] + ".dat"
             with open(fname, "r") as f:
                 line = f.readline()
                 while line:
@@ -279,16 +374,14 @@ def dumpDDRInitFile(topConfig, prjConfig, outputdir):
     packed_data = []
 
     # Update RB Parameters
-    for index in range(topConfig['parallelism']):
-        seed, threshold = 0, 0
-        for port in topConfig['ports']:
-            seed = seed | ((port['seed'] << topConfig['rb_id_width'] | index) << (topConfig['flag_width'] + port['portmap'][0]))
-            threshold = threshold | ((port['threshold'] << topConfig['rb_id_width'] | index) << (topConfig['flag_width'] + port['portmap'][0]))
-        packed_data.append(seed | topConfig['param_mask'])
-        packed_data.append(threshold | topConfig['param_mask'])
-
-    # All Zero Delimiter
-    # packed_data.append(0)
+    if topConfig['streamlen'] > 0:
+        for index in range(topConfig['parallelism']):
+            seed, threshold = 0, 0
+            for port in topConfig['ports']:
+                seed = seed | ((port['seed'][index] << topConfig['rb_id_width'] | index) << (topConfig['flag_width'] + port['portmap'][0]))
+                threshold = threshold | ((port['threshold'][index] << topConfig['rb_id_width'] | index) << (topConfig['flag_width'] + port['portmap'][0]))
+            packed_data.append(seed | topConfig['param_mask'])
+            packed_data.append(threshold | topConfig['param_mask'])
 
     # Updata BRAM Input
     for index in range(topConfig['bramlen']):
@@ -327,7 +420,7 @@ def dumpDDRInitFile(topConfig, prjConfig, outputdir):
                 ddr.append("{:08x}".format((single_transfer_data >> (32 * j)) & word_mask))
 
     topConfig['space'] = space
-    with open (outputdir+"./src/misc/ddr.tv") as f:
+    with open (outputdir+"./src/misc/ddr.tv", mode="w") as f:
         f.write('\n'.join(ddr))
 
 def funcSub(matchobj):
@@ -363,13 +456,13 @@ def funcSub(matchobj):
     return inst
 
 def SubstituteHLSTop(top, topConfig, outputdir):
-    if topConfig['RB_inside']:
+    if topConfig['innerRB']:
         name_pattern = r'Buffer_naive(.+?)(?=_|:)'
         name_sub = r'RB_\1'
         inst_pattern = r'(RB\w+?): entity work\.transpFifo\(arch\) generic map \((\d+)\D(\d+)\D(\d+)\D(\d+)\D\d+\)[\r\n\t]+port map \([\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+)[\r\n\t]+\);'
 
-        fname = outputdir+"./src/hdl_hls/"+top
-        fname = fname+".v" if os.path.exists(fname+".v") else fname+".vhd"
+        fname = outputdir+"./src/hls_export/"+top
+        fname = fname+".v" if os.path.exists(fname+".v") else fname+".vhd" if os.path.exists(fname+".vhd") else fname+"_new.vhd"
         with open(fname, "r+") as f:
             text = f.read()
             text = re.sub(name_pattern, name_sub, text)
@@ -394,127 +487,261 @@ def emitVTop(top, topConfig, prjConfig, outputdir):
         'inst' : "",
         'logic' : ""
     }
-    VTopConfig['def'] += (
-        "wire start;\n"
-        "wire done;\n"
-        "wire [{parallelism}-1:0] ap_start;\n"
-        "wire [{parallelism}-1:0] ap_done;\n"
-        "wire [{parallelism}-1:0] ap_idle;\n"
-        "wire [{parallelism}-1:0] ap_ready;\n"
-        "reg  [{parallelism}-1:0] input_end;\n"
-        "reg  [{parallelism}-1:0] output_end;\n"
-        "wire [{parallelism}-1:0] chk_done;\n"
-        "wire [{parallelism}-1:0] error;\n\n"
-    ).format(**topConfig)
-    VTopConfig['def'] += '\n'.join([
-        (
+    portDefs = {
+        'stream': (
             "wire [{parallelism}-1:0] {name}_param_valid;\n"
             "wire [{parallelism}-1:0] {name}_param_ready;\n"
             "wire [{parallelism}-1:0] {name}_tv_valid;\n"
             "wire [{parallelism}-1:0] {name}_tv_ready;\n"
             "wire [{portwidth}-{flag_width}-1:0] {name}_data;\n"
-        ).format(**port, **topConfig) for port in topConfig['ports']
-    ])
-    VTopConfig['def'] += '\n'.join([
-        (
+
             "wire [{parallelism}-1:0] {name}_i_valid;\n"
             "wire [{parallelism}-1:0] {name}_i_ready;\n"
             "wire [{bitwidth}-1:0] {name}_i_data [{parallelism}-1:0];\n"
             "wire [{parallelism}-1:0] {name}_o_valid;\n"
             "wire [{parallelism}-1:0] {name}_o_ready;\n"
             "wire [{bitwidth}-1:0] {name}_o_data [{parallelism}-1:0];\n"
-        ).format(**port, **topConfig) for port in topConfig['ports']
+        ),
+        'bram': (
+            "wire [{parallelism}-1:0] {name}_pec_valid;\n"
+            "wire [{parallelism}-1:0] {name}_pec_ready;\n"
+            "wire [{parallelism}-1:0] {name}_tv_valid;\n"
+            "wire [{parallelism}-1:0] {name}_tv_ready;\n"
+            "wire [{portwidth}-{flag_width}-1:0] {name}_data;\n"
+            
+            "wire [{parallelism}-1:0] {name}_ena;\n"
+            "wire [{parallelism}-1:0] {name}_wea;\n"
+            "wire [{depth_bits}-1:0] {name}_addra [{parallelism}-1:0];\n"
+            "wire [{bitwidth}-1:0] {name}_dina [{parallelism}-1:0];\n"
+            "wire [{bitwidth}-1:0] {name}_douta [{parallelism}-1:0];\n"
+            "wire [{parallelism}-1:0] {name}_enb;\n"
+            "wire [{parallelism}-1:0] {name}_web;\n"
+            "wire [{depth_bits}-1:0] {name}_addrb [{parallelism}-1:0];\n"
+            "wire [{bitwidth}-1:0] {name}_dinb [{parallelism}-1:0];\n"
+            "wire [{bitwidth}-1:0] {name}_doutb [{parallelism}-1:0];\n"
+
+            "wire [{parallelism}-1:0] {name}_o_valid;\n"
+            "wire [{parallelism}-1:0] {name}_o_ready;\n"
+            "wire [{bitwidth}-1:0] {name}_o_data [{parallelism}-1:0];\n"
+        )
+    }
+    returnCtrlDefs = {
+        'ap_ctrl_hs': (
+            "wire [{parallelism}-1:0] ap_start;\n"
+            "wire [{parallelism}-1:0] ap_done;\n"
+            "wire [{parallelism}-1:0] ap_idle;\n"
+            "wire [{parallelism}-1:0] ap_ready;\n"
+        ),
+        'start_end': (
+            "wire [{parallelism}-1:0] start_in;\n"
+            "wire [{parallelism}-1:0] start_valid;\n"
+            "wire [{parallelism}-1:0] start_ready;\n"
+            "wire [{parallelism}-1:0] end_valid;\n"
+            "wire [{parallelism}-1:0] end_ready;\n"
+        )
+    }
+    returnDataDefs = {
+        'ap_ctrl_hs': (
+            "wire [{return[bitwidth]}-1:0] ap_return [{parallelism}-1:0];\n"
+        ),
+        'start_end': (
+            "wire [{return[bitwidth]}-1:0] end_out [{parallelism}-1:0];\n"
+        )
+    }
+    commonDefs = (
+        "wire test_start;\n"
+        "wire pec_start;\n"
+        "wire done;\n"
+        "reg  [{parallelism}-1:0] input_end;\n"
+        "reg  [{parallelism}-1:0] output_end;\n"
+        "wire [{parallelism}-1:0] check_end;\n"
+        "wire [{parallelism}-1:0] port_error;\n"
+        "reg  [{parallelism}-1:0] ret_error;\n"
+        "wire [{parallelism}-1:0] error;\n\n"
+    )
+    VTopConfig['def'] += '\n'.join([
+        portDefs[port['protocol']].format(depth_bits=port['depth'].bit_length(), **port, **topConfig) for port in topConfig['ports']
     ])
+    VTopConfig['def'] += returnCtrlDefs[topConfig['return']['protocol']].format(**topConfig)
+    VTopConfig['def'] += returnDataDefs[topConfig['return']['protocol']].format(**topConfig)
+    VTopConfig['def'] += commonDefs.format(**topConfig)
     VTopConfig['def'] += '\n'.join([
         (
-            "wire [{parallelism}-1:0] {name}_chk_done;\n"
+            "wire [{parallelism}-1:0] {name}_check_end;\n"
             "wire [{parallelism}-1:0] {name}_err;\n"
         ).format(**port, **topConfig) for port in topConfig['ports'] if port['is_output']
     ])
 
-    chk_done_expr = [
+    logic_fmt = {
+        'ap_ctrl_hs': (
+            "always @(posedge clk) begin\n"
+            "  input_end <= ap_ready | input_end;\n\n"
+
+            "  if(rst)\n"
+            "    input_end <= 0;\n"
+            "end\n\n"
+
+            "always @(posedge clk) begin\n"
+            "  output_end <= ap_done | output_end;\n\n"
+
+            "  if(rst)\n"
+            "    output_end <= 0;\n"
+            "end\n\n"
+
+            "assign ap_start = {{{parallelism}{{test_start}}}} & ~input_end & ~ap_ready;\n"
+            "assign pec_start = output_end;\n"
+            "assign error = port_error | ret_error;\n"
+            "assign done = &output_end & &check_end;\n"
+        ),
+        'start_end': (
+            "always @(posedge clk) begin\n"
+            "  input_end <= start_valid | input_end;\n\n"
+
+            "  if(rst)\n"
+            "    input_end <= 0;\n"
+            "end\n\n"
+
+            "always @(posedge clk) begin\n"
+            "  output_end <= end_valid | output_end;\n\n"
+
+            "  if(rst)\n"
+            "    output_end <= 0;\n"
+            "end\n\n"
+
+            "assign start_valid = {{{parallelism}{{test_start}}}} & ~input_end;\n"
+            "assign start_in = 0;\n"
+            "assign end_ready = ~output_end;\n"
+            "assign pec_start = output_end;\n"
+            "assign error = port_error | ret_error;\n"
+            "assign done = &output_end & &check_end;\n"
+        )
+    }
+    check_end_expr = [
         ' & '.join([
-            "{name}_chk_done[{index}]".format(index=index, **port) for port in topConfig['ports'] if port['is_output']
+            "{name}_check_end[{index}]".format(index=index, **port) for port in topConfig['ports'] if port['is_output']
         ]) for index in reversed(range(parallelism))
     ]
-    chk_done_expr = ', '.join(chk_done_expr)
-    error_expr = [
+    check_end_expr = ', '.join(check_end_expr)
+    check_end_expr = check_end_expr if check_end_expr != "" else "PARALLELISM{1'b1}"
+    port_error_expr = [
         ' & '.join([
             "{name}_err[{index}]".format(index=index, **port) for port in topConfig['ports'] if port['is_output']
         ]) for index in reversed(range(parallelism))
     ]
-    error_expr = ', '.join(error_expr)
+    port_error_expr = ', '.join(port_error_expr)
+    port_error_expr = port_error_expr if port_error_expr != "" else "PARALLELISM{1'b0}"
 
+    VTopConfig['logic'] += logic_fmt[topConfig['return']['protocol']].format(**topConfig)
     VTopConfig['logic'] += (
-        "always @(posedge clk) begin\n"
-        "  input_end <= ap_ready | input_end;\n\n"
-
-        "  if(rst)\n"
-        "    input_end <= 0;\n"
-        "end\n\n"
-
-        "always @(posedge clk) begin\n"
-        "  output_end <= ap_done | output_end;\n\n"
-
-        "  if(rst)\n"
-        "    output_end <= 0;\n"
-        "end\n\n"
-
-        "assign ap_start = {{{parallelism}{{start}}}} & ~input_end & ~ap_ready;\n"
-        "assign done = &output_end & &chk_done;\n"
-    ).format(**topConfig)
-    VTopConfig['logic'] += (
-        f"assign chk_done = {{{chk_done_expr}}};\n"
-        f"assign error = {{{error_expr}}};\n"
+        f"assign check_end = {{{check_end_expr}}};\n"
+        f"assign port_error = {{{port_error_expr}}};\n"
     )
+    # tieUnused = [
+    #     (
+    #         "assign {name}_tv_ready = 0;\n"
+    #     ).format(**port) for port in topConfig['ports'] if port['protocol'] == "bram" and not port['is_input']
+    # ]
+    # VTopConfig['logic'] += ''.join(tieUnused)
+    tieUnused = [
+        (
+            "assign {name}_pec_ready = 0;\n"
+            "assign {name}_o_ready = 0;\n"
+        ).format(**port) for port in topConfig['ports'] if port['protocol'] == "bram" and not port['is_output']
+    ]
+    VTopConfig['logic'] += ''.join(tieUnused)
+
+    retCheckLogic = {
+        'void' : (
+            "always @(posedge clk) begin : ret_check\n"
+            "  if(rst)\n"
+            "    ret_error <= 0;\n"
+            "end\n\n"
+        ),
+        'others' : {
+            'ap_ctrl_hs' : (
+                "always @(posedge clk) begin : ret_check\n"
+                "  integer i;\n"
+                "  for (i = 0; i < PARALLELISM; i = i + 1) begin\n"
+                "    ret_error[i] <= ap_done[i] ? (ap_return[i] != {return[ref]}) : ret_error;\n"
+                "  end\n\n"
+
+                "  if(rst)\n"
+                "    ret_error <= 0;\n"
+                "end\n\n"
+            ),
+            'start_end' : (
+                "always @(posedge clk) begin : ret_check\n"
+                "  integer i;\n"
+                "  for (i = 0; i < PARALLELISM; i = i + 1) begin\n"
+                "    ret_error[i] <= (end_valid & end_ready) ? (end_out[i] != {return[ref]}) : ret_error;\n"
+                "  end\n\n"
+
+                "  if(rst)\n"
+                "    ret_error <= 0;\n"
+                "end\n\n"
+            )
+        }
+    }
+    if topConfig['return']['void']:
+        VTopConfig['logic'] += retCheckLogic['void']
+    else:
+        VTopConfig['logic'] += retCheckLogic['others'][topConfig['return']['protocol']].format(**topConfig)
 
     # Instantiate Module Dispatcher
+    dispatcherPortFmt = {
+        'stream' : (
+            "  .{name}_tv_valid         ({name}_tv_valid      ),\n"
+            "  .{name}_param_valid      ({name}_param_valid   ),\n"
+            "  .{name}_tv_ready         ({name}_tv_ready      ),\n"
+            "  .{name}_param_ready      ({name}_param_ready   ),\n"
+            "  .{name}_data             ({name}_data          ),\n"
+        ),
+        'bram' : (
+            "  .{name}_tv_valid         ({name}_tv_valid      ),\n"
+            "  .{name}_pec_valid        ({name}_pec_valid     ),\n"
+            "  .{name}_tv_ready         ({name}_tv_ready      ),\n"
+            "  .{name}_pec_ready        ({name}_pec_ready     ),\n"
+            "  .{name}_data             ({name}_data          ),\n"
+        )
+    }
     dispatcherPort = [
-        (
-            "  .{name}_tv_valid       ({name}_tv_valid      ),\n"
-            "  .{name}_param_valid     ({name}_param_valid    ),\n"
-            "  .{name}_tv_ready       ({name}_tv_ready      ),\n"
-            "  .{name}_param_ready     ({name}_param_ready    ),\n"
-            "  .{name}_data            ({name}_data           ),\n"
-        ).format(**port) for port in topConfig['ports']
+        dispatcherPortFmt[port['protocol']].format(**port) for port in topConfig['ports']
     ]
     VTopConfig['inst'] += instTemplate['dispatcher'].format(''.join(dispatcherPort))
 
     # Instantiate Module Buffer
-    bufferInsts = [instTemplate['buffer'].format(index=index).format(**port) for index, port in enumerate(topConfig['ports']) if port['protocol'] == "stream" and port['is_input']]
+    bufferInsts = [instTemplate['buffer'].format(index=index).format(**port) for port in topConfig['ports'] if port['protocol'] == "stream" and port['is_input'] for index in range(topConfig['parallelism'])]
     VTopConfig['inst'] += ''.join(bufferInsts)
 
     # Instantiate Module Tdpram
-    # TODO
-    tdpramInsts = [instTemplate['tdpram'].format(index=index).format(**port) for index, port in enumerate(topConfig['ports']) if port['protocol'] == "bram" and port['is_input']]
+    tdpramInsts = [instTemplate['tdpram'].format(index=index).format(depth_bits=port['depth'].bit_length(), **port) for port in topConfig['ports'] if port['protocol'] == "bram" for index in range(topConfig['parallelism'])]
     VTopConfig['inst'] += ''.join(tdpramInsts)
 
     # Instantiate Module RB
-    rbInsts = [instTemplate['rb_outer'].format(index=index).format(**port, **topConfig) for index, port in enumerate(topConfig['ports'])]
+    rbInsts = [instTemplate['rb_outer'].format(index=index).format(**port, **topConfig) for port in topConfig['ports'] if port['protocol'] == "stream" for index in range(topConfig['parallelism'])]
     VTopConfig['inst'] += ''.join(rbInsts)
 
     # Instantiate Module Checker
-    checkerInsts = [instTemplate['checker'].format(index=index).format(**port, **topConfig) for index, port in enumerate(topConfig['ports']) if port['is_output']]
+    checkerInsts = [instTemplate['checker'][port['protocol']].format(index=index).format(**port, **topConfig) for port in topConfig['ports'] if port['is_output'] for index in range(topConfig['parallelism'])]
     VTopConfig['inst'] += ''.join(checkerInsts)
     
     # Instantiate Module Reporter
     VTopConfig['inst'] += instTemplate['reporter']
     
-    # Instantiate Module HLS DUT    
+    # Instantiate Module HLS DUT  
+    HLSPortTemplateLocal = HLSPortTemplate[topConfig['return']['protocol']]  
     for index in range(parallelism):
         HLSPorts = ""
         for port in topConfig['ports']:
             protocol = port['protocol']
             if  protocol == "bram":
-                # TODO
-                HLSPorts += HLSPortTemplate['bram'].format()
+                HLSPorts += HLSPortTemplateLocal['bram'].format(index=index, **port)
             elif protocol == "stream":
                 io = 'in' if port['is_input'] else 'out'
-                HLSPorts += HLSPortTemplate['stream'][io].format(index=index, **port)
-            elif protocol == "ap_ctrl_hs":
-                pass
-            elif protocol == "start_end":
-                pass
+                HLSPorts += HLSPortTemplateLocal['stream'][io].format(index=index, **port)
+        if topConfig['return']['protocol'] == "ap_ctrl_hs" and not topConfig['return']['void']:
+            HLSPorts += "  .ap_return       (ap_return[{index}]),\n".format(index=index)
+        HLSPorts += HLSPortTemplateLocal['block'].format(index=index)
         HLSInst = instTemplate['HLS'].format(top=top, index=index, ports=HLSPorts)
         VTopConfig['inst'] += HLSInst
 
@@ -525,7 +752,7 @@ def emitVTop(top, topConfig, prjConfig, outputdir):
         f.truncate(0)
         text = text.format(top=top, parallelism=parallelism, **VTopConfig, **prjConfig)
         f.write(text)
-    shutil.move(outputdir+"./src/hdl_components/top.v", outputdir+"./src/hdl_components/"+top+"_top.v")
+    shutil.move(outputdir+"./src/hdl_components/top.v", outputdir+"./src/hdl_components/top.v")
 
 def emitDispatcher(topConfig, prjConfig, outputdir):
     bus = prjConfig['M_AXI']
@@ -563,7 +790,7 @@ def emitDispatcher(topConfig, prjConfig, outputdir):
     logic_fmt = {
         'stream' : (
             "  always @(posedge clk) begin\n"
-            "    {name}_cnt <= map_hs[{index}] ? {name}_cnt-1 : {name}_cnt;\n"
+            "    {name}_cnt <= (map_hs[{index}] && state_stream) ? {name}_cnt-1 : {name}_cnt;\n"
             "    if (rst)\n"
             "      {name}_cnt <= {depth};\n"
             "  end\n\n"
@@ -571,8 +798,9 @@ def emitDispatcher(topConfig, prjConfig, outputdir):
             # "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & fork_{name}_data[0]}}}};\n"
             "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_STREAM)}}}};\n"
             "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_RB)}}}};\n"
-            "  assign fork_ready[{index}] = ((fork_{name}_data[2:0] == UPDATE_RB) & {name}_param_ready) || ((fork_{name}_data[2:0] == UPDATE_STREAM) & {name}_tv_ready);\n"
-            "  assign {name}_data = fork_{name}_data[{portwidth}-1:{flag_width} + 3];\n"
+            "  assign fork_ready[{index}] = (fork_{name}_data[2:0] == UPDATE_RB) ? {name}_param_ready :\n"
+            "                               (fork_{name}_data[2:0] == UPDATE_STREAM) ? {name}_tv_ready : 1'b1;\n"
+            "  assign {name}_data = fork_{name}_data[{portwidth}+3-1:{flag_width} + 3];\n"
             "  assign map_{name}_data = {{packed_data[{portmap[1]}:{portmap[0]}], state_curr}};\n\n"
         ),
         'bram' : (
@@ -580,16 +808,17 @@ def emitDispatcher(topConfig, prjConfig, outputdir):
             "    {name}_tv_cnt <= (map_hs[{index}] && state_bram) ? {name}_tv_cnt-1 : {name}_tv_cnt;\n"
             "    {name}_pec_cnt <= (map_hs[{index}] && state_pec) ? {name}_pec_cnt-1 : {name}_pec_cnt;\n"
             "    if (rst) begin\n"
-            "      {name}_tv_cnt <= {depth};\n"
-            "      {name}_pec_cnt <= {depth};\n"
+            "      {name}_tv_cnt <= {is_input:x} ? {depth} : 0;\n"
+            "      {name}_pec_cnt <= {is_output:x} ? {depth} : 0;\n"
             "     end\n"
             "  end\n\n"
             # "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & ~fork_{name}_data[0]}}}};\n"
             # "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & fork_{name}_data[0]}}}};\n"
             "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_BRAM)}}}};\n"
             "  assign {name}_pec_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == POSTEXECCHK)}}}};\n"
-            "  assign fork_ready[{index}] = ((fork_{name}_data[2:0] == UPDATE_BRAM) & {name}_tv_ready) || ((fork_{name}_data[2:0] == POSTEXECCHK) & {name}_pec_ready);\n"
-            "  assign {name}_data = fork_{name}_data[{portwidth}-1:{flag_width} + 3];\n"
+            "  assign fork_ready[{index}] = (fork_{name}_data[2:0] == UPDATE_BRAM) ? {name}_tv_ready :\n"
+            "                               (fork_{name}_data[2:0] == POSTEXECCHK) ? {name}_pec_ready : 1'b1;\n"
+            "  assign {name}_data = fork_{name}_data[{portwidth}+3-1:{flag_width} + 3];\n"
             "  assign map_{name}_data = {{packed_data[{portmap[1]}:{portmap[0]}], state_curr}};\n\n"
         )
     }
@@ -609,7 +838,7 @@ def emitDispatcher(topConfig, prjConfig, outputdir):
     bram_mask, stream_mask = 0, 0
     for i, port in enumerate(topConfig['ports']):
         bram_mask = bram_mask | mask(i) if port['protocol'] == "bram" else bram_mask
-        stream_mask = stream_mask | mask(i) if port['protocol'] == "stream" else bram_mask
+        stream_mask = stream_mask | mask(i) if port['protocol'] == "stream" else stream_mask
     dispatcherConfig['logic'] += "  assign port_mask = {{{}}};\n".format(', '.join(port_mask[::-1]))
     dispatcherConfig['logic'] += "  assign bram_mask = {};\n".format(bram_mask)
     dispatcherConfig['logic'] += "  assign stream_mask = {};\n".format(stream_mask)
@@ -620,13 +849,12 @@ def emitDispatcher(topConfig, prjConfig, outputdir):
         dispatcherConfig['logic'] += logic_fmt[port['protocol']].format(index=i, **port, **topConfig)
         dispatcherConfig['inst']  += instTemplate['pipe_in_dispatcher'].format(index=i, **port)
 
-    with open("./dispatcher_new_test.v", mode="r+") as f:
-    # with open(outputdir+"./src/hdl_components/dispatcher.v", mode="r+") as f:
+    with open(outputdir+"./src/hdl_components/dispatcher.v", mode="r+") as f:
         text = f.read()
         text = text.format(transfer_cnt=transfer_cnt, **topConfig, **bus, **dispatcherConfig)
         f.seek(0, 0)
-        # f.truncate(0)
-        # f.write(text)
+        f.truncate(0)
+        f.write(text)
 
 def getPortMapping(topConfig):
     flag_bit = topConfig['flag_width']
@@ -649,14 +877,15 @@ def getPortMapping(topConfig):
     param_mask = 0
     for bit in param_bits:
         param_mask = param_mask | mask(bit)
-    topConfig['param_mask'] = param_mask
+    topConfig['param_mask'] = param_mask if flag_bit else 0
 
 def getTopConfig(top, outputdir):
     # Parse output from HLS pass
 
-    file = outputdir + "./parse/" + top + ".json"
-    # with open(file, "r") as f:
-    #     topConfig = json.load(f)
+    file = outputdir + "./parse/top.json"
+    with open(file, "r") as f:
+        topConfig = json.load(f)
+    """
     topConfig = {
         'parallelism' : 200,
         'start_trigger' : 2000,
@@ -698,36 +927,40 @@ def getTopConfig(top, outputdir):
                 'depth'         : 10,
                 'lfsr_width'    : [32 for i in range(200)],
                 'buffer_depth'  : [10 for i in range(200)],
-                'protocol'     : "stream",
+                'protocol'     : "bram",
                 'is_input'      : True,
-                'is_output'     : False
+                'is_output'     : True
             }
         ],
         'return' : {
             'protocol' : "ap_ctrl_hs",
+            'void'     : True,
             'bitwidth' : 0
         }
     }
-
-    topConfig['start_trigger'] += 2 * topConfig['parallelism']
+    """
     stream_maxlen = 0
     bram_maxlen = 0
+    pec_maxlen = 0
     for port in topConfig['ports']:
         if port['protocol'] == "stream":
             if port['is_input'] and port['is_output']:
                 raise RuntimeError("Stream Ports cannot be bidirectional!")
             stream_maxlen = max(stream_maxlen, port['depth'])
-        bram_maxlen = max(bram_maxlen, port['depth']) if port['protocol'] == "bram" else bram_maxlen
-        port['depth'] += 2 * topConfig['parallelism'] if port['protocol'] == "stream" else 0
+        bram_maxlen = max(bram_maxlen, port['depth']) if port['protocol'] == "bram" and port['is_input'] else bram_maxlen
+        pec_maxlen = max(pec_maxlen, port['depth']) if port['protocol'] == "bram" and port['is_output'] else pec_maxlen
+
         port['buffer_width'] = [findNextPowerOf2(port['bitwidth'])] * topConfig['parallelism']
         port['buffer_depth'] = [max(16, findNextPowerOf2(depth)) for depth in port['buffer_depth']]
         port['lfsr_width'] = [width if width <= 32 and width > 1 else print("Warning: Unsupported LFSR Width!") for width in port['lfsr_width']]
 
     topConfig['streamlen'] = stream_maxlen
     topConfig['bramlen'] = bram_maxlen
+    topConfig['peclen'] = pec_maxlen
     topConfig['flag_width'] = 0
     getPortMapping(topConfig)
     topConfig['bits'] = max([port['portmap'][-1] for port in topConfig['ports']]) + 1
+    topConfig['return']['bitwidth'] = 1 if topConfig['return']['void'] else topConfig['return']['bitwidth']
 
     return topConfig
 
@@ -762,7 +995,7 @@ def quick_test(top, rootdir, outputdir):
     pass
 
 def genPediaPrj(top, rootdir, outputdir):
-    if True:
+    if False:
         random.seed(0)
         quick_test(top, rootdir, outputdir)
     else:
@@ -797,7 +1030,7 @@ def genPediaPrj(top, rootdir, outputdir):
 }
 
         # Copy HLS Sources
-        
+        SubstituteHLSTop(top, topConfig, outputdir)
 
         # Copy Pedia Components
         src = rootdir + "./templates/hdl_components/"
@@ -806,15 +1039,35 @@ def genPediaPrj(top, rootdir, outputdir):
             raise RuntimeError("Make sure PEDIA_ROOT is set properly!")
         if not os.path.exists(dst):
             os.makedirs(dst)
-        shutil.copytree(src, dst)
+        shutil.copytree(src, dst, dirs_exist_ok=True)
+        src = rootdir + "./templates/sim/"
+        dst = outputdir + "./src/sim/"
+        if not os.path.exists(dst):
+            os.makedirs(dst)
+        shutil.copytree(src, dst, dirs_exist_ok=True)
+
+        # Process Test Vecs
+        dumpDDRInitFile(topConfig, prjConfig, outputdir)
 
         # Generate Pedia Components
-        dispatcherConfig = genDispatcher(topConfig, prjConfig)
-        genVTop()
-        genSimTop()
-        processTV()
+        emitDispatcher(topConfig, prjConfig, outputdir)
+        emitVTop(top, topConfig, prjConfig, outputdir)
+        emitSimTop(top, topConfig, outputdir)
 
-        # 
+        # Generate Pedia Project
+        text = ""
+        with open(rootdir + "./templates/bd/bd.tcl", mode="r") as f:
+            text = f.read().format(**topConfig, **prjConfig)
+        with open(outputdir + "./src/bd/bd.tcl", mode="w") as f:
+            f.write(text)
+        prjScript = ["Makefile", "prjconfig.tcl", "prjbuild.tcl"]
+        src = rootdir + "./templates/prj/"
+        dst = outputdir + "./"
+        for file in prjScript:
+            with open(src+file, mode="r") as f:
+                text = f.read().format(**topConfig, **prjConfig)
+            with open(dst+file, mode="w") as f:
+                f.write(text)
 
 if __name__ == '__main__':
     rootdir = os.environ.get('PEDIA_ROOT')+"/"
@@ -830,9 +1083,3 @@ if __name__ == '__main__':
     else:
         raise RuntimeError("Too many or too few args!")
     genPediaPrj(top, rootdir, outputdir)
-        # test(sys.argv[1])
-        # with open(sys.argv[1]+"_new.vhd", mode="r+") as f:
-        #     text = f.read()
-        #     f.seek(0, 0)
-        #     f.truncate(0)
-        #     f.write(RBSubstitution(text))

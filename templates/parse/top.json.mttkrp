@@ -1,6 +1,9 @@
 {
+    "top: "mttkrp",
     "parallelism": 1,
-    "start": 12288,
+    "start_trigger": 12288,
+    "innerRB": false,
+    "portnum": 4,
     "ports": [
         {
             "name": "A",
@@ -12,7 +15,7 @@
             "buffer_depth": [
                 12288
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": true,
             "is_output": false
         },
@@ -26,7 +29,7 @@
             "buffer_depth": [
                 256
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": true,
             "is_output": false
         },
@@ -40,7 +43,7 @@
             "buffer_depth": [
                 256
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": true,
             "is_output": false
         },
@@ -54,9 +57,14 @@
             "buffer_depth": [
                 192
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": false,
             "is_output": true
         }
-    ]
+    ],
+    "return": {
+        "protocol": "ap_ctrl_hs",
+        "void": true,
+        "bitwidth": 0
+    }
 }

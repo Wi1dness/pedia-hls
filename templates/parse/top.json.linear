@@ -1,6 +1,8 @@
 {
+    "top": "linear",
     "parallelism": 200,
-    "start": 2000,
+    "start_trigger": 2000,
+    "innerRB": false,
     "portnum": 4,
     "ports": [
         {
@@ -411,7 +413,7 @@
                 200,
                 200
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": true,
             "is_output": false
         },
@@ -823,7 +825,7 @@
                 2000,
                 2000
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": true,
             "is_output": false
         },
@@ -1235,7 +1237,7 @@
                 10,
                 10
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": false,
             "is_output": true
         },
@@ -1647,9 +1649,14 @@
                 10,
                 10
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": true,
             "is_output": false
         }
-    ]
+    ],
+    "return": {
+        "protocol": "ap_ctrl_hs",
+        "void": true,
+        "bitwidth": 0
+    }
 }

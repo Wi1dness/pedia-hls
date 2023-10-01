@@ -1,6 +1,9 @@
 {
+    "top": "cnn",
     "parallelism": 1,
-    "start": 5376,
+    "start_trigger": 5376,
+    "innerRB": false,
+    "portnum": 3,
     "ports": [
         {
             "name": "cin",
@@ -12,7 +15,7 @@
             "buffer_depth": [
                 5376
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": true,
             "is_output": false
         },
@@ -26,7 +29,7 @@
             "buffer_depth": [
                 864
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": true,
             "is_output": false
         },
@@ -40,9 +43,14 @@
             "buffer_depth": [
                 2352
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": false,
             "is_output": true
         }
-    ]
+    ],
+    "return": {
+        "protocol": "ap_ctrl_hs",
+        "void": true,
+        "bitwidth": 0
+    }
 }

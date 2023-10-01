@@ -1,6 +1,9 @@
 {
+    "top": "ttmc",
     "parallelism": 1,
-    "start": 14336,
+    "start_trigger": 14336,
+    "innerRB": false,
+    "portnum": 4,
     "ports": [
         {
             "name": "A",
@@ -12,7 +15,7 @@
             "buffer_depth": [
                 4480
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": true,
             "is_output": false
         },
@@ -26,7 +29,7 @@
             "buffer_depth": [
                 1024
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": true,
             "is_output": false
         },
@@ -40,7 +43,7 @@
             "buffer_depth": [
                 512
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": true,
             "is_output": false
         },
@@ -54,9 +57,14 @@
             "buffer_depth": [
                 14336
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": false,
             "is_output": true
         }
-    ]
+    ],
+    "return": {
+        "protocol": "ap_ctrl_hs",
+        "void": true,
+        "bitwidth": 0
+    }
 }

@@ -1,6 +1,9 @@
 {
+    "top": "mm",
     "parallelism": 1,
-    "start": 3456,
+    "start_trigger": 3456,
+    "innerRB": false,
+    "portnum": 3,
     "ports": [
         {
             "name": "A",
@@ -12,7 +15,7 @@
             "buffer_depth": [
                 3528
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": true,
             "is_output": false
         },
@@ -26,7 +29,7 @@
             "buffer_depth": [
                 3456
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": true,
             "is_output": false
         },
@@ -40,9 +43,14 @@
             "buffer_depth": [
                 1296
             ],
-            "interface": "stream",
+            "protocol": "stream",
             "is_input": false,
             "is_output": true
         }
-    ]
+    ],
+    "return": {
+        "protocol": "ap_ctrl_hs",
+        "void": true,
+        "bitwidth": 0
+    }
 }
