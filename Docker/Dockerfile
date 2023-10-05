@@ -1,32 +1,37 @@
-FROM tgagor/centos:stream8
-ARG GID
+FROM ubuntu:22.04
 ARG UID
+ARG GID
 ARG VHLS_PATH
 RUN echo "Group ID: $GID"
 RUN echo "User ID: $UID"
 
 USER root
+RUN apt-get update -y && apt-get install apt-utils -y
+RUN DEBIAN_FRONTEND="noninteractive" apt-get -y install tzdata
 
-# Basic packages
-RUN dnf update -y 
-RUN dnf install -y gcc-c++ sudo vim openssh-clients \
-                   wget curl-devel expat-devel gettext-devel zlib-devel \
-                   perl-CPAN perl-devel git lld
+# Install basic packages
+RUN apt-get upgrade -y
+RUN apt-get update -y \
+    && apt-get install -y gcc-riscv64-unknown-elf \
+                          libgmp-dev python3 python3-pip g++\
+                          clang llvm lld clang-tidy clang-format \
+                          gcc-multilib gcc cmake sudo wget vim \
+                          curl tmux git bc locales libncurses5 \
+                          help2man
 
-# Vitis HLS dependences
-RUN dnf install -y https://extras.getpagespeed.com/release-latest.rpm \
-    && dnf install -y libXext libXrender libXtst gettext libtool \
-                   rpm-sign autoconf automake binutils bison \
-                   flex make patch pkgconfig redhat-rpm-config \
-                   rpm-build gperftools gperftools-devel ncurses-compat-libs
-RUN dnf install -y llvm graphviz lld clang python3 gcc-gfortran \
-                   glibc-devel python3-pip svn openssl openssl-devel \
-                   boost boost-devel llvm-devel java-11-openjdk-devel \
-                   scala parallel \
-    && dnf --enablerepo=powertools install -y \
-                   doxygen graphviz-devel glibc-static libstdc++-static
-RUN dnf install -y gmp-devel pcre-devel
-RUN dnf --enablerepo=powertools install texinfo -y
+RUN apt-get update -y \
+    && apt-get install -y autoconf automake libtool pkg-config \
+                          clang bison cmake mercurial ninja-build \
+                          samba flex texinfo time libglib2.0-dev \
+                          libpixman-1-dev libarchive-dev libarchive-tools \
+                          libbz2-dev libattr1-dev libcap-ng-dev \
+                          libexpat1-dev libgmp-dev libelf-dev cmake \
+                          coinor-cbc coinor-libcbc-dev
+RUN apt-get update -y \
+    && apt-get install -y libncurses5 gcc g++ clang llvm \
+                          graphviz make cmake libgraphviz-dev pkg-config \
+                          parallel default-jre default-jdk scala g++-multilib \
+                          z3 build-essential libboost-all-dev libssl-dev
 
 # Build the following packages from source:
 RUN mkdir -p /dkrPkgs
@@ -38,27 +43,8 @@ RUN cd /dkrPkgs \
     && ./bootstrap --prefix=/usr/local \
     && make -j $(grep -c ^processor /proc/cpuinfo) \
     && make install
-# python 3.8
-RUN dnf install python3 bzip2-devel libffi-devel xz-devel -y
-RUN cd /dkrPkgs \
-    && wget https://www.python.org/ftp/python/3.8.3/Python-3.8.3.tgz \
-    && tar xvf Python-3.8.3.tgz \
-    && cd Python-3.8*/ \
-    && ./configure --enable-optimizations --prefix=/usr/local \
-    && make install
-# Install SystemVerilog formatter
-RUN mkdir -p /srcPkgs \
-    && cd /srcPkgs \
-    && wget https://github.com/chipsalliance/verible/releases/download/v0.0-2985-g1cb5eb21/verible-v0.0-2985-g1cb5eb21-CentOS-7.9.2009-Core-x86_64.tar.gz \
-    && mkdir -p verible \
-    && tar xzvf verible-*-x86_64.tar.gz -C verible --strip-components 1
 
-# Append any packages you need here
-# RUN yum install -y ...
-RUN yum install -y htop 
-
-# LLVM dependences
-RUN rm -f /usr/lib/libtinfo.so; ln -s /usr/lib64/libtinfo.so.5 /usr/lib/libtinfo.so
+RUN locale-gen en_US.UTF-8
 
 CMD ["bash"]
 
@@ -78,7 +64,7 @@ ENV vhls $VHLS_PATH
 RUN printf "\
 \nsource ${vhls}/Vitis_HLS/2020.2/settings64.sh \
 \nexport LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:\$LIBRARY_PATH \
-\nexport PATH=/workspace/dass/bin:/workspace/dass/llvm/build/bin:/dkrPkgs/cmake-3.20.3/bin:/workspace/tools:/home/dev-user/.local/bin:/srcPkgs/verible/bin:\$PATH \
+\nexport PATH=/dkrPkgs/dist/bin:/workspace/dass/bin:/workspace/dass/llvm/build/bin:/dkrPkgs/cmake-3.20.3/bin:/workspace/tools:/home/dev-user/.local/bin:/srcPkgs/verible/bin:\$PATH \
 \n# Thread setup \
 \nexport nproc=\$(grep -c ^processor /proc/cpuinfo) \
 \n# Terminal color... \
