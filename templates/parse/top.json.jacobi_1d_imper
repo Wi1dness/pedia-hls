@@ -1,0 +1,42 @@
+{
+    "top": "jacobi_1d_imper",
+    "parallelism": 2,
+    "start_trigger": 0,
+    "innerRB": true,
+    "portnum": 2,
+    "ports": [
+        {
+            "name": "A",
+            "bitwidth": 32,
+            "depth": 100,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                16
+            ],
+            "protocol": "bram",
+            "is_input": true,
+            "is_output": true
+        },
+        {
+            "name": "B",
+            "bitwidth": 32,
+            "depth": 100,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                16
+            ],
+            "protocol": "bram",
+            "is_input": true,
+            "is_output": true
+        }
+    ],
+    "return": {
+        "protocol": "start_end",
+        "void": true,
+        "bitwidth": 0
+    }
+}

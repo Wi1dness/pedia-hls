@@ -1,0 +1,168 @@
+{
+    "top": "gemver",
+    "parallelism": 2,
+    "start_trigger": 1,
+    "innerRB": true,
+    "portnum": 11,
+    "ports": [
+        {
+            "name": "alpha",
+            "bitwidth": 32,
+            "depth": 1,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                1
+            ],
+            "protocol": "stream",
+            "is_input": true,
+            "is_output": false
+        },
+        {
+            "name": "beta",
+            "bitwidth": 32,
+            "depth": 1,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                1
+            ],
+            "protocol": "stream",
+            "is_input": true,
+            "is_output": false
+        },
+        {
+            "name": "A",
+            "bitwidth": 32,
+            "depth": 900,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                16
+            ],
+            "protocol": "bram",
+            "is_input": true,
+            "is_output": true
+        },
+        {
+            "name": "u1",
+            "bitwidth": 32,
+            "depth": 30,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                16
+            ],
+            "protocol": "bram",
+            "is_input": true,
+            "is_output": false
+        },
+        {
+            "name": "v1",
+            "bitwidth": 32,
+            "depth": 30,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                16
+            ],
+            "protocol": "bram",
+            "is_input": true,
+            "is_output": false
+        },
+        {
+            "name": "u2",
+            "bitwidth": 32,
+            "depth": 30,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                16
+            ],
+            "protocol": "bram",
+            "is_input": true,
+            "is_output": false
+        },
+        {
+            "name": "v2",
+            "bitwidth": 32,
+            "depth": 30,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                16
+            ],
+            "protocol": "bram",
+            "is_input": true,
+            "is_output": false
+        },
+        {
+            "name": "w",
+            "bitwidth": 32,
+            "depth": 30,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                16
+            ],
+            "protocol": "bram",
+            "is_input": true,
+            "is_output": true
+        },
+        {
+            "name": "x",
+            "bitwidth": 32,
+            "depth": 30,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                16
+            ],
+            "protocol": "bram",
+            "is_input": true,
+            "is_output": true
+        },
+        {
+            "name": "y",
+            "bitwidth": 32,
+            "depth": 30,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                16
+            ],
+            "protocol": "bram",
+            "is_input": true,
+            "is_output": false
+        },
+        {
+            "name": "z",
+            "bitwidth": 32,
+            "depth": 30,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                16
+            ],
+            "protocol": "bram",
+            "is_input": true,
+            "is_output": false
+        }
+    ],
+    "return": {
+        "protocol": "start_end",
+        "void": true,
+        "bitwidth": 0
+    }
+}

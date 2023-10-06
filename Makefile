@@ -4,11 +4,11 @@ group=$(if $(shell id -g),$(shell id -g),1000)
 
 # Build Docker container
 build-docker:
-	(cd Docker; docker build --build-arg UID=$(user) --build-arg GID=$(group) --build-arg VHLS_PATH=$(vhls) . --tag pedia-centos8)
+	(cd Docker; docker build --network=host --build-arg UID=$(user) --build-arg GID=$(group) --build-arg VHLS_PATH=$(vhls) . --tag pedia-centos8)
 
 # Enter Docker container
 shell: build-docker
-	docker run -it --hostname pedia-centos8 -u $(user) -v $(vhls):$(vhls) -v $(shell pwd):/workspace pedia-centos8:latest /bin/bash
+	docker run -it --network=host --hostname pedia-centos8 -u $(user) -v $(vhls):$(vhls) -v $(shell pwd):/workspace -v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY=unix$(DISPLAY) -e GDK_SCALE -e GDK_DPI_SCALE pedia-centos8:latest /bin/bash
 
 # Enter Docker container
 build:

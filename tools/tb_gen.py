@@ -123,7 +123,7 @@ instTemplate = {
         "  .ID_WIDTH     ({{rb_id_width}}),\n"
         "  .LFSR_LENGTH  ({{lfsr_width[{index}]}}),\n"
         "  .DATA_WIDTH   ({{bitwidth}})\n"
-        ") rb_{{name}}_inst_{index} (\n"
+        ") rb_outer_{{name}}_inst_{index} (\n"
         "  .clk          (clk),\n"
         "  .reset        (rst),\n\n"
 
@@ -168,7 +168,7 @@ instTemplate = {
             "chker # (\n"
             "  .DATA_WIDTH   ({{bitwidth}}),\n"
             "  .FIFO_DEPTH   ({{buffer_depth[{index}]}}),\n"
-            "  .NUM_OUT      ({{depth}}})\n"
+            "  .NUM_OUT      ({{depth}})\n"
             ") chker_{{name}}_inst_{index} (\n"
             "  .clk    (clk),\n"
             "  .rst    (rst),\n\n"
@@ -223,11 +223,18 @@ instTemplate = {
         "  .bresp      (s_axi_bresp   )\n"
         ");\n"
     ),
-    'HLS' : (
+    'HLS' : {
+        'ap_ctrl_hs' : (
         "{top} {top}_inst_{index} (\n"
         "{ports}\n"
         ");\n"
-    )
+        ),
+        'start_end' : (
+        "{top}_{index} {top}_inst_{index} (\n"
+        "{ports}\n"
+        ");\n"
+        )
+    }
 }
 
 HLSPortTemplate = {
@@ -430,12 +437,14 @@ def funcSub(matchobj):
     # 8 Bits Default LFSR Length
     seed_range = 2**8
     # Keep RB Probability Between 25% - 75%
-    threshold_range = (int(seed_range/4), int(seed_range*3/4))
-    seed = random.choice(range(seed_range))
-    threshold = random.choice(range(threshold_range[0], threshold_range[-1]))
+    # threshold_range = (int(seed_range/4), int(seed_range*3/4))
+    seed = random.choice(range(1, seed_range))
+    # threshold = random.choice(range(threshold_range[0], threshold_range[-1]))
+    threshold = int(seed_range / 2)
+    # threshold = 0
 
     inst = (
-        f"{matchobj.group(1)}: entity work.rb generic map (\n"
+        f"{matchobj.group(1)}: entity work.rb_inner generic map (\n"
         f"  LFSR_LENGTH => 8,\n"
         f"  LFSR_SEED   => {seed},\n"
         f"  THRESHOLD   => {threshold},\n"
@@ -443,7 +452,7 @@ def funcSub(matchobj):
         f"port map (\n"
         f"  clk     =>  {matchobj.group(6)},\n"
         f"  reset     =>  {matchobj.group(7)},\n"
-        f"  start   =>  \'1\',\n"
+        f"  start   =>  std_logic\'(\'1\'),\n"
         f"  i_valid =>  {matchobj.group(9)},\n"
         f"  i_ready =>  {matchobj.group(10)},\n"
         f"  i_data  =>  {matchobj.group(8)},\n"
@@ -458,18 +467,21 @@ def funcSub(matchobj):
 def SubstituteHLSTop(top, topConfig, outputdir):
     if topConfig['innerRB']:
         name_pattern = r'Buffer_naive(.+?)(?=_|:)'
-        name_sub = r'RB_\1'
-        inst_pattern = r'(RB\w+?): entity work\.transpFifo\(arch\) generic map \((\d+)\D(\d+)\D(\d+)\D(\d+)\D\d+\)[\r\n\t]+port map \([\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+)[\r\n\t]+\);'
+        name_sub = r'rb_inner_\1'
+        inst_pattern = r'(rb\w+?): entity work\.transpFifo\(arch\) generic map \((\d+)\D(\d+)\D(\d+)\D(\d+)\D\d+\)[\r\n\t]+port map \([\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+)[\r\n\t]+\);'
 
         fname = outputdir+"./src/hls_export/"+top
-        fname = fname+".v" if os.path.exists(fname+".v") else fname+".vhd" if os.path.exists(fname+".vhd") else fname+"_new.vhd"
-        with open(fname, "r+") as f:
-            text = f.read()
-            text = re.sub(name_pattern, name_sub, text)
-            text = re.sub(inst_pattern, funcSub, text)
-            f.seek(0, 0)
-            f.truncate(0)
-            f.write(text)
+        suffix = ".v" if os.path.exists(fname+".v") else ".vhd" if os.path.exists(fname+".vhd") else "_new.vhd" 
+        with open(fname+suffix, "r+") as f:
+            original_text = f.read()
+
+        for index in range(topConfig['parallelism']):
+            with open(fname+"_"+str(index)+suffix, "w") as f:
+                modified_text = re.sub(name_pattern, name_sub, original_text)
+                modified_text = re.sub(inst_pattern, funcSub, modified_text)
+                modified_text = modified_text.replace("entity "+top, "entity "+top+"_"+str(index))
+                modified_text = modified_text.replace("of "+top+" is", "of "+top+"_"+str(index)+" is")
+                f.write(modified_text)
 
 def emitSimTop(top, topConfig, outputdir):
     with open(outputdir+"./src/sim/simTop.v", mode="r+") as f:
@@ -621,15 +633,13 @@ def emitVTop(top, topConfig, prjConfig, outputdir):
             "{name}_check_end[{index}]".format(index=index, **port) for port in topConfig['ports'] if port['is_output']
         ]) for index in reversed(range(parallelism))
     ]
-    check_end_expr = ', '.join(check_end_expr)
-    check_end_expr = check_end_expr if check_end_expr != "" else "PARALLELISM{1'b1}"
+    check_end_expr = ', '.join(check_end_expr) if check_end_expr[0] != "" else "PARALLELISM{1'b1}"
     port_error_expr = [
         ' & '.join([
             "{name}_err[{index}]".format(index=index, **port) for port in topConfig['ports'] if port['is_output']
         ]) for index in reversed(range(parallelism))
     ]
-    port_error_expr = ', '.join(port_error_expr)
-    port_error_expr = port_error_expr if port_error_expr != "" else "PARALLELISM{1'b0}"
+    port_error_expr = ', '.join(port_error_expr) if port_error_expr[0] != "" else "PARALLELISM{1'b0}"
 
     VTopConfig['logic'] += logic_fmt[topConfig['return']['protocol']].format(**topConfig)
     VTopConfig['logic'] += (
@@ -742,7 +752,7 @@ def emitVTop(top, topConfig, prjConfig, outputdir):
         if topConfig['return']['protocol'] == "ap_ctrl_hs" and not topConfig['return']['void']:
             HLSPorts += "  .ap_return       (ap_return[{index}]),\n".format(index=index)
         HLSPorts += HLSPortTemplateLocal['block'].format(index=index)
-        HLSInst = instTemplate['HLS'].format(top=top, index=index, ports=HLSPorts)
+        HLSInst = instTemplate['HLS'][topConfig['return']['protocol']].format(top=top, index=index, ports=HLSPorts)
         VTopConfig['inst'] += HLSInst
 
     # Generate Module Top
@@ -885,60 +895,7 @@ def getTopConfig(top, outputdir):
     file = outputdir + "./parse/top.json"
     with open(file, "r") as f:
         topConfig = json.load(f)
-    """
-    topConfig = {
-        'parallelism' : 200,
-        'start_trigger' : 2000,
-        'portnum' : 4,
-        'ports' : [
-            {
-                'name'          : "data_in",
-                'bitwidth'      : 32,
-                'depth'         : 200,
-                'lfsr_width'    : [32 for i in range(200)],
-                'buffer_depth'  : [200 for i in range(200)],
-                'protocol'     : "stream",
-                'is_input'      : True,
-                'is_output'     : False
-            },
-            {
-                'name'          : "weight",
-                'bitwidth'      : 32,
-                'depth'         : 2000,
-                'lfsr_width'    : [32 for i in range(200)],
-                'buffer_depth'  : [2000 for i in range(200)],
-                'protocol'     : "stream",
-                'is_input'      : True,
-                'is_output'     : False
-            },
-            {
-                'name'          : "data_out",
-                'bitwidth'      : 32,
-                'depth'         : 10,
-                'lfsr_width'    : [32 for i in range(200)],
-                'buffer_depth'  : [10 for i in range(200)],
-                'protocol'     : "stream",
-                'is_input'      : False,
-                'is_output'     : True
-            },
-            {
-                'name'          : "bias",
-                'bitwidth'      : 32,
-                'depth'         : 10,
-                'lfsr_width'    : [32 for i in range(200)],
-                'buffer_depth'  : [10 for i in range(200)],
-                'protocol'     : "bram",
-                'is_input'      : True,
-                'is_output'     : True
-            }
-        ],
-        'return' : {
-            'protocol' : "ap_ctrl_hs",
-            'void'     : True,
-            'bitwidth' : 0
-        }
-    }
-    """
+ 
     stream_maxlen = 0
     bram_maxlen = 0
     pec_maxlen = 0
@@ -953,6 +910,8 @@ def getTopConfig(top, outputdir):
         port['buffer_width'] = [findNextPowerOf2(port['bitwidth'])] * topConfig['parallelism']
         port['buffer_depth'] = [max(16, findNextPowerOf2(depth)) for depth in port['buffer_depth']]
         port['lfsr_width'] = [width if width <= 32 and width > 1 else print("Warning: Unsupported LFSR Width!") for width in port['lfsr_width']]
+        port['buffer_depth'] = padList(port['buffer_depth'], topConfig['parallelism'], port['buffer_depth'][0])
+        port['lfsr_width'] = padList(port['lfsr_width'], topConfig['parallelism'], port['lfsr_width'][0])
 
     topConfig['streamlen'] = stream_maxlen
     topConfig['bramlen'] = bram_maxlen
@@ -964,9 +923,22 @@ def getTopConfig(top, outputdir):
 
     return topConfig
 
-def quick_test(top, rootdir, outputdir):
+def genPediaPrj(top, rootdir, outputdir):
+    benchmarks = ["fir", "gemver", "histogram", "iir", "image_resize", "insertion_sort", "jacobi_1d_imper", "video_filter"]
+    isBenchmark = True if top in benchmarks else False
+
+    random.seed(0)
+    if not os.path.exists(outputdir):
+        os.mkdir(outputdir)
+
+    # Get HLS DUT Config
+    if not os.path.exists(outputdir+"./parse/"):
+        os.mkdir(outputdir+"./parse/")
+    if isBenchmark:
+        shutil.copy(rootdir+"./templates/parse/top.json."+top, outputdir+"./parse/top.json")
     topConfig = getTopConfig(top, outputdir)
 
+    # Set Project Config
     prjConfig = {
         'part'      : "xczu19eg-ffvc1760-2-i",
         'M_AXI'     : {
@@ -979,95 +951,69 @@ def quick_test(top, rootdir, outputdir):
             'resp_width' : 2
         },
         'S_AXI'     : {
-            'periph_base'   : 0x0A0000000,
-            'periph_range'  : 0x00000100,
-            'addr_width' : 8,
-            'data_width' : 32,
-            'id_width'   : 0,
-            'user_width' : 0,
-            'resp_width' : 2
+            'periph_base'  : 0x0A0000000,
+            'periph_range' : 0x00000100,
+            'addr_width'   : 8,
+            'data_width'   : 32,
+            'id_width'     : 0,
+            'user_width'   : 0,
+            'resp_width'   : 2
         }
-    }
-
-    emitDispatcher(topConfig, prjConfig, outputdir)
-    # emitVTop(top, topConfig, prjConfig, outputdir)
-
-    pass
-
-def genPediaPrj(top, rootdir, outputdir):
-    if False:
-        random.seed(0)
-        quick_test(top, rootdir, outputdir)
-    else:
-        random.seed(0)
-        if not os.path.exists(outputdir):
-            os.mkdir(outputdir)
-
-        # Get HLS DUT Config
-        topConfig = getTopConfig(top, outputdir)
-
-        # Set Project Config
-        prjConfig = {
-            'part'      : "xczu19eg-ffvc1760-2-i",
-            'M_AXI'     : {
-                'ddr_base'   : 0x000000000,
-                'ddr_range'  : 0x80000000,
-                'addr_width' : 49,
-                'data_width' : 128,
-                'id_width'   : 6,
-                'user_width' : 1,
-                'resp_width' : 2
-            },
-            'S_AXI'     : {
-                'periph_base'  : 0x0A0000000,
-                'periph_range' : 0x00000100,
-                'addr_width'   : 8,
-                'data_width'   : 32,
-                'id_width'     : 0,
-                'user_width'   : 0,
-                'resp_width'   : 2
-            }
 }
 
-        # Copy HLS Sources
-        SubstituteHLSTop(top, topConfig, outputdir)
+    # Copy HLS Sources
+    if os.path.exists(outputdir+"./src/hls_export"):
+        shutil.rmtree(outputdir+"./src/hls_export")
+    if isBenchmark:
+        shutil.copytree(rootdir+"./templates/src/hls_export/"+top, outputdir+"./src/hls_export", dirs_exist_ok=True)
+    SubstituteHLSTop(top, topConfig, outputdir)
 
-        # Copy Pedia Components
-        src = rootdir + "./templates/hdl_components/"
-        dst = outputdir + "./src/hdl_components/"
-        if not os.path.exists(src):
-            raise RuntimeError("Make sure PEDIA_ROOT is set properly!")
-        if not os.path.exists(dst):
-            os.makedirs(dst)
-        shutil.copytree(src, dst, dirs_exist_ok=True)
-        src = rootdir + "./templates/sim/"
-        dst = outputdir + "./src/sim/"
-        if not os.path.exists(dst):
-            os.makedirs(dst)
-        shutil.copytree(src, dst, dirs_exist_ok=True)
+    # Copy Pedia Components
+    src = rootdir + "./templates/src/hdl_components/"
+    dst = outputdir + "./src/hdl_components/"
+    if not os.path.exists(src):
+        raise RuntimeError("Make sure PEDIA_ROOT is set properly!")
+    if not os.path.exists(dst):
+        os.makedirs(dst)
+    shutil.copytree(src, dst, dirs_exist_ok=True)
+    src = rootdir + "./templates/src/sim/"
+    dst = outputdir + "./src/sim/"
+    if not os.path.exists(dst):
+        os.makedirs(dst)
+    shutil.copytree(src, dst, dirs_exist_ok=True)
 
-        # Process Test Vecs
-        dumpDDRInitFile(topConfig, prjConfig, outputdir)
+    # Process Test Vecs
+    if os.path.exists(outputdir+"./src/misc"):
+        shutil.rmtree(outputdir+"./src/misc")
+    if isBenchmark:
+        shutil.copytree(rootdir+"./templates/src/misc/"+top, outputdir+"./src/misc", dirs_exist_ok=True)
+    dumpDDRInitFile(topConfig, prjConfig, outputdir)
 
-        # Generate Pedia Components
-        emitDispatcher(topConfig, prjConfig, outputdir)
-        emitVTop(top, topConfig, prjConfig, outputdir)
-        emitSimTop(top, topConfig, outputdir)
+    # Generate Pedia Components
+    emitDispatcher(topConfig, prjConfig, outputdir)
+    emitVTop(top, topConfig, prjConfig, outputdir)
+    emitSimTop(top, topConfig, outputdir)
 
-        # Generate Pedia Project
-        text = ""
-        with open(rootdir + "./templates/bd/bd.tcl", mode="r") as f:
+    # Generate Pedia Project
+    text = ""
+    with open(rootdir + "./templates/src/bd/bd.tcl", mode="r") as f:
+        text = f.read().format(**topConfig, **prjConfig)
+    if not os.path.exists(outputdir+"./src/bd"):
+        os.mkdir(outputdir+"./src/bd")
+    with open(outputdir + "./src/bd/bd.tcl", mode="w") as f:
+        f.write(text)
+
+    prjScript = ["Makefile", "prjconfig.tcl", "prjbuild.tcl", "prjstats.tcl"]
+    src = rootdir + "./templates/prj/"
+    dst = outputdir + "./prj/"
+    if os.path.exists(dst):
+        shutil.rmtree(dst)
+    os.mkdir(dst)
+    for file in prjScript:
+        with open(src+file, mode="r") as f:
             text = f.read().format(**topConfig, **prjConfig)
-        with open(outputdir + "./src/bd/bd.tcl", mode="w") as f:
+        with open(dst+file, mode="w") as f:
             f.write(text)
-        prjScript = ["Makefile", "prjconfig.tcl", "prjbuild.tcl"]
-        src = rootdir + "./templates/prj/"
-        dst = outputdir + "./"
-        for file in prjScript:
-            with open(src+file, mode="r") as f:
-                text = f.read().format(**topConfig, **prjConfig)
-            with open(dst+file, mode="w") as f:
-                f.write(text)
 
 if __name__ == '__main__':
     rootdir = os.environ.get('PEDIA_ROOT')+"/"

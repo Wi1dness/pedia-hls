@@ -6,6 +6,21 @@ RUN echo "Group ID: $GID"
 RUN echo "User ID: $UID"
 
 USER root
+RUN cp /etc/apt/sources.list /etc/apt/sources.list.bak
+RUN printf "\
+\ndeb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy main restricted universe multiverse \
+\n# deb-src http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy main restricted universe multiverse \
+\ndeb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-updates main restricted universe multiverse \
+\n# deb-src http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-updates main restricted universe multiverse \
+\ndeb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-backports main restricted universe multiverse \
+\n# deb-src http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-backports main restricted universe multiverse \
+\n \
+\ndeb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-security main restricted universe multiverse \
+\n# deb-src http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-security main restricted universe multiverse \
+\n \
+\n# deb http://security.ubuntu.com/ubuntu/ jammy-security main restricted universe multiverse \
+\n# # deb-src http://security.ubuntu.com/ubuntu/ jammy-security main restricted universe multiverse \
+\n" > /etc/apt/sources.list
 RUN apt-get update -y && apt-get install apt-utils -y
 RUN DEBIAN_FRONTEND="noninteractive" apt-get -y install tzdata
 
@@ -37,7 +52,7 @@ RUN apt-get update -y \
 RUN mkdir -p /dkrPkgs
 # cmake 3.20
 RUN cd /dkrPkgs \
-    && wget https://github.com/Kitware/CMake/releases/download/v3.20.3/cmake-3.20.3.tar.gz \
+    && wget https://ghproxy.com/github.com/Kitware/CMake/releases/download/v3.20.3/cmake-3.20.3.tar.gz \
     && tar zxvf cmake-3.20.3.tar.gz \
     && cd cmake-3.20.3 \
     && ./bootstrap --prefix=/usr/local \
@@ -56,8 +71,8 @@ USER dev-user
 
 # Install Python formatter
 ENV PATH="${PATH}:/home/dev-user/.local/bin"
-RUN pip3 install --user --upgrade pip \
-    && pip3 install yapf colorlog 
+RUN pip3 install -i https://pypi.tuna.tsinghua.edu.cn/simple --user --upgrade pip \
+    && pip3 install -i https://pypi.tuna.tsinghua.edu.cn/simple yapf colorlog 
 
 # Add environment variables
 ENV vhls $VHLS_PATH

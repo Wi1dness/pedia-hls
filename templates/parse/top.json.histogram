@@ -1,0 +1,70 @@
+{
+    "top": "histogram",
+    "parallelism": 3,
+    "start_trigger": 1,
+    "innerRB": true,
+    "portnum": 4,
+    "ports": [
+        {
+            "name": "feature",
+            "bitwidth": 32,
+            "depth": 1000,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                16
+            ],
+            "protocol": "bram",
+            "is_input": true,
+            "is_output": false
+        },
+        {
+            "name": "weight",
+            "bitwidth": 32,
+            "depth": 1000,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                16
+            ],
+            "protocol": "bram",
+            "is_input": true,
+            "is_output": false
+        },
+        {
+            "name": "hist",
+            "bitwidth": 32,
+            "depth": 1000,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                16
+            ],
+            "protocol": "bram",
+            "is_input": true,
+            "is_output": true
+        },
+        {
+            "name": "n",
+            "bitwidth": 32,
+            "depth": 1,
+            "lfsr_width": [
+                16
+            ],
+            "buffer_depth": [
+                1
+            ],
+            "protocol": "stream",
+            "is_input": true,
+            "is_output": false
+        }
+    ],
+    "return": {
+        "protocol": "start_end",
+        "void": true,
+        "bitwidth": 0
+    }
+}
