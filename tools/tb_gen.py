@@ -465,6 +465,10 @@ def funcSub(matchobj):
     return inst
 
 def SubstituteHLSTop(top, topConfig, outputdir):
+    skip = 0
+    if skip:
+        for i in range(skip):
+            unused = random.choice(range(1, 2 ** 8))
     if topConfig['innerRB']:
         name_pattern = r'Buffer_naive(.+?)(?=_|:)'
         name_sub = r'rb_inner_\1'
@@ -475,13 +479,13 @@ def SubstituteHLSTop(top, topConfig, outputdir):
         with open(fname+suffix, "r+") as f:
             original_text = f.read()
 
-        for index in range(topConfig['parallelism']):
-            with open(fname+"_"+str(index)+suffix, "w") as f:
+        with open(fname+suffix, "w") as f:
+            for index in range(topConfig['parallelism']):
                 modified_text = re.sub(name_pattern, name_sub, original_text)
                 modified_text = re.sub(inst_pattern, funcSub, modified_text)
                 modified_text = modified_text.replace("entity "+top, "entity "+top+"_"+str(index))
                 modified_text = modified_text.replace("of "+top+" is", "of "+top+"_"+str(index)+" is")
-                f.write(modified_text)
+                f.write(modified_text+"\n")
 
 def emitSimTop(top, topConfig, outputdir):
     with open(outputdir+"./src/sim/simTop.v", mode="r+") as f:
