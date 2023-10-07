@@ -808,8 +808,8 @@ def emitDispatcher(topConfig, prjConfig, outputdir):
             # "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & fork_{name}_data[0]}}}};\n"
             "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_STREAM)}}}};\n"
             "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_RB)}}}};\n"
-            "  assign fork_ready[{index}] = (fork_{name}_data[2:0] == UPDATE_RB) ? {name}_param_ready :\n"
-            "                               (fork_{name}_data[2:0] == UPDATE_STREAM) ? {name}_tv_ready : 1'b1;\n"
+            "  assign fork_ready[{index}] = (fork_{name}_data[2:0] == UPDATE_RB) ? &{name}_param_ready :\n"
+            "                               (fork_{name}_data[2:0] == UPDATE_STREAM) ? &{name}_tv_ready : 1'b1;\n"
             "  assign {name}_data = fork_{name}_data[{portwidth}+3-1:{flag_width} + 3];\n"
             "  assign map_{name}_data = {{packed_data[{portmap[1]}:{portmap[0]}], state_curr}};\n\n"
         ),
@@ -826,8 +826,8 @@ def emitDispatcher(topConfig, prjConfig, outputdir):
             # "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & fork_{name}_data[0]}}}};\n"
             "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_BRAM)}}}};\n"
             "  assign {name}_pec_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == POSTEXECCHK)}}}};\n"
-            "  assign fork_ready[{index}] = (fork_{name}_data[2:0] == UPDATE_BRAM) ? {name}_tv_ready :\n"
-            "                               (fork_{name}_data[2:0] == POSTEXECCHK) ? {name}_pec_ready : 1'b1;\n"
+            "  assign fork_ready[{index}] = (fork_{name}_data[2:0] == UPDATE_BRAM) ? &{name}_tv_ready :\n"
+            "                               (fork_{name}_data[2:0] == POSTEXECCHK) ? &{name}_pec_ready : 1'b1;\n"
             "  assign {name}_data = fork_{name}_data[{portwidth}+3-1:{flag_width} + 3];\n"
             "  assign map_{name}_data = {{packed_data[{portmap[1]}:{portmap[0]}], state_curr}};\n\n"
         )
