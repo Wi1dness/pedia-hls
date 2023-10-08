@@ -1,6 +1,6 @@
 {
     "top": "fir",
-    "parallelism": 2,
+    "parallelism": 300,
     "start_trigger": 0,
     "innerRB": true,
     "portnum": 2,

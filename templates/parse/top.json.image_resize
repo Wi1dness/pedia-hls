@@ -1,6 +1,6 @@
 {
     "top": "image_resize",
-    "parallelism": 2,
+    "parallelism": 150,
     "start_trigger": 1,
     "innerRB": true,
     "portnum": 2,

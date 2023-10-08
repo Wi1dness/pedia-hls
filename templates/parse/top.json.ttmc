@@ -10,7 +10,7 @@
             "bitwidth": 512,
             "depth": 4480,
             "lfsr_width": [
-                32
+                16
             ],
             "buffer_depth": [
                 4480
@@ -24,7 +24,7 @@
             "bitwidth": 512,
             "depth": 1024,
             "lfsr_width": [
-                32
+                16
             ],
             "buffer_depth": [
                 1024
@@ -38,7 +38,7 @@
             "bitwidth": 512,
             "depth": 512,
             "lfsr_width": [
-                32
+                16
             ],
             "buffer_depth": [
                 512
@@ -52,7 +52,7 @@
             "bitwidth": 512,
             "depth": 17920,
             "lfsr_width": [
-                32
+                16
             ],
             "buffer_depth": [
                 14336

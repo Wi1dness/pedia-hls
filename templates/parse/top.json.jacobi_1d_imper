@@ -1,6 +1,6 @@
 {
     "top": "jacobi_1d_imper",
-    "parallelism": 2,
+    "parallelism": 150,
     "start_trigger": 0,
     "innerRB": true,
     "portnum": 2,

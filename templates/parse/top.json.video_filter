@@ -1,6 +1,6 @@
 {
     "top": "video_filter",
-    "parallelism": 2,
+    "parallelism": 80,
     "start_trigger": 1,
     "innerRB": true,
     "portnum": 5,

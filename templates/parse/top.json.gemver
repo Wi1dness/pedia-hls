@@ -1,6 +1,6 @@
 {
     "top": "gemver",
-    "parallelism": 2,
+    "parallelism": 20,
     "start_trigger": 1,
     "innerRB": true,
     "portnum": 11,
