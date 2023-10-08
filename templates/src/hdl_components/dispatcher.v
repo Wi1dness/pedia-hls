@@ -72,10 +72,10 @@ module dispatcher # (
   localparam NUM_PORT = {portnum};
   localparam START_TRIGGER = {start_trigger};
   localparam PARALLELISM = {parallelism};
-  localparam PARAM_LEN = STREAM_LEN ? (2 * PARALLELISM) : 0;
-  localparam PARAM_LEN_WIDTH = $clog2(PARAM_LEN);
   localparam STREAM_LEN = {streamlen};
   localparam STREAM_LEN_WIDTH = $clog2(STREAM_LEN);
+  localparam PARAM_LEN = STREAM_LEN ? (2 * PARALLELISM) : 0;
+  localparam PARAM_LEN_WIDTH = $clog2(PARAM_LEN);
   localparam BRAM_LEN = {bramlen};
   localparam BRAM_LEN_WIDTH = $clog2(BRAM_LEN);
   localparam PEC_LEN = {peclen};

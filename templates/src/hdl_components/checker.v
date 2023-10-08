@@ -23,7 +23,6 @@ module chker # (
 );
   localparam OUT_CNT_WIDTH = $clog2(NUM_OUT);
 
-  wire ret_prog_full, ret_prog_empty;
   wire ret_valid, ret_ready, ret_hs, ref_valid, ref_ready, ref_hs; 
   wire [DATA_WIDTH-1:0] ret_data, ref_data;
   reg  [OUT_CNT_WIDTH:0] out_cnt;
@@ -44,7 +43,7 @@ module chker # (
 
   sync_fifo # (
     .DATA_WIDTH           (DATA_WIDTH       ),
-    .DATA_DEPTH           (FIFO_DEPTH       ),
+    .DATA_DEPTH           (16               ),
     .PROG_EMPTY_THRESH    (10               ),
     .PROG_FULL_THRESH     (10               )
   ) sync_fifo_ret_inst (
@@ -53,11 +52,10 @@ module chker # (
     .wr_valid             (dut_valid          ),
     .wr_ready             (dut_ready          ),
     .wr_data              (dut_data           ),
-    .prog_full            (ret_prog_full      ),
+    .almost_full          (                   ),
     .rd_valid             (ret_valid          ),
     .rd_ready             (ret_ready          ),
-    .rd_data              (ret_data           ),
-    .prog_empty           (ret_prog_empty     )
+    .rd_data              (ret_data           )
   );
 
   assign ref_ready = (!ref_valid | ret_valid) && ~check_end;

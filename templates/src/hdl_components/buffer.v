@@ -17,7 +17,7 @@ module buffer # (
   output [DATA_WIDTH-1:0] dut_data
 );
 
-  wire prog_full, prog_empty;
+  wire wr_ready, almost_full;
 
   sync_fifo # (
     .DATA_WIDTH           (DATA_WIDTH       ),
@@ -28,13 +28,13 @@ module buffer # (
     .clk                  (clk                ),
     .rst                  (rst                ),
     .wr_valid             (mem_valid          ),
-    .wr_ready             (mem_ready          ),
+    .wr_ready             (wr_ready           ),
     .wr_data              (mem_data           ),
-    .prog_full            (prog_full          ),
+    .almost_full          (almost_full        ),
     .rd_valid             (dut_valid          ),
     .rd_ready             (dut_ready          ),
-    .rd_data              (dut_data           ),
-    .prog_empty           (prog_empty         )
+    .rd_data              (dut_data           )
   );
 
+  assign mem_ready = wr_ready & ~almost_full;
 endmodule

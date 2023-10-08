@@ -12,13 +12,12 @@ module sync_fifo # (
   input  wr_valid,
   output wr_ready,
   input [DATA_WIDTH-1:0] wr_data,
-  output prog_full,
+  output almost_full,
 
   // output port
   output rd_valid,
   input  rd_ready,
-  output [DATA_WIDTH-1:0] rd_data,
-  output prog_empty
+  output [DATA_WIDTH-1:0] rd_data
 );
 
   localparam DATA_COUNT_WIDTH = $clog2(DATA_DEPTH)+1;
@@ -46,13 +45,13 @@ module sync_fifo # (
     .READ_DATA_WIDTH(DATA_WIDTH),
     .READ_MODE("fwft"),
     .SIM_ASSERT_CHK(0),
-    .USE_ADV_FEATURES("0606"),
+    .USE_ADV_FEATURES("0009"),
     .WAKEUP_TIME(0),
     .WRITE_DATA_WIDTH(DATA_WIDTH),
     .WR_DATA_COUNT_WIDTH(DATA_COUNT_WIDTH)
  ) xpm_fifo_sync_inst (
     .almost_empty(),
-    .almost_full(),
+    .almost_full(almost_full),
     .data_valid(),
     .dbiterr(),
     .dout(rd_data),
