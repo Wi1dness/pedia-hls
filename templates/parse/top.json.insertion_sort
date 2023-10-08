@@ -1,6 +1,6 @@
 {
     "top": "insertion_sort",
-    "parallelism": 2,
+    "parallelism": 100,
     "start_trigger": 1,
     "innerRB": true,
     "portnum": 2,

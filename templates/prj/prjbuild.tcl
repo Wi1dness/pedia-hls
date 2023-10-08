@@ -8,8 +8,19 @@ file mkdir $outputDir
 create_project -part $deviceName -f $projName $outputDir
 
 # setup design sources and constraints
+set obj [ get_filesets sources_1 ]
+
+if {{ [ file isdirectory "$repoPath/{top}" ] }} {{
+  set_property "ip_repo_paths" "[ file normalize "$repoPath" ]" $obj
+  update_ip_catalog -rebuild
+
+  create_ip -name "{top}" -vendor xilinx.com -library hls -version 1.0 -module_name "{top}_ip"
+  set_property generate_synth_checkpoint false [ get_files *.xci ]
+}} else {{
+  add_files -fileset sources_1 [ glob ../src/hls_export/*.v ../src/hls_export/*.vh ../src/hls_export/*.vhd ]
+}}
+
 add_files -fileset sources_1 [ glob ../src/hdl_components/*.v ../src/hdl_components/*.vhd]
-add_files -fileset sources_1 [ glob ../src/hls_export/*.v ../src/hls_export/*.vh ../src/hls_export/*.vhd]
 update_compile_order -fileset sources_1
 
 # create block design
@@ -18,7 +29,6 @@ create_top_bd
 set bd_wrapper [ make_wrapper -files [ get_files -quiet top.bd ] -top ]
 
 add_files -norecurse $bd_wrapper
-set obj [ get_filesets sources_1 ]
 set_property -name "top" -value "top_wrapper" -objects $obj
 
 # setup simulation sources

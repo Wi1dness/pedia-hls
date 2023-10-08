@@ -225,7 +225,7 @@ instTemplate = {
     ),
     'HLS' : {
         'ap_ctrl_hs' : (
-        "{top} {top}_inst_{index} (\n"
+        "{top}_ip {top}_inst_{index} (\n"
         "{ports}\n"
         ");\n"
         ),
@@ -465,10 +465,6 @@ def funcSub(matchobj):
     return inst
 
 def SubstituteHLSTop(top, topConfig, outputdir):
-    skip = 0
-    if skip:
-        for i in range(skip):
-            unused = random.choice(range(1, 2 ** 8))
     if topConfig['innerRB']:
         name_pattern = r'Buffer_naive(.+?)(?=_|:)'
         name_sub = r'rb_inner_\1'
@@ -810,8 +806,8 @@ def emitDispatcher(topConfig, prjConfig, outputdir):
             "  end\n\n"
             # "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & ~fork_{name}_data[0]}}}};\n"
             # "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & fork_{name}_data[0]}}}};\n"
-            "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_STREAM)}}}};\n"
-            "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_RB)}}}};\n"
+            "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_STREAM) & fork_ready[{index}]}}}};\n"
+            "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_RB) & fork_ready[{index}]}}}};\n"
             "  assign fork_ready[{index}] = (fork_{name}_data[2:0] == UPDATE_RB) ? &{name}_param_ready :\n"
             "                               (fork_{name}_data[2:0] == UPDATE_STREAM) ? &{name}_tv_ready : 1'b1;\n"
             "  assign {name}_data = fork_{name}_data[{portwidth}+3-1:{flag_width} + 3];\n"
@@ -828,8 +824,8 @@ def emitDispatcher(topConfig, prjConfig, outputdir):
             "  end\n\n"
             # "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & ~fork_{name}_data[0]}}}};\n"
             # "  assign {name}_param_valid = {{PARALLELISM{{fork_valid[{index}] & fork_{name}_data[0]}}}};\n"
-            "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_BRAM)}}}};\n"
-            "  assign {name}_pec_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == POSTEXECCHK)}}}};\n"
+            "  assign {name}_tv_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == UPDATE_BRAM) & fork_ready[{index}]}}}};\n"
+            "  assign {name}_pec_valid = {{PARALLELISM{{fork_valid[{index}] & (fork_{name}_data[2:0] == POSTEXECCHK) & fork_ready[{index}]}}}};\n"
             "  assign fork_ready[{index}] = (fork_{name}_data[2:0] == UPDATE_BRAM) ? &{name}_tv_ready :\n"
             "                               (fork_{name}_data[2:0] == POSTEXECCHK) ? &{name}_pec_ready : 1'b1;\n"
             "  assign {name}_data = fork_{name}_data[{portwidth}+3-1:{flag_width} + 3];\n"
@@ -928,8 +924,10 @@ def getTopConfig(top, outputdir):
     return topConfig
 
 def genPediaPrj(top, rootdir, outputdir):
-    benchmarks = ["fir", "gemver", "histogram", "iir", "image_resize", "insertion_sort", "jacobi_1d_imper", "video_filter"]
+    benchmarks = ["mm", "fir", "gemver", "histogram", "iir", "image_resize", "insertion_sort", "jacobi_1d_imper", "video_filter"]
     isBenchmark = True if top in benchmarks else False
+    vitisExport = ["mm"]
+    isArchive = True if top in vitisExport else False
 
     random.seed(0)
     if not os.path.exists(outputdir):
@@ -969,7 +967,10 @@ def genPediaPrj(top, rootdir, outputdir):
     if os.path.exists(outputdir+"./src/hls_export"):
         shutil.rmtree(outputdir+"./src/hls_export")
     if isBenchmark:
-        shutil.copytree(rootdir+"./templates/src/hls_export/"+top, outputdir+"./src/hls_export", dirs_exist_ok=True)
+        if isArchive:
+            shutil.copytree(rootdir+"./templates/src/hls_export/"+top, outputdir+"./src/hls_export/"+top, dirs_exist_ok=True)
+        else:
+            shutil.copytree(rootdir+"./templates/src/hls_export/"+top, outputdir+"./src/hls_export", dirs_exist_ok=True)
     SubstituteHLSTop(top, topConfig, outputdir)
 
     # Copy Pedia Components

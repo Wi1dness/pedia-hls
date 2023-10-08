@@ -20,7 +20,7 @@ proc synth {{}} {{
   wait_on_run synth_1
   open_run synth_1
   report_timing_summary -file $outputDir/post_synth_timing_summary.rpt
-  report_utilization -file $outputDir/post_synth_util.rpt
+  report_utilization -hierarchical -hierarchical_depth 5 -hierarchical_percentages -file $outputDir/post_synth_util.rpt
 }}
 
 proc impl {{}} {{
@@ -29,5 +29,5 @@ proc impl {{}} {{
   wait_on_run impl_1
   open_run impl_1
   report_timing_summary -file $outputDir/post_route_timing_summary.rpt
-  report_utilization -file $outputDir/post_route_util.rpt
+  report_utilization -hierarchical -hierarchical_depth 5 -hierarchical_percentages -file $outputDir/post_route_util.rpt
 }}

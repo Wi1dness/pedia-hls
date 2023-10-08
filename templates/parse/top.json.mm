@@ -10,10 +10,10 @@
             "bitwidth": 512,
             "depth": 3456,
             "lfsr_width": [
-                32
+                16
             ],
             "buffer_depth": [
-                3528
+                3456
             ],
             "protocol": "stream",
             "is_input": true,
@@ -24,7 +24,7 @@
             "bitwidth": 512,
             "depth": 3456,
             "lfsr_width": [
-                32
+                16
             ],
             "buffer_depth": [
                 3456
@@ -38,7 +38,7 @@
             "bitwidth": 512,
             "depth": 1296,
             "lfsr_width": [
-                32
+                16
             ],
             "buffer_depth": [
                 1296
