@@ -3,7 +3,8 @@ module rb_outer # (
   parameter RB_ID = 0,
   parameter ID_WIDTH = 2,
   parameter LFSR_LENGTH = 16,
-  parameter DATA_WIDTH  = 64
+  parameter DATA_WIDTH  = 64,
+  parameter DIRECTION = 1
 ) (
   input clk,
   input reset,
@@ -42,7 +43,8 @@ module rb_outer # (
   );
 
   hs_logic_pipe # (
-    .DATA_WIDTH     (DATA_WIDTH     )
+    .DATA_WIDTH     (DATA_WIDTH     ),
+    .DIRECTION      (DIRECTION      )
   ) hs_logic_inst (
     .clk            (clk            ),
     .reset          (reset          ),
