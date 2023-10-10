@@ -80,18 +80,18 @@ module hs_logic_pipe # (
       assign pipe_valid = (block & ~inflight) ? 1'b0 : i_valid;
       assign pipe_data  = i_data;
 
-    end
+      always @(posedge clk) begin
+        if (start) begin
+          if (~block)
+            inflight <= pipe_valid & ~pipe_ready;
+          else
+            inflight <= inflight & pipe_valid & ~pipe_ready;
+        end
 
-    always @(posedge clk) begin
-      if (start) begin
-        if (~block)
-          inflight <= pipe_valid & ~pipe_ready;
-        else
-          inflight <= inflight & pipe_valid & ~pipe_ready;
+        if (reset)
+          inflight <= 1'b0;
       end
 
-      if (reset)
-        inflight <= 1'b0;
     end
   endgenerate
 
