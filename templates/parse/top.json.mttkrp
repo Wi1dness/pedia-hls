@@ -1,7 +1,7 @@
 {
-    "top: "mttkrp",
+    "top": "mttkrp",
     "parallelism": 1,
-    "start_trigger": 12288,
+    "start_trigger": 10753,
     "innerRB": false,
     "portnum": 4,
     "ports": [
@@ -13,7 +13,7 @@
                 16
             ],
             "buffer_depth": [
-                12288
+                10753
             ],
             "protocol": "stream",
             "is_input": true,

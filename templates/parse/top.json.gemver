@@ -41,7 +41,7 @@
                 16
             ],
             "buffer_depth": [
-                900
+                16
             ],
             "protocol": "bram",
             "is_input": true,
@@ -111,7 +111,7 @@
                 16
             ],
             "buffer_depth": [
-                30
+                16
             ],
             "protocol": "bram",
             "is_input": true,
@@ -125,7 +125,7 @@
                 16
             ],
             "buffer_depth": [
-                30
+                16
             ],
             "protocol": "bram",
             "is_input": true,

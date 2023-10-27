@@ -41,7 +41,7 @@
                 16
             ],
             "buffer_depth": [
-                1000
+                16
             ],
             "protocol": "bram",
             "is_input": true,

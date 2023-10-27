@@ -485,7 +485,7 @@ def SubstituteHLSTop(top, topConfig, outputdir):
                 f.write(modified_text+"\n")
 
 def emitSimTop(top, topConfig, outputdir):
-    with open(outputdir+"./src/sim/simTop.v", mode="r+") as f:
+    with open(outputdir+"./src/sim/simTop.sv", mode="r+") as f:
         text = f.read()
         text = text.format(top, **topConfig)
         f.seek(0, 0)

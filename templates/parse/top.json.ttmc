@@ -1,7 +1,7 @@
 {
     "top": "ttmc",
     "parallelism": 1,
-    "start_trigger": 14336,
+    "start_trigger": 9641,
     "innerRB": false,
     "portnum": 4,
     "ports": [
@@ -55,7 +55,7 @@
                 16
             ],
             "buffer_depth": [
-                14336
+                12336
             ],
             "protocol": "stream",
             "is_input": false,

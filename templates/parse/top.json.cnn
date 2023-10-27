@@ -1,7 +1,7 @@
 {
     "top": "cnn",
     "parallelism": 1,
-    "start_trigger": 5376,
+    "start_trigger": 4484,
     "innerRB": false,
     "portnum": 3,
     "ports": [
@@ -13,7 +13,7 @@
                 16
             ],
             "buffer_depth": [
-                5376
+                4484
             ],
             "protocol": "stream",
             "is_input": true,

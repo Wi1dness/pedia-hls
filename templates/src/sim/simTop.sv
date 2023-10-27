@@ -26,6 +26,7 @@ initial begin
   `ZYNQ.set_debug_level_info(1);
   `ZYNQ.set_stop_on_error(0);
   `ZYNQ.S_AXI_HP0_FPD.set_verbosity(32'd000);
+  `ZYNQ.S_AXI_HP0_FPD.slv.rd_driver.set_forward_progress_timeout_value(350000);
 
   `ZYNQ.pre_load_mem(2'b00, 32'h00000000, 64*1024*1024);
   `ZYNQ.pre_load_mem_from_file("ddr.tv", 32'h00000000, {space});

@@ -243,7 +243,7 @@ module dispatcher # (
       start_delay <= 0;
   end
 
-  assign start_triggered = (stream_cnt == (STREAM_LEN - START_TRIGGER)) && !(state_idle | state_rb | state_bram);
+  assign start_triggered = (stream_cnt <= (STREAM_LEN - START_TRIGGER)) && !(state_idle | state_rb | state_bram);
   assign test_start = start_delay[9];
 
   // parallel fork

@@ -1,7 +1,7 @@
 {
     "top": "mm",
     "parallelism": 1,
-    "start_trigger": 3456,
+    "start_trigger": 2884,
     "innerRB": false,
     "portnum": 3,
     "ports": [
@@ -13,7 +13,7 @@
                 16
             ],
             "buffer_depth": [
-                3456
+                2884
             ],
             "protocol": "stream",
             "is_input": true,
@@ -27,7 +27,7 @@
                 16
             ],
             "buffer_depth": [
-                3456
+                2884
             ],
             "protocol": "stream",
             "is_input": true,
