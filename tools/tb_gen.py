@@ -945,9 +945,9 @@ def getTopConfig(top, outputdir):
     return topConfig
 
 def genPediaPrj(top, rootdir, outputdir):
-    benchmarks = ["cnn", "mm", "mttkrp", "ttmc", "fir", "gemver", "histogram", "iir", "image_resize", "insertion_sort", "jacobi_1d_imper", "video_filter"]
+    benchmarks = ["cnn", "dnn", "mm", "mttkrp", "ttmc", "fir", "gemver", "histogram", "iir", "image_resize", "insertion_sort", "jacobi_1d_imper", "video_filter"]
     isBenchmark = True if top in benchmarks else False
-    vitisExport = ["cnn", "mm", "mttkrp", "ttmc"]
+    vitisExport = ["cnn", "dnn", "mm", "mttkrp", "ttmc"]
     isArchive = True if top in vitisExport else False
 
     random.seed(0)
