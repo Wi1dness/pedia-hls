@@ -485,9 +485,19 @@ def SubstituteHLSTop(top, topConfig, outputdir):
                 f.write(modified_text+"\n")
 
 def emitSimTop(top, topConfig, outputdir):
+    breakdown_fmt = {
+        'ap_ctrl_hs': (
+            "wire sigstart = sim_top.dut.top_i.{top}_top_0.inst.{top}_inst_0.ap_start;\n"
+            "wire sigend = sim_top.dut.top_i.{top}_top_0.inst.{top}_inst_0.ap_done;\n"
+        ),
+        'start_end': (
+            "wire sigstart = sim_top.dut.top_i.{top}_top_0.inst.{top}_inst_0.start_valid & sim_top.dut.top_i.{top}_top_0.inst.{top}_inst_0.start_ready;\n"
+            "wire sigend = sim_top.dut.top_i.{top}_top_0.inst.{top}_inst_0.end_valid & sim_top.dut.top_i.{top}_top_0.inst.{top}_inst_0.end_ready;\n"
+        )
+    }
     with open(outputdir+"./src/sim/simTop.sv", mode="r+") as f:
         text = f.read()
-        text = text.format(top, **topConfig)
+        text = text.format(top, breakdown=breakdown_fmt[topConfig['return']['protocol']].format(top=top), **topConfig)
         f.seek(0, 0)
         f.truncate(0)
         f.write(text)

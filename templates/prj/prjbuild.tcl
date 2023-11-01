@@ -33,7 +33,7 @@ set_property -name "top" -value "top_wrapper" -objects $obj
 
 # setup simulation sources
 add_files -fileset sim_1 [ glob ../src/misc/*.tv ]
-add_files -fileset sim_1 [ glob ../src/sim/*.v ]
+add_files -fileset sim_1 [ glob ../src/sim/*.sv ]
 set_property top sim_top [ get_filesets sim_1 ]
 
 update_compile_order -fileset sources_1

@@ -54,6 +54,16 @@ initial begin
 
 end
 
+{breakdown}
+
+always @(posedge sigstart) begin
+  $display("DUT Start @%t", $time());
+end
+
+always @(posedge sigend) begin
+  $display("DUT End @%t", $time());
+end
+
 top_wrapper dut ();
 
 endmodule
