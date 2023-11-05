@@ -646,7 +646,7 @@ def emitVTop(top, topConfig, prjConfig, outputdir):
     ]
     check_end_expr = ', '.join(check_end_expr) if check_end_expr[0] != "" else "PARALLELISM{1'b1}"
     port_error_expr = [
-        ' & '.join([
+        ' | '.join([
             "{name}_err[{index}]".format(index=index, **port) for port in topConfig['ports'] if port['is_output']
         ]) for index in reversed(range(parallelism))
     ]
