@@ -426,6 +426,13 @@ begin
         end loop;
     end process;
 
+    process(joinReady)
+    begin
+        for I in 0 to MEM_INPUTS - 1 loop
+            eReadyArray(I) <= joinReady(1);
+        end loop;
+    end process;
+
 end arch;
 
 -------------------------------------------------------------  branch
