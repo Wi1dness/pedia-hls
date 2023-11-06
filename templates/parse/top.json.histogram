@@ -1,6 +1,6 @@
 {
     "top": "histogram",
-    "parallelism": 10,
+    "parallelism": 25,
     "start_trigger": 1,
     "innerRB": true,
     "portnum": 4,
