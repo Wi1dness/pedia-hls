@@ -135,13 +135,14 @@ int main(int argc, char **argv){
   data_t fc_cout[FC_I];
   data_t fc_cout_golden[FC_I];
 
+  srand(0);
   for (int i = 0; i < FC_I; i++)
     for (int j = 0; j < FC_J; j++) {
-      fc_cin[i][j] = i;
+      fc_cin[i][j] = (data_t) rand();
     }
 	
 	for (int j = 0; j < FC_J; j++) {
-		fc_w[j] = j;
+		fc_w[j] = (data_t) rand();
 	}
 
 #pragma scop
@@ -161,11 +162,10 @@ int main(int argc, char **argv){
   }	
 
   int err = 0;
-  float thres = 0.001;
   for (int i = 0; i < FC_I; i++)    
-    if (fabs((float)fc_cout_golden[i] - (float)fc_cout[i]) > thres) {
+    if (fc_cout_golden[i] != fc_cout[i]) {
       err++;
-			printf("(golden, hw)@(%d): (%f, %f)\n", i, (float)fc_cout_golden[i], (float)fc_cout[i]);
+			printf("(golden, hw)@(%d): (%d, %d)\n", i, fc_cout_golden[i], fc_cout[i]);
     }    
 
   if (err) {

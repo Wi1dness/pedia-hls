@@ -1,12 +1,13 @@
 #include "stdio.h"
 #include "stdlib.h"
 #include "math.h"
+#include "stdint.h"
 
 //#define PC
 //#define DC
 #define FC
 
-typedef float data_t;
+typedef uint8_t data_t;
 // point-wise conv
 #define PC_O 16
 #define PC_I 16
@@ -22,5 +23,5 @@ typedef float data_t;
 #define DC_K 3
 
 // fc
-#define FC_I 256
-#define FC_J 256
+#define FC_I 192
+#define FC_J 128

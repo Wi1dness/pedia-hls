@@ -142,63 +142,62 @@ int main(int argc, char **argv){
   srand(0);
   for (int i = 0; i < FC_I; i++)
     for (int j = 0; j < FC_J; j++) {
-      fc_cin[i][j] = rand()/float(RAND_MAX);
+      fc_cin[i][j] = (data_t) rand();
     }
 	
 	for (int j = 0; j < FC_J; j++) {
-		fc_w[j] = rand()/float(RAND_MAX);
+		fc_w[j] = (data_t) rand();
 	}
 
   {
     // Allocate memory in host memory
-    float *dev_fc_cin_unserialized = (float *)malloc((256) * (256) * sizeof(float));
-    float *dev_fc_cin = (float *)malloc(65536 * sizeof(float));
-    float *dev_fc_cout_unserialized = (float *)malloc((256) * sizeof(float));
-    float *dev_fc_cout = (float *)malloc(256 * sizeof(float));
-    float *dev_fc_w_unserialized = (float *)malloc((256) * sizeof(float));
-    float *dev_fc_w = (float *)malloc(2048 * sizeof(float));
+    unsigned char *dev_fc_cin_unserialized = (unsigned char *)malloc((192) * (128) * sizeof(unsigned char));
+    unsigned char *dev_fc_cin = (unsigned char *)malloc(24576 * sizeof(unsigned char));
+    unsigned char *dev_fc_cout_unserialized = (unsigned char *)malloc((192) * sizeof(unsigned char));
+    unsigned char *dev_fc_cout = (unsigned char *)malloc(192 * sizeof(unsigned char));
+    unsigned char *dev_fc_w_unserialized = (unsigned char *)malloc((128) * sizeof(unsigned char));
+    unsigned char *dev_fc_w = (unsigned char *)malloc(256 * sizeof(unsigned char));
 
     // Initialize host buffers
-    memcpy(dev_fc_cin_unserialized, fc_cin, (256) * (256) * sizeof(float));
-    memcpy(dev_fc_w_unserialized, fc_w, (256) * sizeof(float));
+    memcpy(dev_fc_cin_unserialized, fc_cin, (192) * (128) * sizeof(unsigned char));
+    memcpy(dev_fc_w_unserialized, fc_w, (128) * sizeof(unsigned char));
     host_serialize_fc_cin(dev_fc_cin, dev_fc_cin_unserialized);
     host_serialize_fc_w(dev_fc_w, dev_fc_w_unserialized);
 
     // Allocate buffers in device memory
-    std::vector<fc_cin_t16 *> buffer_fc_cin;
-    std::vector<fc_cout_t16 *> buffer_fc_cout;
-    std::vector<fc_w_t16 *> buffer_fc_w;
+    std::vector<fc_cin_t4 *> buffer_fc_cin;
+    std::vector<fc_cout_t4 *> buffer_fc_cout;
+    std::vector<fc_w_t4 *> buffer_fc_w;
     for (int i = 0; i < 1; i++) {
-      fc_cin_t16 *buffer_fc_cin_tmp = (fc_cin_t16 *)malloc((65536) * sizeof(float));
+      fc_cin_t4 *buffer_fc_cin_tmp = (fc_cin_t4 *)malloc((24576) * sizeof(unsigned char));
       buffer_fc_cin.push_back(buffer_fc_cin_tmp);
     }
     for (int i = 0; i < 1; i++) {
-      fc_cout_t16 *buffer_fc_cout_tmp = (fc_cout_t16 *)malloc((256) * sizeof(float));
+      fc_cout_t4 *buffer_fc_cout_tmp = (fc_cout_t4 *)malloc((192) * sizeof(unsigned char));
       buffer_fc_cout.push_back(buffer_fc_cout_tmp);
     }
     for (int i = 0; i < 1; i++) {
-      fc_w_t16 *buffer_fc_w_tmp = (fc_w_t16 *)malloc((2048) * sizeof(float));
+      fc_w_t4 *buffer_fc_w_tmp = (fc_w_t4 *)malloc((256) * sizeof(unsigned char));
       buffer_fc_w.push_back(buffer_fc_w_tmp);
     }
 
     for (int i = 0; i < 1; i++) {
-      memcpy(buffer_fc_cin[i], dev_fc_cin, (65536) * sizeof(float));
+      memcpy(buffer_fc_cin[i], dev_fc_cin, (24576) * sizeof(unsigned char));
     }
 
     for (int i = 0; i < 1; i++) {
-      memcpy(buffer_fc_w[i], dev_fc_w, (2048) * sizeof(float));
+      memcpy(buffer_fc_w[i], dev_fc_w, (256) * sizeof(unsigned char));
     }
 
-    hls::stream<fc_cin_t16> fc_cin_stream;
-    hls::stream<fc_w_t16> fc_w_stream;
-    hls::stream<fc_cout_t16> fc_cout_stream;
+    hls::stream<fc_cin_t4> fc_cin_stream;
+    hls::stream<fc_w_t4> fc_w_stream;
+    hls::stream<fc_cout_t4> fc_cout_stream;
 
-    for (int i = 0; i < 65536 / 16; i++) {
-    	fc_cin_stream.write(buffer_fc_cin[0][i]);
+    for (int i = 0; i < 24576 / 4; i++) {
+      fc_cin_stream.write(buffer_fc_cin[0][i]);
     }
-
-    for (int i = 0; i < 2048 / 16; i++) {
-    	fc_w_stream.write(buffer_fc_w[0][i]);
+    for (int i = 0; i < 256 / 4; i++) {
+      fc_w_stream.write(buffer_fc_w[0][i]);
     }
 
     {
@@ -206,17 +205,17 @@ int main(int argc, char **argv){
       dnn(fc_cin_stream, fc_cout_stream, fc_w_stream);
     }
 
-    for (int i = 0; i < 256 / 16; i++) {
-    	buffer_fc_cout[0][i] = fc_cout_stream.read();
+    for (int i = 0; i < 192 / 4; i++) {
+      buffer_fc_cout[0][i] = fc_cout_stream.read();
     }
 
     for (int i = 0; i < 1; i++) {
-      memcpy(dev_fc_cout, buffer_fc_cout[i], (256) * sizeof(float));
+      memcpy(dev_fc_cout, buffer_fc_cout[i], (192) * sizeof(unsigned char));
     }
 
     host_deserialize_fc_cout(dev_fc_cout_unserialized, dev_fc_cout);
     // Restore data from host buffers
-    memcpy(fc_cout, dev_fc_cout_unserialized, (256) * sizeof(float));
+    memcpy(fc_cout, dev_fc_cout_unserialized, (192) * sizeof(unsigned char));
 
     // Clean up resources
     for (int i = 0; i < 1; i++) {
@@ -244,11 +243,10 @@ int main(int argc, char **argv){
   }	
 
   int err = 0;
-  float thres = 0.001;
   for (int i = 0; i < FC_I; i++)    
-    if (fabs((float)fc_cout_golden[i] - (float)fc_cout[i]) > thres) {
+    if (fc_cout_golden[i] != fc_cout[i]) {
       err++;
-			printf("(golden, hw)@(%d): (%f, %f)\n", i, (float)fc_cout_golden[i], (float)fc_cout[i]);
+			printf("(golden, hw)@(%d): (%d, %d)\n", i, fc_cout_golden[i], fc_cout[i]);
     }    
 
   if (err) {
