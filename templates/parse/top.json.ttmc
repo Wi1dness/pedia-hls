@@ -1,7 +1,7 @@
 {
     "top": "ttmc",
     "parallelism": 1,
-    "start_trigger": 9641,
+    "start_trigger": 49920,
     "innerRB": false,
     "portnum": 4,
     "ports": [
