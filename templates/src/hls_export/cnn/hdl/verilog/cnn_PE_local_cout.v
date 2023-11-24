@@ -5,9 +5,9 @@
 `timescale 1 ns / 1 ps
 module cnn_PE_local_cout_ram (addr0, ce0, q0, addr1, ce1, d1, we1,  clk);
 
-parameter DWIDTH = 32;
-parameter AWIDTH = 8;
-parameter MEM_SIZE = 224;
+parameter DWIDTH = 8;
+parameter AWIDTH = 6;
+parameter MEM_SIZE = 56;
 
 input[AWIDTH-1:0] addr0;
 input ce0;
@@ -54,9 +54,9 @@ module cnn_PE_local_cout(
     we1,
     d1);
 
-parameter DataWidth = 32'd32;
-parameter AddressRange = 32'd224;
-parameter AddressWidth = 32'd8;
+parameter DataWidth = 32'd8;
+parameter AddressRange = 32'd56;
+parameter AddressWidth = 32'd6;
 input reset;
 input clk;
 input[AddressWidth - 1:0] address0;

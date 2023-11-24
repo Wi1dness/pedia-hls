@@ -40,10 +40,10 @@ output   ap_idle;
 output   ap_ready;
 output   start_out;
 output   start_write;
-input  [511:0] w_V_dout;
+input  [31:0] w_V_dout;
 input   w_V_empty_n;
 output   w_V_read;
-output  [511:0] fifo_w_local_out_din;
+output  [31:0] fifo_w_local_out_din;
 input   fifo_w_local_out_full_n;
 output   fifo_w_local_out_write;
 
@@ -65,8 +65,8 @@ reg    ap_enable_reg_pp0_iter1;
 wire    ap_block_pp0_stage0;
 reg   [0:0] icmp_ln878_reg_76;
 reg    fifo_w_local_out_blk_n;
-reg   [9:0] i_V_reg_48;
-wire   [9:0] i_V_1_fu_59_p2;
+reg   [11:0] i_V_reg_48;
+wire   [11:0] i_V_1_fu_59_p2;
 reg    ap_enable_reg_pp0_iter0;
 wire    ap_block_state2_pp0_stage0_iter0;
 reg    ap_block_state3_pp0_stage0_iter1;
@@ -153,7 +153,7 @@ always @ (posedge ap_clk) begin
     if (((icmp_ln878_fu_65_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         i_V_reg_48 <= i_V_1_fu_59_p2;
     end else if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
-        i_V_reg_48 <= 10'd0;
+        i_V_reg_48 <= 12'd0;
     end
 end
 
@@ -314,9 +314,9 @@ assign ap_ready = internal_ap_ready;
 
 assign fifo_w_local_out_din = w_V_dout;
 
-assign i_V_1_fu_59_p2 = (i_V_reg_48 + 10'd1);
+assign i_V_1_fu_59_p2 = (i_V_reg_48 + 12'd1);
 
-assign icmp_ln878_fu_65_p2 = ((i_V_reg_48 == 10'd864) ? 1'b1 : 1'b0);
+assign icmp_ln878_fu_65_p2 = ((i_V_reg_48 == 12'd3024) ? 1'b1 : 1'b0);
 
 assign start_out = real_start;
 

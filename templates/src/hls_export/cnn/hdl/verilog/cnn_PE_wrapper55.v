@@ -18,21 +18,21 @@ module cnn_PE_wrapper55 (
         ap_ready,
         start_out,
         start_write,
-        fifo_cin_PE_0_0300_dout,
-        fifo_cin_PE_0_0300_empty_n,
-        fifo_cin_PE_0_0300_read,
-        fifo_cin_PE_1_0301_din,
-        fifo_cin_PE_1_0301_full_n,
-        fifo_cin_PE_1_0301_write,
-        fifo_cout_drain_PE_0_0349_din,
-        fifo_cout_drain_PE_0_0349_full_n,
-        fifo_cout_drain_PE_0_0349_write,
-        fifo_w_PE_0_0391_dout,
-        fifo_w_PE_0_0391_empty_n,
-        fifo_w_PE_0_0391_read,
-        fifo_w_PE_0_1392_din,
-        fifo_w_PE_0_1392_full_n,
-        fifo_w_PE_0_1392_write
+        fifo_cin_PE_0_01821_dout,
+        fifo_cin_PE_0_01821_empty_n,
+        fifo_cin_PE_0_01821_read,
+        fifo_cin_PE_1_01822_din,
+        fifo_cin_PE_1_01822_full_n,
+        fifo_cin_PE_1_01822_write,
+        fifo_cout_drain_PE_0_02217_din,
+        fifo_cout_drain_PE_0_02217_full_n,
+        fifo_cout_drain_PE_0_02217_write,
+        fifo_w_PE_0_02595_dout,
+        fifo_w_PE_0_02595_empty_n,
+        fifo_w_PE_0_02595_read,
+        fifo_w_PE_0_12596_din,
+        fifo_w_PE_0_12596_full_n,
+        fifo_w_PE_0_12596_write
 );
 
 parameter    ap_ST_fsm_state1 = 2'd1;
@@ -48,30 +48,30 @@ output   ap_idle;
 output   ap_ready;
 output   start_out;
 output   start_write;
-input  [255:0] fifo_cin_PE_0_0300_dout;
-input   fifo_cin_PE_0_0300_empty_n;
-output   fifo_cin_PE_0_0300_read;
-output  [255:0] fifo_cin_PE_1_0301_din;
-input   fifo_cin_PE_1_0301_full_n;
-output   fifo_cin_PE_1_0301_write;
-output  [31:0] fifo_cout_drain_PE_0_0349_din;
-input   fifo_cout_drain_PE_0_0349_full_n;
-output   fifo_cout_drain_PE_0_0349_write;
-input  [255:0] fifo_w_PE_0_0391_dout;
-input   fifo_w_PE_0_0391_empty_n;
-output   fifo_w_PE_0_0391_read;
-output  [255:0] fifo_w_PE_0_1392_din;
-input   fifo_w_PE_0_1392_full_n;
-output   fifo_w_PE_0_1392_write;
+input  [31:0] fifo_cin_PE_0_01821_dout;
+input   fifo_cin_PE_0_01821_empty_n;
+output   fifo_cin_PE_0_01821_read;
+output  [31:0] fifo_cin_PE_1_01822_din;
+input   fifo_cin_PE_1_01822_full_n;
+output   fifo_cin_PE_1_01822_write;
+output  [7:0] fifo_cout_drain_PE_0_02217_din;
+input   fifo_cout_drain_PE_0_02217_full_n;
+output   fifo_cout_drain_PE_0_02217_write;
+input  [31:0] fifo_w_PE_0_02595_dout;
+input   fifo_w_PE_0_02595_empty_n;
+output   fifo_w_PE_0_02595_read;
+output  [31:0] fifo_w_PE_0_12596_din;
+input   fifo_w_PE_0_12596_full_n;
+output   fifo_w_PE_0_12596_write;
 
 reg ap_done;
 reg ap_idle;
 reg start_write;
-reg fifo_cin_PE_0_0300_read;
-reg fifo_cin_PE_1_0301_write;
-reg fifo_cout_drain_PE_0_0349_write;
-reg fifo_w_PE_0_0391_read;
-reg fifo_w_PE_0_1392_write;
+reg fifo_cin_PE_0_01821_read;
+reg fifo_cin_PE_1_01822_write;
+reg fifo_cout_drain_PE_0_02217_write;
+reg fifo_w_PE_0_02595_read;
+reg fifo_w_PE_0_12596_write;
 
 reg    real_start;
 reg    start_once_reg;
@@ -83,14 +83,14 @@ wire    grp_PE_fu_28_ap_start;
 wire    grp_PE_fu_28_ap_done;
 wire    grp_PE_fu_28_ap_idle;
 wire    grp_PE_fu_28_ap_ready;
-wire    grp_PE_fu_28_fifo_cin_PE_0_0300_read;
-wire   [255:0] grp_PE_fu_28_fifo_cin_PE_1_0301_din;
-wire    grp_PE_fu_28_fifo_cin_PE_1_0301_write;
-wire   [31:0] grp_PE_fu_28_fifo_cout_drain_PE_0_0349_din;
-wire    grp_PE_fu_28_fifo_cout_drain_PE_0_0349_write;
-wire    grp_PE_fu_28_fifo_w_PE_0_0391_read;
-wire   [255:0] grp_PE_fu_28_fifo_w_PE_0_1392_din;
-wire    grp_PE_fu_28_fifo_w_PE_0_1392_write;
+wire    grp_PE_fu_28_fifo_cin_PE_0_01821_read;
+wire   [31:0] grp_PE_fu_28_fifo_cin_PE_1_01822_din;
+wire    grp_PE_fu_28_fifo_cin_PE_1_01822_write;
+wire   [7:0] grp_PE_fu_28_fifo_cout_drain_PE_0_02217_din;
+wire    grp_PE_fu_28_fifo_cout_drain_PE_0_02217_write;
+wire    grp_PE_fu_28_fifo_w_PE_0_02595_read;
+wire   [31:0] grp_PE_fu_28_fifo_w_PE_0_12596_din;
+wire    grp_PE_fu_28_fifo_w_PE_0_12596_write;
 reg    grp_PE_fu_28_ap_start_reg;
 reg    ap_block_state1_ignore_call10;
 wire    ap_CS_fsm_state2;
@@ -113,21 +113,21 @@ cnn_PE grp_PE_fu_28(
     .ap_done(grp_PE_fu_28_ap_done),
     .ap_idle(grp_PE_fu_28_ap_idle),
     .ap_ready(grp_PE_fu_28_ap_ready),
-    .fifo_cin_PE_0_0300_dout(fifo_cin_PE_0_0300_dout),
-    .fifo_cin_PE_0_0300_empty_n(fifo_cin_PE_0_0300_empty_n),
-    .fifo_cin_PE_0_0300_read(grp_PE_fu_28_fifo_cin_PE_0_0300_read),
-    .fifo_cin_PE_1_0301_din(grp_PE_fu_28_fifo_cin_PE_1_0301_din),
-    .fifo_cin_PE_1_0301_full_n(fifo_cin_PE_1_0301_full_n),
-    .fifo_cin_PE_1_0301_write(grp_PE_fu_28_fifo_cin_PE_1_0301_write),
-    .fifo_cout_drain_PE_0_0349_din(grp_PE_fu_28_fifo_cout_drain_PE_0_0349_din),
-    .fifo_cout_drain_PE_0_0349_full_n(fifo_cout_drain_PE_0_0349_full_n),
-    .fifo_cout_drain_PE_0_0349_write(grp_PE_fu_28_fifo_cout_drain_PE_0_0349_write),
-    .fifo_w_PE_0_0391_dout(fifo_w_PE_0_0391_dout),
-    .fifo_w_PE_0_0391_empty_n(fifo_w_PE_0_0391_empty_n),
-    .fifo_w_PE_0_0391_read(grp_PE_fu_28_fifo_w_PE_0_0391_read),
-    .fifo_w_PE_0_1392_din(grp_PE_fu_28_fifo_w_PE_0_1392_din),
-    .fifo_w_PE_0_1392_full_n(fifo_w_PE_0_1392_full_n),
-    .fifo_w_PE_0_1392_write(grp_PE_fu_28_fifo_w_PE_0_1392_write)
+    .fifo_cin_PE_0_01821_dout(fifo_cin_PE_0_01821_dout),
+    .fifo_cin_PE_0_01821_empty_n(fifo_cin_PE_0_01821_empty_n),
+    .fifo_cin_PE_0_01821_read(grp_PE_fu_28_fifo_cin_PE_0_01821_read),
+    .fifo_cin_PE_1_01822_din(grp_PE_fu_28_fifo_cin_PE_1_01822_din),
+    .fifo_cin_PE_1_01822_full_n(fifo_cin_PE_1_01822_full_n),
+    .fifo_cin_PE_1_01822_write(grp_PE_fu_28_fifo_cin_PE_1_01822_write),
+    .fifo_cout_drain_PE_0_02217_din(grp_PE_fu_28_fifo_cout_drain_PE_0_02217_din),
+    .fifo_cout_drain_PE_0_02217_full_n(fifo_cout_drain_PE_0_02217_full_n),
+    .fifo_cout_drain_PE_0_02217_write(grp_PE_fu_28_fifo_cout_drain_PE_0_02217_write),
+    .fifo_w_PE_0_02595_dout(fifo_w_PE_0_02595_dout),
+    .fifo_w_PE_0_02595_empty_n(fifo_w_PE_0_02595_empty_n),
+    .fifo_w_PE_0_02595_read(grp_PE_fu_28_fifo_w_PE_0_02595_read),
+    .fifo_w_PE_0_12596_din(grp_PE_fu_28_fifo_w_PE_0_12596_din),
+    .fifo_w_PE_0_12596_full_n(fifo_w_PE_0_12596_full_n),
+    .fifo_w_PE_0_12596_write(grp_PE_fu_28_fifo_w_PE_0_12596_write)
 );
 
 always @ (posedge ap_clk) begin
@@ -192,41 +192,41 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state2)) begin
-        fifo_cin_PE_0_0300_read = grp_PE_fu_28_fifo_cin_PE_0_0300_read;
+        fifo_cin_PE_0_01821_read = grp_PE_fu_28_fifo_cin_PE_0_01821_read;
     end else begin
-        fifo_cin_PE_0_0300_read = 1'b0;
+        fifo_cin_PE_0_01821_read = 1'b0;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state2)) begin
-        fifo_cin_PE_1_0301_write = grp_PE_fu_28_fifo_cin_PE_1_0301_write;
+        fifo_cin_PE_1_01822_write = grp_PE_fu_28_fifo_cin_PE_1_01822_write;
     end else begin
-        fifo_cin_PE_1_0301_write = 1'b0;
+        fifo_cin_PE_1_01822_write = 1'b0;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state2)) begin
-        fifo_cout_drain_PE_0_0349_write = grp_PE_fu_28_fifo_cout_drain_PE_0_0349_write;
+        fifo_cout_drain_PE_0_02217_write = grp_PE_fu_28_fifo_cout_drain_PE_0_02217_write;
     end else begin
-        fifo_cout_drain_PE_0_0349_write = 1'b0;
+        fifo_cout_drain_PE_0_02217_write = 1'b0;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state2)) begin
-        fifo_w_PE_0_0391_read = grp_PE_fu_28_fifo_w_PE_0_0391_read;
+        fifo_w_PE_0_02595_read = grp_PE_fu_28_fifo_w_PE_0_02595_read;
     end else begin
-        fifo_w_PE_0_0391_read = 1'b0;
+        fifo_w_PE_0_02595_read = 1'b0;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state2)) begin
-        fifo_w_PE_0_1392_write = grp_PE_fu_28_fifo_w_PE_0_1392_write;
+        fifo_w_PE_0_12596_write = grp_PE_fu_28_fifo_w_PE_0_12596_write;
     end else begin
-        fifo_w_PE_0_1392_write = 1'b0;
+        fifo_w_PE_0_12596_write = 1'b0;
     end
 end
 
@@ -290,11 +290,11 @@ end
 
 assign ap_ready = internal_ap_ready;
 
-assign fifo_cin_PE_1_0301_din = grp_PE_fu_28_fifo_cin_PE_1_0301_din;
+assign fifo_cin_PE_1_01822_din = grp_PE_fu_28_fifo_cin_PE_1_01822_din;
 
-assign fifo_cout_drain_PE_0_0349_din = grp_PE_fu_28_fifo_cout_drain_PE_0_0349_din;
+assign fifo_cout_drain_PE_0_02217_din = grp_PE_fu_28_fifo_cout_drain_PE_0_02217_din;
 
-assign fifo_w_PE_0_1392_din = grp_PE_fu_28_fifo_w_PE_0_1392_din;
+assign fifo_w_PE_0_12596_din = grp_PE_fu_28_fifo_w_PE_0_12596_din;
 
 assign grp_PE_fu_28_ap_start = grp_PE_fu_28_ap_start_reg;
 

@@ -21,13 +21,13 @@ port (
     ap_ready : OUT STD_LOGIC;
     start_out : OUT STD_LOGIC;
     start_write : OUT STD_LOGIC;
-    fifo_cin_in_dout : IN STD_LOGIC_VECTOR (511 downto 0);
+    fifo_cin_in_dout : IN STD_LOGIC_VECTOR (31 downto 0);
     fifo_cin_in_empty_n : IN STD_LOGIC;
     fifo_cin_in_read : OUT STD_LOGIC;
-    fifo_cin_out_din : OUT STD_LOGIC_VECTOR (511 downto 0);
+    fifo_cin_out_din : OUT STD_LOGIC_VECTOR (31 downto 0);
     fifo_cin_out_full_n : IN STD_LOGIC;
     fifo_cin_out_write : OUT STD_LOGIC;
-    fifo_cin_local_out_din : OUT STD_LOGIC_VECTOR (255 downto 0);
+    fifo_cin_local_out_din : OUT STD_LOGIC_VECTOR (31 downto 0);
     fifo_cin_local_out_full_n : IN STD_LOGIC;
     fifo_cin_local_out_write : OUT STD_LOGIC );
 end;
@@ -36,21 +36,19 @@ end;
 architecture behav of cnn_cin_IO_L2_in10 is 
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant ap_const_logic_0 : STD_LOGIC := '0';
-    constant ap_ST_fsm_state1 : STD_LOGIC_VECTOR (4 downto 0) := "00001";
-    constant ap_ST_fsm_state2 : STD_LOGIC_VECTOR (4 downto 0) := "00010";
-    constant ap_ST_fsm_state3 : STD_LOGIC_VECTOR (4 downto 0) := "00100";
-    constant ap_ST_fsm_state4 : STD_LOGIC_VECTOR (4 downto 0) := "01000";
-    constant ap_ST_fsm_state5 : STD_LOGIC_VECTOR (4 downto 0) := "10000";
+    constant ap_ST_fsm_state1 : STD_LOGIC_VECTOR (3 downto 0) := "0001";
+    constant ap_ST_fsm_state2 : STD_LOGIC_VECTOR (3 downto 0) := "0010";
+    constant ap_ST_fsm_state3 : STD_LOGIC_VECTOR (3 downto 0) := "0100";
+    constant ap_ST_fsm_state4 : STD_LOGIC_VECTOR (3 downto 0) := "1000";
     constant ap_const_lv32_0 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
     constant ap_const_lv32_1 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000001";
-    constant ap_const_lv32_2 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000010";
-    constant ap_const_lv32_3 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000011";
-    constant ap_const_lv1_1 : STD_LOGIC_VECTOR (0 downto 0) := "1";
-    constant ap_const_lv2_0 : STD_LOGIC_VECTOR (1 downto 0) := "00";
     constant ap_const_lv1_0 : STD_LOGIC_VECTOR (0 downto 0) := "0";
+    constant ap_const_lv2_0 : STD_LOGIC_VECTOR (1 downto 0) := "00";
+    constant ap_const_lv32_2 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000010";
+    constant ap_const_lv1_1 : STD_LOGIC_VECTOR (0 downto 0) := "1";
     constant ap_const_boolean_0 : BOOLEAN := false;
-    constant ap_const_lv32_4 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000100";
-    constant ap_const_lv3_1 : STD_LOGIC_VECTOR (2 downto 0) := "001";
+    constant ap_const_lv32_3 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000011";
+    constant ap_const_lv5_1 : STD_LOGIC_VECTOR (4 downto 0) := "00001";
     constant ap_const_lv2_1 : STD_LOGIC_VECTOR (1 downto 0) := "01";
     constant ap_const_lv2_2 : STD_LOGIC_VECTOR (1 downto 0) := "10";
     constant ap_const_boolean_1 : BOOLEAN := true;
@@ -59,74 +57,59 @@ attribute shreg_extract : string;
     signal real_start : STD_LOGIC;
     signal start_once_reg : STD_LOGIC := '0';
     signal ap_done_reg : STD_LOGIC := '0';
-    signal ap_CS_fsm : STD_LOGIC_VECTOR (4 downto 0) := "00001";
+    signal ap_CS_fsm : STD_LOGIC_VECTOR (3 downto 0) := "0001";
     attribute fsm_encoding : string;
     attribute fsm_encoding of ap_CS_fsm : signal is "none";
     signal ap_CS_fsm_state1 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state1 : signal is "none";
     signal internal_ap_ready : STD_LOGIC;
-    signal add_ln691_fu_142_p2 : STD_LOGIC_VECTOR (1 downto 0);
-    signal add_ln691_reg_172 : STD_LOGIC_VECTOR (1 downto 0);
+    signal add_ln691_fu_104_p2 : STD_LOGIC_VECTOR (1 downto 0);
+    signal add_ln691_reg_122 : STD_LOGIC_VECTOR (1 downto 0);
     signal ap_CS_fsm_state2 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
-    signal add_ln691_69_fu_154_p2 : STD_LOGIC_VECTOR (1 downto 0);
-    signal add_ln691_69_reg_180 : STD_LOGIC_VECTOR (1 downto 0);
+    signal icmp_ln185_fu_116_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal icmp_ln185_reg_130 : STD_LOGIC_VECTOR (0 downto 0);
+    signal icmp_ln890_fu_110_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal local_cin_ping_V_address0 : STD_LOGIC_VECTOR (8 downto 0);
+    signal local_cin_ping_V_ce0 : STD_LOGIC;
+    signal local_cin_ping_V_we0 : STD_LOGIC;
+    signal local_cin_ping_V_q0 : STD_LOGIC_VECTOR (31 downto 0);
+    signal local_cin_pong_V_address0 : STD_LOGIC_VECTOR (8 downto 0);
+    signal local_cin_pong_V_ce0 : STD_LOGIC;
+    signal local_cin_pong_V_we0 : STD_LOGIC;
+    signal local_cin_pong_V_q0 : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_cin_IO_L2_in_intra_trans_fu_83_ap_start : STD_LOGIC;
+    signal grp_cin_IO_L2_in_intra_trans_fu_83_ap_done : STD_LOGIC;
+    signal grp_cin_IO_L2_in_intra_trans_fu_83_ap_idle : STD_LOGIC;
+    signal grp_cin_IO_L2_in_intra_trans_fu_83_ap_ready : STD_LOGIC;
+    signal grp_cin_IO_L2_in_intra_trans_fu_83_fifo_cin_PE_0_172195_din : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_cin_IO_L2_in_intra_trans_fu_83_fifo_cin_PE_0_172195_write : STD_LOGIC;
+    signal grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_address0 : STD_LOGIC_VECTOR (8 downto 0);
+    signal grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_ce0 : STD_LOGIC;
+    signal grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_q0 : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_cin_IO_L2_in_intra_trans_fu_83_intra_trans_en_offset : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_cin_IO_L2_in_inter_trans_fu_93_ap_start : STD_LOGIC;
+    signal grp_cin_IO_L2_in_inter_trans_fu_93_ap_done : STD_LOGIC;
+    signal grp_cin_IO_L2_in_inter_trans_fu_93_ap_idle : STD_LOGIC;
+    signal grp_cin_IO_L2_in_inter_trans_fu_93_ap_ready : STD_LOGIC;
+    signal grp_cin_IO_L2_in_inter_trans_fu_93_fifo_cin_cin_IO_L2_in_01782_read : STD_LOGIC;
+    signal grp_cin_IO_L2_in_inter_trans_fu_93_fifo_cin_cin_IO_L2_in_11783_din : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_cin_IO_L2_in_inter_trans_fu_93_fifo_cin_cin_IO_L2_in_11783_write : STD_LOGIC;
+    signal grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_address0 : STD_LOGIC_VECTOR (8 downto 0);
+    signal grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_ce0 : STD_LOGIC;
+    signal grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_we0 : STD_LOGIC;
+    signal grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_d0 : STD_LOGIC_VECTOR (31 downto 0);
+    signal c2_V_reg_58 : STD_LOGIC_VECTOR (1 downto 0);
+    signal ap_block_state1 : BOOLEAN;
     signal ap_CS_fsm_state3 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state3 : signal is "none";
-    signal arb_fu_166_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal ap_block_state3_on_subcall_done : BOOLEAN;
+    signal intra_trans_en_reg_69 : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_cin_IO_L2_in_intra_trans_fu_83_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state4 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state4 : signal is "none";
-    signal local_cin_ping_V_ce0 : STD_LOGIC;
-    signal local_cin_ping_V_q0 : STD_LOGIC_VECTOR (511 downto 0);
-    signal local_cin_ping_V_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal local_cin_ping_V_ce1 : STD_LOGIC;
-    signal local_cin_ping_V_we1 : STD_LOGIC;
-    signal local_cin_ping_V_q1 : STD_LOGIC_VECTOR (511 downto 0);
-    signal local_cin_pong_V_ce0 : STD_LOGIC;
-    signal local_cin_pong_V_q0 : STD_LOGIC_VECTOR (511 downto 0);
-    signal local_cin_pong_V_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal local_cin_pong_V_ce1 : STD_LOGIC;
-    signal local_cin_pong_V_we1 : STD_LOGIC;
-    signal local_cin_pong_V_q1 : STD_LOGIC_VECTOR (511 downto 0);
-    signal grp_cin_IO_L2_in_intra_trans_fu_121_ap_start : STD_LOGIC;
-    signal grp_cin_IO_L2_in_intra_trans_fu_121_ap_done : STD_LOGIC;
-    signal grp_cin_IO_L2_in_intra_trans_fu_121_ap_idle : STD_LOGIC;
-    signal grp_cin_IO_L2_in_intra_trans_fu_121_ap_ready : STD_LOGIC;
-    signal grp_cin_IO_L2_in_intra_trans_fu_121_fifo_cin_PE_0_6342_din : STD_LOGIC_VECTOR (255 downto 0);
-    signal grp_cin_IO_L2_in_intra_trans_fu_121_fifo_cin_PE_0_6342_write : STD_LOGIC;
-    signal grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_ce0 : STD_LOGIC;
-    signal grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_q0 : STD_LOGIC_VECTOR (511 downto 0);
-    signal grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_ce1 : STD_LOGIC;
-    signal grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_q1 : STD_LOGIC_VECTOR (511 downto 0);
-    signal grp_cin_IO_L2_in_intra_trans_fu_121_intra_trans_en_offset : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_cin_IO_L2_in_inter_trans_fu_131_ap_start : STD_LOGIC;
-    signal grp_cin_IO_L2_in_inter_trans_fu_131_ap_done : STD_LOGIC;
-    signal grp_cin_IO_L2_in_inter_trans_fu_131_ap_idle : STD_LOGIC;
-    signal grp_cin_IO_L2_in_inter_trans_fu_131_ap_ready : STD_LOGIC;
-    signal grp_cin_IO_L2_in_inter_trans_fu_131_fifo_cin_cin_IO_L2_in_0287_read : STD_LOGIC;
-    signal grp_cin_IO_L2_in_inter_trans_fu_131_fifo_cin_cin_IO_L2_in_1288_din : STD_LOGIC_VECTOR (511 downto 0);
-    signal grp_cin_IO_L2_in_inter_trans_fu_131_fifo_cin_cin_IO_L2_in_1288_write : STD_LOGIC;
-    signal grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_ce1 : STD_LOGIC;
-    signal grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_we1 : STD_LOGIC;
-    signal grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_d1 : STD_LOGIC_VECTOR (511 downto 0);
-    signal c0_V_reg_60 : STD_LOGIC_VECTOR (1 downto 0);
-    signal icmp_ln890_94_fu_160_p2 : STD_LOGIC_VECTOR (0 downto 0);
-    signal ap_block_state1 : BOOLEAN;
-    signal intra_trans_en_reg_71 : STD_LOGIC_VECTOR (0 downto 0);
-    signal c2_V_reg_85 : STD_LOGIC_VECTOR (1 downto 0);
-    signal icmp_ln890_fu_148_p2 : STD_LOGIC_VECTOR (0 downto 0);
-    signal arb_2_reg_109 : STD_LOGIC_VECTOR (0 downto 0);
-    signal ap_block_state4_on_subcall_done : BOOLEAN;
-    signal intra_trans_en_2_reg_96 : STD_LOGIC_VECTOR (0 downto 0);
-    signal ap_phi_mux_arb_2_phi_fu_113_p4 : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_cin_IO_L2_in_intra_trans_fu_121_ap_start_reg : STD_LOGIC := '0';
-    signal ap_CS_fsm_state5 : STD_LOGIC;
-    attribute fsm_encoding of ap_CS_fsm_state5 : signal is "none";
-    signal grp_cin_IO_L2_in_inter_trans_fu_131_ap_start_reg : STD_LOGIC := '0';
-    signal ap_NS_fsm : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cin_IO_L2_in_inter_trans_fu_93_ap_start_reg : STD_LOGIC := '0';
+    signal ap_NS_fsm : STD_LOGIC_VECTOR (3 downto 0);
     signal ap_ce_reg : STD_LOGIC;
 
     component cnn_cin_IO_L2_in_intra_trans IS
@@ -137,15 +120,12 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        fifo_cin_PE_0_6342_din : OUT STD_LOGIC_VECTOR (255 downto 0);
-        fifo_cin_PE_0_6342_full_n : IN STD_LOGIC;
-        fifo_cin_PE_0_6342_write : OUT STD_LOGIC;
-        local_cin_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        fifo_cin_PE_0_172195_din : OUT STD_LOGIC_VECTOR (31 downto 0);
+        fifo_cin_PE_0_172195_full_n : IN STD_LOGIC;
+        fifo_cin_PE_0_172195_write : OUT STD_LOGIC;
+        local_cin_address0 : OUT STD_LOGIC_VECTOR (8 downto 0);
         local_cin_ce0 : OUT STD_LOGIC;
-        local_cin_q0 : IN STD_LOGIC_VECTOR (511 downto 0);
-        local_cin_address1 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        local_cin_ce1 : OUT STD_LOGIC;
-        local_cin_q1 : IN STD_LOGIC_VECTOR (511 downto 0);
+        local_cin_q0 : IN STD_LOGIC_VECTOR (31 downto 0);
         intra_trans_en_offset : IN STD_LOGIC_VECTOR (0 downto 0) );
     end component;
 
@@ -158,17 +138,17 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        fifo_cin_cin_IO_L2_in_0287_dout : IN STD_LOGIC_VECTOR (511 downto 0);
-        fifo_cin_cin_IO_L2_in_0287_empty_n : IN STD_LOGIC;
-        fifo_cin_cin_IO_L2_in_0287_read : OUT STD_LOGIC;
-        fifo_cin_cin_IO_L2_in_1288_din : OUT STD_LOGIC_VECTOR (511 downto 0);
-        fifo_cin_cin_IO_L2_in_1288_full_n : IN STD_LOGIC;
-        fifo_cin_cin_IO_L2_in_1288_write : OUT STD_LOGIC;
-        idx : IN STD_LOGIC_VECTOR (2 downto 0);
-        local_cin_address1 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        local_cin_ce1 : OUT STD_LOGIC;
-        local_cin_we1 : OUT STD_LOGIC;
-        local_cin_d1 : OUT STD_LOGIC_VECTOR (511 downto 0) );
+        fifo_cin_cin_IO_L2_in_01782_dout : IN STD_LOGIC_VECTOR (31 downto 0);
+        fifo_cin_cin_IO_L2_in_01782_empty_n : IN STD_LOGIC;
+        fifo_cin_cin_IO_L2_in_01782_read : OUT STD_LOGIC;
+        fifo_cin_cin_IO_L2_in_11783_din : OUT STD_LOGIC_VECTOR (31 downto 0);
+        fifo_cin_cin_IO_L2_in_11783_full_n : IN STD_LOGIC;
+        fifo_cin_cin_IO_L2_in_11783_write : OUT STD_LOGIC;
+        idx : IN STD_LOGIC_VECTOR (4 downto 0);
+        local_cin_address0 : OUT STD_LOGIC_VECTOR (8 downto 0);
+        local_cin_ce0 : OUT STD_LOGIC;
+        local_cin_we0 : OUT STD_LOGIC;
+        local_cin_d0 : OUT STD_LOGIC_VECTOR (31 downto 0) );
     end component;
 
 
@@ -180,14 +160,11 @@ attribute shreg_extract : string;
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
-        address0 : IN STD_LOGIC_VECTOR (7 downto 0);
+        address0 : IN STD_LOGIC_VECTOR (8 downto 0);
         ce0 : IN STD_LOGIC;
-        q0 : OUT STD_LOGIC_VECTOR (511 downto 0);
-        address1 : IN STD_LOGIC_VECTOR (7 downto 0);
-        ce1 : IN STD_LOGIC;
-        we1 : IN STD_LOGIC;
-        d1 : IN STD_LOGIC_VECTOR (511 downto 0);
-        q1 : OUT STD_LOGIC_VECTOR (511 downto 0) );
+        we0 : IN STD_LOGIC;
+        d0 : IN STD_LOGIC_VECTOR (31 downto 0);
+        q0 : OUT STD_LOGIC_VECTOR (31 downto 0) );
     end component;
 
 
@@ -195,76 +172,67 @@ attribute shreg_extract : string;
 begin
     local_cin_ping_V_U : component cnn_cin_IO_L2_in9_local_cin_ping_V
     generic map (
-        DataWidth => 512,
-        AddressRange => 192,
-        AddressWidth => 8)
+        DataWidth => 32,
+        AddressRange => 512,
+        AddressWidth => 9)
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_address0,
+        address0 => local_cin_ping_V_address0,
         ce0 => local_cin_ping_V_ce0,
-        q0 => local_cin_ping_V_q0,
-        address1 => local_cin_ping_V_address1,
-        ce1 => local_cin_ping_V_ce1,
-        we1 => local_cin_ping_V_we1,
-        d1 => grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_d1,
-        q1 => local_cin_ping_V_q1);
+        we0 => local_cin_ping_V_we0,
+        d0 => grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_d0,
+        q0 => local_cin_ping_V_q0);
 
     local_cin_pong_V_U : component cnn_cin_IO_L2_in9_local_cin_ping_V
     generic map (
-        DataWidth => 512,
-        AddressRange => 192,
-        AddressWidth => 8)
+        DataWidth => 32,
+        AddressRange => 512,
+        AddressWidth => 9)
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_address0,
+        address0 => local_cin_pong_V_address0,
         ce0 => local_cin_pong_V_ce0,
-        q0 => local_cin_pong_V_q0,
-        address1 => local_cin_pong_V_address1,
-        ce1 => local_cin_pong_V_ce1,
-        we1 => local_cin_pong_V_we1,
-        d1 => grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_d1,
-        q1 => local_cin_pong_V_q1);
+        we0 => local_cin_pong_V_we0,
+        d0 => grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_d0,
+        q0 => local_cin_pong_V_q0);
 
-    grp_cin_IO_L2_in_intra_trans_fu_121 : component cnn_cin_IO_L2_in_intra_trans
+    grp_cin_IO_L2_in_intra_trans_fu_83 : component cnn_cin_IO_L2_in_intra_trans
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => grp_cin_IO_L2_in_intra_trans_fu_121_ap_start,
-        ap_done => grp_cin_IO_L2_in_intra_trans_fu_121_ap_done,
-        ap_idle => grp_cin_IO_L2_in_intra_trans_fu_121_ap_idle,
-        ap_ready => grp_cin_IO_L2_in_intra_trans_fu_121_ap_ready,
-        fifo_cin_PE_0_6342_din => grp_cin_IO_L2_in_intra_trans_fu_121_fifo_cin_PE_0_6342_din,
-        fifo_cin_PE_0_6342_full_n => fifo_cin_local_out_full_n,
-        fifo_cin_PE_0_6342_write => grp_cin_IO_L2_in_intra_trans_fu_121_fifo_cin_PE_0_6342_write,
-        local_cin_address0 => grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_address0,
-        local_cin_ce0 => grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_ce0,
-        local_cin_q0 => grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_q0,
-        local_cin_address1 => grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_address1,
-        local_cin_ce1 => grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_ce1,
-        local_cin_q1 => grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_q1,
-        intra_trans_en_offset => grp_cin_IO_L2_in_intra_trans_fu_121_intra_trans_en_offset);
+        ap_start => grp_cin_IO_L2_in_intra_trans_fu_83_ap_start,
+        ap_done => grp_cin_IO_L2_in_intra_trans_fu_83_ap_done,
+        ap_idle => grp_cin_IO_L2_in_intra_trans_fu_83_ap_idle,
+        ap_ready => grp_cin_IO_L2_in_intra_trans_fu_83_ap_ready,
+        fifo_cin_PE_0_172195_din => grp_cin_IO_L2_in_intra_trans_fu_83_fifo_cin_PE_0_172195_din,
+        fifo_cin_PE_0_172195_full_n => fifo_cin_local_out_full_n,
+        fifo_cin_PE_0_172195_write => grp_cin_IO_L2_in_intra_trans_fu_83_fifo_cin_PE_0_172195_write,
+        local_cin_address0 => grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_address0,
+        local_cin_ce0 => grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_ce0,
+        local_cin_q0 => grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_q0,
+        intra_trans_en_offset => grp_cin_IO_L2_in_intra_trans_fu_83_intra_trans_en_offset);
 
-    grp_cin_IO_L2_in_inter_trans_fu_131 : component cnn_cin_IO_L2_in_inter_trans
+    grp_cin_IO_L2_in_inter_trans_fu_93 : component cnn_cin_IO_L2_in_inter_trans
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => grp_cin_IO_L2_in_inter_trans_fu_131_ap_start,
-        ap_done => grp_cin_IO_L2_in_inter_trans_fu_131_ap_done,
-        ap_idle => grp_cin_IO_L2_in_inter_trans_fu_131_ap_idle,
-        ap_ready => grp_cin_IO_L2_in_inter_trans_fu_131_ap_ready,
-        fifo_cin_cin_IO_L2_in_0287_dout => fifo_cin_in_dout,
-        fifo_cin_cin_IO_L2_in_0287_empty_n => fifo_cin_in_empty_n,
-        fifo_cin_cin_IO_L2_in_0287_read => grp_cin_IO_L2_in_inter_trans_fu_131_fifo_cin_cin_IO_L2_in_0287_read,
-        fifo_cin_cin_IO_L2_in_1288_din => grp_cin_IO_L2_in_inter_trans_fu_131_fifo_cin_cin_IO_L2_in_1288_din,
-        fifo_cin_cin_IO_L2_in_1288_full_n => fifo_cin_out_full_n,
-        fifo_cin_cin_IO_L2_in_1288_write => grp_cin_IO_L2_in_inter_trans_fu_131_fifo_cin_cin_IO_L2_in_1288_write,
-        idx => ap_const_lv3_1,
-        local_cin_address1 => grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_address1,
-        local_cin_ce1 => grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_ce1,
-        local_cin_we1 => grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_we1,
-        local_cin_d1 => grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_d1);
+        ap_start => grp_cin_IO_L2_in_inter_trans_fu_93_ap_start,
+        ap_done => grp_cin_IO_L2_in_inter_trans_fu_93_ap_done,
+        ap_idle => grp_cin_IO_L2_in_inter_trans_fu_93_ap_idle,
+        ap_ready => grp_cin_IO_L2_in_inter_trans_fu_93_ap_ready,
+        fifo_cin_cin_IO_L2_in_01782_dout => fifo_cin_in_dout,
+        fifo_cin_cin_IO_L2_in_01782_empty_n => fifo_cin_in_empty_n,
+        fifo_cin_cin_IO_L2_in_01782_read => grp_cin_IO_L2_in_inter_trans_fu_93_fifo_cin_cin_IO_L2_in_01782_read,
+        fifo_cin_cin_IO_L2_in_11783_din => grp_cin_IO_L2_in_inter_trans_fu_93_fifo_cin_cin_IO_L2_in_11783_din,
+        fifo_cin_cin_IO_L2_in_11783_full_n => fifo_cin_out_full_n,
+        fifo_cin_cin_IO_L2_in_11783_write => grp_cin_IO_L2_in_inter_trans_fu_93_fifo_cin_cin_IO_L2_in_11783_write,
+        idx => ap_const_lv5_1,
+        local_cin_address0 => grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_address0,
+        local_cin_ce0 => grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_ce0,
+        local_cin_we0 => grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_we0,
+        local_cin_d0 => grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_d0);
 
 
 
@@ -290,7 +258,7 @@ begin
             else
                 if ((ap_continue = ap_const_logic_1)) then 
                     ap_done_reg <= ap_const_logic_0;
-                elsif (((ap_const_logic_1 = ap_CS_fsm_state5) and (grp_cin_IO_L2_in_intra_trans_fu_121_ap_done = ap_const_logic_1))) then 
+                elsif (((grp_cin_IO_L2_in_intra_trans_fu_83_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state4))) then 
                     ap_done_reg <= ap_const_logic_1;
                 end if; 
             end if;
@@ -298,32 +266,32 @@ begin
     end process;
 
 
-    grp_cin_IO_L2_in_inter_trans_fu_131_ap_start_reg_assign_proc : process(ap_clk)
+    grp_cin_IO_L2_in_inter_trans_fu_93_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                grp_cin_IO_L2_in_inter_trans_fu_131_ap_start_reg <= ap_const_logic_0;
+                grp_cin_IO_L2_in_inter_trans_fu_93_ap_start_reg <= ap_const_logic_0;
             else
-                if ((((ap_const_logic_1 = ap_CS_fsm_state3) and (ap_phi_mux_arb_2_phi_fu_113_p4 = ap_const_lv1_1) and (icmp_ln890_94_fu_160_p2 = ap_const_lv1_0)) or ((ap_const_logic_1 = ap_CS_fsm_state3) and (ap_phi_mux_arb_2_phi_fu_113_p4 = ap_const_lv1_0) and (icmp_ln890_94_fu_160_p2 = ap_const_lv1_0)))) then 
-                    grp_cin_IO_L2_in_inter_trans_fu_131_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_cin_IO_L2_in_inter_trans_fu_131_ap_ready = ap_const_logic_1)) then 
-                    grp_cin_IO_L2_in_inter_trans_fu_131_ap_start_reg <= ap_const_logic_0;
+                if ((((icmp_ln890_fu_110_p2 = ap_const_lv1_0) and (icmp_ln185_fu_116_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state2)) or ((icmp_ln890_fu_110_p2 = ap_const_lv1_0) and (icmp_ln185_fu_116_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state2)))) then 
+                    grp_cin_IO_L2_in_inter_trans_fu_93_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_cin_IO_L2_in_inter_trans_fu_93_ap_ready = ap_const_logic_1)) then 
+                    grp_cin_IO_L2_in_inter_trans_fu_93_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    grp_cin_IO_L2_in_intra_trans_fu_121_ap_start_reg_assign_proc : process(ap_clk)
+    grp_cin_IO_L2_in_intra_trans_fu_83_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                grp_cin_IO_L2_in_intra_trans_fu_121_ap_start_reg <= ap_const_logic_0;
+                grp_cin_IO_L2_in_intra_trans_fu_83_ap_start_reg <= ap_const_logic_0;
             else
-                if ((((ap_const_logic_1 = ap_CS_fsm_state3) and (ap_phi_mux_arb_2_phi_fu_113_p4 = ap_const_lv1_1) and (icmp_ln890_94_fu_160_p2 = ap_const_lv1_0)) or ((ap_const_logic_1 = ap_CS_fsm_state3) and (ap_phi_mux_arb_2_phi_fu_113_p4 = ap_const_lv1_0) and (icmp_ln890_94_fu_160_p2 = ap_const_lv1_0)) or ((ap_const_logic_1 = ap_CS_fsm_state2) and (icmp_ln890_fu_148_p2 = ap_const_lv1_1)))) then 
-                    grp_cin_IO_L2_in_intra_trans_fu_121_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_cin_IO_L2_in_intra_trans_fu_121_ap_ready = ap_const_logic_1)) then 
-                    grp_cin_IO_L2_in_intra_trans_fu_121_ap_start_reg <= ap_const_logic_0;
+                if ((((icmp_ln890_fu_110_p2 = ap_const_lv1_0) and (icmp_ln185_fu_116_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state2)) or ((icmp_ln890_fu_110_p2 = ap_const_lv1_0) and (icmp_ln185_fu_116_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state2)) or ((icmp_ln890_fu_110_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state2)))) then 
+                    grp_cin_IO_L2_in_intra_trans_fu_83_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_cin_IO_L2_in_intra_trans_fu_83_ap_ready = ap_const_logic_1)) then 
+                    grp_cin_IO_L2_in_intra_trans_fu_83_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
@@ -346,78 +314,45 @@ begin
     end process;
 
 
-    arb_2_reg_109_assign_proc : process (ap_clk)
+    c2_V_reg_58_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_logic_1 = ap_CS_fsm_state4) and (ap_const_boolean_0 = ap_block_state4_on_subcall_done))) then 
-                arb_2_reg_109 <= arb_fu_166_p2;
-            elsif (((ap_const_logic_1 = ap_CS_fsm_state2) and (icmp_ln890_fu_148_p2 = ap_const_lv1_0))) then 
-                arb_2_reg_109 <= ap_const_lv1_0;
+            if (((ap_const_logic_1 = ap_CS_fsm_state3) and (ap_const_boolean_0 = ap_block_state3_on_subcall_done))) then 
+                c2_V_reg_58 <= add_ln691_reg_122;
+            elsif ((not(((ap_done_reg = ap_const_logic_1) or (real_start = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+                c2_V_reg_58 <= ap_const_lv2_0;
             end if; 
         end if;
     end process;
 
-    c0_V_reg_60_assign_proc : process (ap_clk)
+    intra_trans_en_reg_69_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if ((not(((ap_done_reg = ap_const_logic_1) or (real_start = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-                c0_V_reg_60 <= ap_const_lv2_0;
-            elsif (((ap_const_logic_1 = ap_CS_fsm_state3) and (icmp_ln890_94_fu_160_p2 = ap_const_lv1_1))) then 
-                c0_V_reg_60 <= add_ln691_reg_172;
+            if (((ap_const_logic_1 = ap_CS_fsm_state3) and (ap_const_boolean_0 = ap_block_state3_on_subcall_done))) then 
+                intra_trans_en_reg_69 <= ap_const_lv1_1;
+            elsif ((not(((ap_done_reg = ap_const_logic_1) or (real_start = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+                intra_trans_en_reg_69 <= ap_const_lv1_0;
             end if; 
-        end if;
-    end process;
-
-    c2_V_reg_85_assign_proc : process (ap_clk)
-    begin
-        if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_logic_1 = ap_CS_fsm_state4) and (ap_const_boolean_0 = ap_block_state4_on_subcall_done))) then 
-                c2_V_reg_85 <= add_ln691_69_reg_180;
-            elsif (((ap_const_logic_1 = ap_CS_fsm_state2) and (icmp_ln890_fu_148_p2 = ap_const_lv1_0))) then 
-                c2_V_reg_85 <= ap_const_lv2_0;
-            end if; 
-        end if;
-    end process;
-
-    intra_trans_en_2_reg_96_assign_proc : process (ap_clk)
-    begin
-        if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_logic_1 = ap_CS_fsm_state4) and (ap_const_boolean_0 = ap_block_state4_on_subcall_done))) then 
-                intra_trans_en_2_reg_96 <= ap_const_lv1_1;
-            elsif (((ap_const_logic_1 = ap_CS_fsm_state2) and (icmp_ln890_fu_148_p2 = ap_const_lv1_0))) then 
-                intra_trans_en_2_reg_96 <= intra_trans_en_reg_71;
-            end if; 
-        end if;
-    end process;
-
-    intra_trans_en_reg_71_assign_proc : process (ap_clk)
-    begin
-        if (ap_clk'event and ap_clk = '1') then
-            if ((not(((ap_done_reg = ap_const_logic_1) or (real_start = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-                intra_trans_en_reg_71 <= ap_const_lv1_0;
-            elsif (((ap_const_logic_1 = ap_CS_fsm_state3) and (icmp_ln890_94_fu_160_p2 = ap_const_lv1_1))) then 
-                intra_trans_en_reg_71 <= ap_const_lv1_1;
-            end if; 
-        end if;
-    end process;
-    process (ap_clk)
-    begin
-        if (ap_clk'event and ap_clk = '1') then
-            if ((ap_const_logic_1 = ap_CS_fsm_state3)) then
-                add_ln691_69_reg_180 <= add_ln691_69_fu_154_p2;
-            end if;
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_state2)) then
-                add_ln691_reg_172 <= add_ln691_fu_142_p2;
+                add_ln691_reg_122 <= add_ln691_fu_104_p2;
+            end if;
+        end if;
+    end process;
+    process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if (((icmp_ln890_fu_110_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state2))) then
+                icmp_ln185_reg_130 <= icmp_ln185_fu_116_p2;
             end if;
         end if;
     end process;
 
-    ap_NS_fsm_assign_proc : process (real_start, ap_done_reg, ap_CS_fsm, ap_CS_fsm_state1, ap_CS_fsm_state2, ap_CS_fsm_state3, ap_CS_fsm_state4, grp_cin_IO_L2_in_intra_trans_fu_121_ap_done, icmp_ln890_94_fu_160_p2, icmp_ln890_fu_148_p2, ap_block_state4_on_subcall_done, ap_CS_fsm_state5)
+    ap_NS_fsm_assign_proc : process (real_start, ap_done_reg, ap_CS_fsm, ap_CS_fsm_state1, ap_CS_fsm_state2, icmp_ln890_fu_110_p2, grp_cin_IO_L2_in_intra_trans_fu_83_ap_done, ap_CS_fsm_state3, ap_block_state3_on_subcall_done, ap_CS_fsm_state4)
     begin
         case ap_CS_fsm is
             when ap_ST_fsm_state1 => 
@@ -427,40 +362,32 @@ begin
                     ap_NS_fsm <= ap_ST_fsm_state1;
                 end if;
             when ap_ST_fsm_state2 => 
-                if (((ap_const_logic_1 = ap_CS_fsm_state2) and (icmp_ln890_fu_148_p2 = ap_const_lv1_0))) then
+                if (((icmp_ln890_fu_110_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state2))) then
                     ap_NS_fsm <= ap_ST_fsm_state3;
                 else
-                    ap_NS_fsm <= ap_ST_fsm_state5;
+                    ap_NS_fsm <= ap_ST_fsm_state4;
                 end if;
             when ap_ST_fsm_state3 => 
-                if (((ap_const_logic_1 = ap_CS_fsm_state3) and (icmp_ln890_94_fu_160_p2 = ap_const_lv1_1))) then
+                if (((ap_const_logic_1 = ap_CS_fsm_state3) and (ap_const_boolean_0 = ap_block_state3_on_subcall_done))) then
                     ap_NS_fsm <= ap_ST_fsm_state2;
                 else
-                    ap_NS_fsm <= ap_ST_fsm_state4;
+                    ap_NS_fsm <= ap_ST_fsm_state3;
                 end if;
             when ap_ST_fsm_state4 => 
-                if (((ap_const_logic_1 = ap_CS_fsm_state4) and (ap_const_boolean_0 = ap_block_state4_on_subcall_done))) then
-                    ap_NS_fsm <= ap_ST_fsm_state3;
+                if (((grp_cin_IO_L2_in_intra_trans_fu_83_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state4))) then
+                    ap_NS_fsm <= ap_ST_fsm_state1;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state4;
                 end if;
-            when ap_ST_fsm_state5 => 
-                if (((ap_const_logic_1 = ap_CS_fsm_state5) and (grp_cin_IO_L2_in_intra_trans_fu_121_ap_done = ap_const_logic_1))) then
-                    ap_NS_fsm <= ap_ST_fsm_state1;
-                else
-                    ap_NS_fsm <= ap_ST_fsm_state5;
-                end if;
             when others =>  
-                ap_NS_fsm <= "XXXXX";
+                ap_NS_fsm <= "XXXX";
         end case;
     end process;
-    add_ln691_69_fu_154_p2 <= std_logic_vector(unsigned(c2_V_reg_85) + unsigned(ap_const_lv2_1));
-    add_ln691_fu_142_p2 <= std_logic_vector(unsigned(c0_V_reg_60) + unsigned(ap_const_lv2_1));
+    add_ln691_fu_104_p2 <= std_logic_vector(unsigned(c2_V_reg_58) + unsigned(ap_const_lv2_1));
     ap_CS_fsm_state1 <= ap_CS_fsm(0);
     ap_CS_fsm_state2 <= ap_CS_fsm(1);
     ap_CS_fsm_state3 <= ap_CS_fsm(2);
     ap_CS_fsm_state4 <= ap_CS_fsm(3);
-    ap_CS_fsm_state5 <= ap_CS_fsm(4);
 
     ap_block_state1_assign_proc : process(real_start, ap_done_reg)
     begin
@@ -468,15 +395,15 @@ begin
     end process;
 
 
-    ap_block_state4_on_subcall_done_assign_proc : process(grp_cin_IO_L2_in_intra_trans_fu_121_ap_done, grp_cin_IO_L2_in_inter_trans_fu_131_ap_done, arb_2_reg_109)
+    ap_block_state3_on_subcall_done_assign_proc : process(icmp_ln185_reg_130, grp_cin_IO_L2_in_intra_trans_fu_83_ap_done, grp_cin_IO_L2_in_inter_trans_fu_93_ap_done)
     begin
-                ap_block_state4_on_subcall_done <= (((arb_2_reg_109 = ap_const_lv1_1) and (grp_cin_IO_L2_in_intra_trans_fu_121_ap_done = ap_const_logic_0)) or ((arb_2_reg_109 = ap_const_lv1_1) and (grp_cin_IO_L2_in_inter_trans_fu_131_ap_done = ap_const_logic_0)) or ((arb_2_reg_109 = ap_const_lv1_0) and (grp_cin_IO_L2_in_intra_trans_fu_121_ap_done = ap_const_logic_0)) or ((arb_2_reg_109 = ap_const_lv1_0) and (grp_cin_IO_L2_in_inter_trans_fu_131_ap_done = ap_const_logic_0)));
+                ap_block_state3_on_subcall_done <= (((grp_cin_IO_L2_in_intra_trans_fu_83_ap_done = ap_const_logic_0) and (icmp_ln185_reg_130 = ap_const_lv1_1)) or ((grp_cin_IO_L2_in_intra_trans_fu_83_ap_done = ap_const_logic_0) and (icmp_ln185_reg_130 = ap_const_lv1_0)) or ((grp_cin_IO_L2_in_inter_trans_fu_93_ap_done = ap_const_logic_0) and (icmp_ln185_reg_130 = ap_const_lv1_1)) or ((grp_cin_IO_L2_in_inter_trans_fu_93_ap_done = ap_const_logic_0) and (icmp_ln185_reg_130 = ap_const_lv1_0)));
     end process;
 
 
-    ap_done_assign_proc : process(ap_done_reg, grp_cin_IO_L2_in_intra_trans_fu_121_ap_done, ap_CS_fsm_state5)
+    ap_done_assign_proc : process(ap_done_reg, grp_cin_IO_L2_in_intra_trans_fu_83_ap_done, ap_CS_fsm_state4)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state5) and (grp_cin_IO_L2_in_intra_trans_fu_121_ap_done = ap_const_logic_1))) then 
+        if (((grp_cin_IO_L2_in_intra_trans_fu_83_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state4))) then 
             ap_done <= ap_const_logic_1;
         else 
             ap_done <= ap_done_reg;
@@ -493,85 +420,71 @@ begin
         end if; 
     end process;
 
-    ap_phi_mux_arb_2_phi_fu_113_p4 <= arb_2_reg_109;
     ap_ready <= internal_ap_ready;
-    arb_fu_166_p2 <= (arb_2_reg_109 xor ap_const_lv1_1);
 
-    fifo_cin_in_read_assign_proc : process(ap_CS_fsm_state4, grp_cin_IO_L2_in_inter_trans_fu_131_fifo_cin_cin_IO_L2_in_0287_read, arb_2_reg_109)
+    fifo_cin_in_read_assign_proc : process(icmp_ln185_reg_130, grp_cin_IO_L2_in_inter_trans_fu_93_fifo_cin_cin_IO_L2_in_01782_read, ap_CS_fsm_state3)
     begin
-        if ((((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_1)) or ((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_0)))) then 
-            fifo_cin_in_read <= grp_cin_IO_L2_in_inter_trans_fu_131_fifo_cin_cin_IO_L2_in_0287_read;
+        if ((((icmp_ln185_reg_130 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state3)) or ((icmp_ln185_reg_130 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3)))) then 
+            fifo_cin_in_read <= grp_cin_IO_L2_in_inter_trans_fu_93_fifo_cin_cin_IO_L2_in_01782_read;
         else 
             fifo_cin_in_read <= ap_const_logic_0;
         end if; 
     end process;
 
-    fifo_cin_local_out_din <= grp_cin_IO_L2_in_intra_trans_fu_121_fifo_cin_PE_0_6342_din;
+    fifo_cin_local_out_din <= grp_cin_IO_L2_in_intra_trans_fu_83_fifo_cin_PE_0_172195_din;
 
-    fifo_cin_local_out_write_assign_proc : process(ap_CS_fsm_state4, grp_cin_IO_L2_in_intra_trans_fu_121_fifo_cin_PE_0_6342_write, arb_2_reg_109, ap_CS_fsm_state5)
+    fifo_cin_local_out_write_assign_proc : process(icmp_ln185_reg_130, grp_cin_IO_L2_in_intra_trans_fu_83_fifo_cin_PE_0_172195_write, ap_CS_fsm_state3, ap_CS_fsm_state4)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state5) or ((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_1)) or ((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_0)))) then 
-            fifo_cin_local_out_write <= grp_cin_IO_L2_in_intra_trans_fu_121_fifo_cin_PE_0_6342_write;
+        if (((ap_const_logic_1 = ap_CS_fsm_state4) or ((icmp_ln185_reg_130 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state3)) or ((icmp_ln185_reg_130 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3)))) then 
+            fifo_cin_local_out_write <= grp_cin_IO_L2_in_intra_trans_fu_83_fifo_cin_PE_0_172195_write;
         else 
             fifo_cin_local_out_write <= ap_const_logic_0;
         end if; 
     end process;
 
-    fifo_cin_out_din <= grp_cin_IO_L2_in_inter_trans_fu_131_fifo_cin_cin_IO_L2_in_1288_din;
+    fifo_cin_out_din <= grp_cin_IO_L2_in_inter_trans_fu_93_fifo_cin_cin_IO_L2_in_11783_din;
 
-    fifo_cin_out_write_assign_proc : process(ap_CS_fsm_state4, grp_cin_IO_L2_in_inter_trans_fu_131_fifo_cin_cin_IO_L2_in_1288_write, arb_2_reg_109)
+    fifo_cin_out_write_assign_proc : process(icmp_ln185_reg_130, grp_cin_IO_L2_in_inter_trans_fu_93_fifo_cin_cin_IO_L2_in_11783_write, ap_CS_fsm_state3)
     begin
-        if ((((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_1)) or ((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_0)))) then 
-            fifo_cin_out_write <= grp_cin_IO_L2_in_inter_trans_fu_131_fifo_cin_cin_IO_L2_in_1288_write;
+        if ((((icmp_ln185_reg_130 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state3)) or ((icmp_ln185_reg_130 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3)))) then 
+            fifo_cin_out_write <= grp_cin_IO_L2_in_inter_trans_fu_93_fifo_cin_cin_IO_L2_in_11783_write;
         else 
             fifo_cin_out_write <= ap_const_logic_0;
         end if; 
     end process;
 
-    grp_cin_IO_L2_in_inter_trans_fu_131_ap_start <= grp_cin_IO_L2_in_inter_trans_fu_131_ap_start_reg;
-    grp_cin_IO_L2_in_intra_trans_fu_121_ap_start <= grp_cin_IO_L2_in_intra_trans_fu_121_ap_start_reg;
+    grp_cin_IO_L2_in_inter_trans_fu_93_ap_start <= grp_cin_IO_L2_in_inter_trans_fu_93_ap_start_reg;
+    grp_cin_IO_L2_in_intra_trans_fu_83_ap_start <= grp_cin_IO_L2_in_intra_trans_fu_83_ap_start_reg;
 
-    grp_cin_IO_L2_in_intra_trans_fu_121_intra_trans_en_offset_assign_proc : process(ap_CS_fsm_state4, arb_2_reg_109, intra_trans_en_2_reg_96, ap_CS_fsm_state5)
+    grp_cin_IO_L2_in_intra_trans_fu_83_intra_trans_en_offset_assign_proc : process(icmp_ln185_reg_130, ap_CS_fsm_state3, intra_trans_en_reg_69, ap_CS_fsm_state4)
     begin
-        if ((((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_1)) or ((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_0)))) then 
-            grp_cin_IO_L2_in_intra_trans_fu_121_intra_trans_en_offset <= intra_trans_en_2_reg_96;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state5)) then 
-            grp_cin_IO_L2_in_intra_trans_fu_121_intra_trans_en_offset <= ap_const_lv1_1;
+        if ((ap_const_logic_1 = ap_CS_fsm_state4)) then 
+            grp_cin_IO_L2_in_intra_trans_fu_83_intra_trans_en_offset <= ap_const_lv1_1;
+        elsif ((((icmp_ln185_reg_130 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state3)) or ((icmp_ln185_reg_130 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3)))) then 
+            grp_cin_IO_L2_in_intra_trans_fu_83_intra_trans_en_offset <= intra_trans_en_reg_69;
         else 
-            grp_cin_IO_L2_in_intra_trans_fu_121_intra_trans_en_offset <= "X";
+            grp_cin_IO_L2_in_intra_trans_fu_83_intra_trans_en_offset <= "X";
         end if; 
     end process;
 
 
-    grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_q0_assign_proc : process(ap_CS_fsm_state4, local_cin_ping_V_q0, local_cin_pong_V_q0, arb_2_reg_109, ap_CS_fsm_state5)
+    grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_q0_assign_proc : process(icmp_ln185_reg_130, local_cin_ping_V_q0, local_cin_pong_V_q0, ap_CS_fsm_state3, ap_CS_fsm_state4)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_1))) then 
-            grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_q0 <= local_cin_pong_V_q0;
-        elsif (((ap_const_logic_1 = ap_CS_fsm_state5) or ((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_0)))) then 
-            grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_q0 <= local_cin_ping_V_q0;
+        if (((ap_const_logic_1 = ap_CS_fsm_state4) or ((icmp_ln185_reg_130 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state3)))) then 
+            grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_q0 <= local_cin_ping_V_q0;
+        elsif (((icmp_ln185_reg_130 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
+            grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_q0 <= local_cin_pong_V_q0;
         else 
-            grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_q0 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+            grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_q0 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
         end if; 
     end process;
 
+    icmp_ln185_fu_116_p2 <= "1" when (c2_V_reg_58 = ap_const_lv2_0) else "0";
+    icmp_ln890_fu_110_p2 <= "1" when (c2_V_reg_58 = ap_const_lv2_2) else "0";
 
-    grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_q1_assign_proc : process(ap_CS_fsm_state4, local_cin_ping_V_q1, local_cin_pong_V_q1, arb_2_reg_109, ap_CS_fsm_state5)
+    internal_ap_ready_assign_proc : process(grp_cin_IO_L2_in_intra_trans_fu_83_ap_done, ap_CS_fsm_state4)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_1))) then 
-            grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_q1 <= local_cin_pong_V_q1;
-        elsif (((ap_const_logic_1 = ap_CS_fsm_state5) or ((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_0)))) then 
-            grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_q1 <= local_cin_ping_V_q1;
-        else 
-            grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_q1 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
-        end if; 
-    end process;
-
-    icmp_ln890_94_fu_160_p2 <= "1" when (c2_V_reg_85 = ap_const_lv2_2) else "0";
-    icmp_ln890_fu_148_p2 <= "1" when (c0_V_reg_60 = ap_const_lv2_2) else "0";
-
-    internal_ap_ready_assign_proc : process(grp_cin_IO_L2_in_intra_trans_fu_121_ap_done, ap_CS_fsm_state5)
-    begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state5) and (grp_cin_IO_L2_in_intra_trans_fu_121_ap_done = ap_const_logic_1))) then 
+        if (((grp_cin_IO_L2_in_intra_trans_fu_83_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state4))) then 
             internal_ap_ready <= ap_const_logic_1;
         else 
             internal_ap_ready <= ap_const_logic_0;
@@ -579,98 +492,78 @@ begin
     end process;
 
 
-    local_cin_ping_V_address1_assign_proc : process(ap_CS_fsm_state4, grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_address1, grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_address1, arb_2_reg_109, ap_CS_fsm_state5)
+    local_cin_ping_V_address0_assign_proc : process(icmp_ln185_reg_130, grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_address0, grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_address0, ap_CS_fsm_state3, ap_CS_fsm_state4)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_1))) then 
-            local_cin_ping_V_address1 <= grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_address1;
-        elsif (((ap_const_logic_1 = ap_CS_fsm_state5) or ((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_0)))) then 
-            local_cin_ping_V_address1 <= grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_address1;
+        if (((icmp_ln185_reg_130 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
+            local_cin_ping_V_address0 <= grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_address0;
+        elsif (((ap_const_logic_1 = ap_CS_fsm_state4) or ((icmp_ln185_reg_130 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state3)))) then 
+            local_cin_ping_V_address0 <= grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_address0;
         else 
-            local_cin_ping_V_address1 <= "XXXXXXXX";
+            local_cin_ping_V_address0 <= "XXXXXXXXX";
         end if; 
     end process;
 
 
-    local_cin_ping_V_ce0_assign_proc : process(ap_CS_fsm_state4, grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_ce0, arb_2_reg_109, ap_CS_fsm_state5)
+    local_cin_ping_V_ce0_assign_proc : process(icmp_ln185_reg_130, grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_ce0, grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_ce0, ap_CS_fsm_state3, ap_CS_fsm_state4)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state5) or ((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_0)))) then 
-            local_cin_ping_V_ce0 <= grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_ce0;
+        if (((icmp_ln185_reg_130 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
+            local_cin_ping_V_ce0 <= grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_ce0;
+        elsif (((ap_const_logic_1 = ap_CS_fsm_state4) or ((icmp_ln185_reg_130 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state3)))) then 
+            local_cin_ping_V_ce0 <= grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_ce0;
         else 
             local_cin_ping_V_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    local_cin_ping_V_ce1_assign_proc : process(ap_CS_fsm_state4, grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_ce1, grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_ce1, arb_2_reg_109, ap_CS_fsm_state5)
+    local_cin_ping_V_we0_assign_proc : process(icmp_ln185_reg_130, grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_we0, ap_CS_fsm_state3)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_1))) then 
-            local_cin_ping_V_ce1 <= grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_ce1;
-        elsif (((ap_const_logic_1 = ap_CS_fsm_state5) or ((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_0)))) then 
-            local_cin_ping_V_ce1 <= grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_ce1;
+        if (((icmp_ln185_reg_130 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
+            local_cin_ping_V_we0 <= grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_we0;
         else 
-            local_cin_ping_V_ce1 <= ap_const_logic_0;
+            local_cin_ping_V_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    local_cin_ping_V_we1_assign_proc : process(ap_CS_fsm_state4, grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_we1, arb_2_reg_109)
+    local_cin_pong_V_address0_assign_proc : process(icmp_ln185_reg_130, grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_address0, grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_address0, ap_CS_fsm_state3)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_1))) then 
-            local_cin_ping_V_we1 <= grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_we1;
-        else 
-            local_cin_ping_V_we1 <= ap_const_logic_0;
-        end if; 
-    end process;
-
-
-    local_cin_pong_V_address1_assign_proc : process(ap_CS_fsm_state4, grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_address1, grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_address1, arb_2_reg_109)
-    begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state4)) then
-            if ((arb_2_reg_109 = ap_const_lv1_0)) then 
-                local_cin_pong_V_address1 <= grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_address1;
-            elsif ((arb_2_reg_109 = ap_const_lv1_1)) then 
-                local_cin_pong_V_address1 <= grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_address1;
+        if ((ap_const_logic_1 = ap_CS_fsm_state3)) then
+            if ((icmp_ln185_reg_130 = ap_const_lv1_1)) then 
+                local_cin_pong_V_address0 <= grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_address0;
+            elsif ((icmp_ln185_reg_130 = ap_const_lv1_0)) then 
+                local_cin_pong_V_address0 <= grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_address0;
             else 
-                local_cin_pong_V_address1 <= "XXXXXXXX";
+                local_cin_pong_V_address0 <= "XXXXXXXXX";
             end if;
         else 
-            local_cin_pong_V_address1 <= "XXXXXXXX";
+            local_cin_pong_V_address0 <= "XXXXXXXXX";
         end if; 
     end process;
 
 
-    local_cin_pong_V_ce0_assign_proc : process(ap_CS_fsm_state4, grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_ce0, arb_2_reg_109)
+    local_cin_pong_V_ce0_assign_proc : process(icmp_ln185_reg_130, grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_ce0, grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_ce0, ap_CS_fsm_state3)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_1))) then 
-            local_cin_pong_V_ce0 <= grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_ce0;
+        if ((ap_const_logic_1 = ap_CS_fsm_state3)) then
+            if ((icmp_ln185_reg_130 = ap_const_lv1_1)) then 
+                local_cin_pong_V_ce0 <= grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_ce0;
+            elsif ((icmp_ln185_reg_130 = ap_const_lv1_0)) then 
+                local_cin_pong_V_ce0 <= grp_cin_IO_L2_in_intra_trans_fu_83_local_cin_ce0;
+            else 
+                local_cin_pong_V_ce0 <= ap_const_logic_0;
+            end if;
         else 
             local_cin_pong_V_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    local_cin_pong_V_ce1_assign_proc : process(ap_CS_fsm_state4, grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_ce1, grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_ce1, arb_2_reg_109)
+    local_cin_pong_V_we0_assign_proc : process(icmp_ln185_reg_130, grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_we0, ap_CS_fsm_state3)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state4)) then
-            if ((arb_2_reg_109 = ap_const_lv1_0)) then 
-                local_cin_pong_V_ce1 <= grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_ce1;
-            elsif ((arb_2_reg_109 = ap_const_lv1_1)) then 
-                local_cin_pong_V_ce1 <= grp_cin_IO_L2_in_intra_trans_fu_121_local_cin_ce1;
-            else 
-                local_cin_pong_V_ce1 <= ap_const_logic_0;
-            end if;
+        if (((icmp_ln185_reg_130 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
+            local_cin_pong_V_we0 <= grp_cin_IO_L2_in_inter_trans_fu_93_local_cin_we0;
         else 
-            local_cin_pong_V_ce1 <= ap_const_logic_0;
-        end if; 
-    end process;
-
-
-    local_cin_pong_V_we1_assign_proc : process(ap_CS_fsm_state4, grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_we1, arb_2_reg_109)
-    begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state4) and (arb_2_reg_109 = ap_const_lv1_0))) then 
-            local_cin_pong_V_we1 <= grp_cin_IO_L2_in_inter_trans_fu_131_local_cin_we1;
-        else 
-            local_cin_pong_V_we1 <= ap_const_logic_0;
+            local_cin_pong_V_we0 <= ap_const_logic_0;
         end if; 
     end process;
 

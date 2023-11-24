@@ -10,9 +10,9 @@ use ieee.std_logic_unsigned.all;
 entity cnn_PE_local_cout_ram is 
     generic(
             MEM_TYPE    : string := "block"; 
-            DWIDTH     : integer := 32; 
-            AWIDTH     : integer := 8; 
-            MEM_SIZE    : integer := 224
+            DWIDTH     : integer := 8; 
+            AWIDTH     : integer := 6; 
+            MEM_SIZE    : integer := 56
     ); 
     port (
           addr0     : in std_logic_vector(AWIDTH-1 downto 0); 
@@ -82,9 +82,9 @@ use IEEE.std_logic_1164.all;
 
 entity cnn_PE_local_cout is
     generic (
-        DataWidth : INTEGER := 32;
-        AddressRange : INTEGER := 224;
-        AddressWidth : INTEGER := 8);
+        DataWidth : INTEGER := 8;
+        AddressRange : INTEGER := 56;
+        AddressWidth : INTEGER := 6);
     port (
         reset : IN STD_LOGIC;
         clk : IN STD_LOGIC;
