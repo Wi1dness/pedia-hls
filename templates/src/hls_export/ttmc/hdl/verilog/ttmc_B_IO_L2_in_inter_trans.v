@@ -14,12 +14,12 @@ module ttmc_B_IO_L2_in_inter_trans (
         ap_done,
         ap_idle,
         ap_ready,
-        fifo_B_B_IO_L2_in_0445_dout,
-        fifo_B_B_IO_L2_in_0445_empty_n,
-        fifo_B_B_IO_L2_in_0445_read,
-        fifo_B_B_IO_L2_in_1446_din,
-        fifo_B_B_IO_L2_in_1446_full_n,
-        fifo_B_B_IO_L2_in_1446_write,
+        fifo_B_B_IO_L2_in_01951_dout,
+        fifo_B_B_IO_L2_in_01951_empty_n,
+        fifo_B_B_IO_L2_in_01951_read,
+        fifo_B_B_IO_L2_in_11952_din,
+        fifo_B_B_IO_L2_in_11952_full_n,
+        fifo_B_B_IO_L2_in_11952_write,
         idx,
         local_B_address1,
         local_B_ce1,
@@ -39,72 +39,70 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [127:0] fifo_B_B_IO_L2_in_0445_dout;
-input   fifo_B_B_IO_L2_in_0445_empty_n;
-output   fifo_B_B_IO_L2_in_0445_read;
-output  [127:0] fifo_B_B_IO_L2_in_1446_din;
-input   fifo_B_B_IO_L2_in_1446_full_n;
-output   fifo_B_B_IO_L2_in_1446_write;
-input  [2:0] idx;
+input  [15:0] fifo_B_B_IO_L2_in_01951_dout;
+input   fifo_B_B_IO_L2_in_01951_empty_n;
+output   fifo_B_B_IO_L2_in_01951_read;
+output  [15:0] fifo_B_B_IO_L2_in_11952_din;
+input   fifo_B_B_IO_L2_in_11952_full_n;
+output   fifo_B_B_IO_L2_in_11952_write;
+input  [4:0] idx;
 output  [4:0] local_B_address1;
 output   local_B_ce1;
 output   local_B_we1;
-output  [127:0] local_B_d1;
+output  [15:0] local_B_d1;
 
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg fifo_B_B_IO_L2_in_0445_read;
-reg fifo_B_B_IO_L2_in_1446_write;
+reg fifo_B_B_IO_L2_in_01951_read;
+reg fifo_B_B_IO_L2_in_11952_write;
 reg local_B_ce1;
 reg local_B_we1;
 
 (* fsm_encoding = "none" *) reg   [4:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
-reg    fifo_B_B_IO_L2_in_0445_blk_n;
+reg    fifo_B_B_IO_L2_in_01951_blk_n;
 wire    ap_CS_fsm_pp1_stage0;
 reg    ap_enable_reg_pp1_iter1;
 wire    ap_block_pp1_stage0;
-reg   [0:0] icmp_ln890_96_reg_217;
+reg   [0:0] icmp_ln890_74_reg_209;
 wire    ap_CS_fsm_pp0_stage0;
 reg    ap_enable_reg_pp0_iter1;
 wire    ap_block_pp0_stage0;
-reg   [0:0] icmp_ln890_97_reg_203;
-reg    fifo_B_B_IO_L2_in_1446_blk_n;
-reg   [5:0] c5_V_3_reg_109;
-reg   [5:0] c5_V_reg_120;
-reg   [5:0] c5_V_reg_120_pp1_iter1_reg;
+reg   [0:0] icmp_ln890_75_reg_195;
+reg    fifo_B_B_IO_L2_in_11952_blk_n;
+reg   [5:0] c5_V_3_reg_107;
+reg   [5:0] c5_V_reg_118;
+reg   [5:0] c5_V_reg_118_pp1_iter1_reg;
 wire    ap_block_state6_pp1_stage0_iter0;
 reg    ap_block_state7_pp1_stage0_iter1;
 wire    ap_block_state8_pp1_stage0_iter2;
 reg    ap_block_pp1_stage0_11001;
-wire   [3:0] idx_cast_fu_132_p1;
-reg   [3:0] idx_cast_reg_184;
-wire   [0:0] tmp_fu_136_p3;
+wire   [0:0] icmp_ln890_fu_130_p2;
 wire    ap_CS_fsm_state2;
-wire   [0:0] icmp_ln870_fu_144_p2;
-wire   [5:0] add_ln691_72_fu_149_p2;
+wire   [0:0] icmp_ln870_fu_136_p2;
+wire   [5:0] add_ln691_48_fu_141_p2;
 reg    ap_enable_reg_pp0_iter0;
 wire    ap_block_state3_pp0_stage0_iter0;
 reg    ap_block_state4_pp0_stage0_iter1;
 reg    ap_block_pp0_stage0_11001;
-wire   [0:0] icmp_ln890_97_fu_155_p2;
-wire   [3:0] c4_V_3_fu_161_p2;
+wire   [0:0] icmp_ln890_75_fu_147_p2;
+wire   [4:0] c4_V_3_fu_153_p2;
 wire    ap_CS_fsm_state5;
-wire   [5:0] add_ln691_fu_167_p2;
-reg   [5:0] add_ln691_reg_212;
+wire   [5:0] add_ln691_fu_159_p2;
+reg   [5:0] add_ln691_reg_204;
 reg    ap_enable_reg_pp1_iter0;
-wire   [0:0] icmp_ln890_96_fu_173_p2;
-reg   [0:0] icmp_ln890_96_reg_217_pp1_iter1_reg;
-reg   [127:0] tmp_48_reg_221;
+wire   [0:0] icmp_ln890_74_fu_165_p2;
+reg   [0:0] icmp_ln890_74_reg_209_pp1_iter1_reg;
+reg   [15:0] tmp_reg_213;
 reg    ap_block_pp0_stage0_subdone;
 reg    ap_condition_pp0_exit_iter0_state3;
 reg    ap_block_pp1_stage0_subdone;
 reg    ap_condition_pp1_exit_iter0_state6;
 reg    ap_enable_reg_pp1_iter2;
-reg   [3:0] c4_V_reg_99;
-reg   [5:0] ap_phi_mux_c5_V_phi_fu_124_p4;
-wire   [63:0] zext_ln890_fu_179_p1;
+reg   [4:0] c4_V_reg_97;
+reg   [5:0] ap_phi_mux_c5_V_phi_fu_122_p4;
+wire   [63:0] zext_ln890_fu_171_p1;
 reg    ap_block_pp0_stage0_01001;
 reg   [4:0] ap_NS_fsm;
 reg    ap_idle_pp0;
@@ -137,7 +135,7 @@ always @ (posedge ap_clk) begin
     end else begin
         if (((1'b0 == ap_block_pp0_stage0_subdone) & (1'b1 == ap_CS_fsm_pp0_stage0) & (1'b1 == ap_condition_pp0_exit_iter0_state3))) begin
             ap_enable_reg_pp0_iter0 <= 1'b0;
-        end else if (((tmp_fu_136_p3 == 1'd0) & (1'b1 == ap_CS_fsm_state2) & (icmp_ln870_fu_144_p2 == 1'd0))) begin
+        end else if (((icmp_ln890_fu_130_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2) & (icmp_ln870_fu_136_p2 == 1'd0))) begin
             ap_enable_reg_pp0_iter0 <= 1'b1;
         end
     end
@@ -151,7 +149,7 @@ always @ (posedge ap_clk) begin
             ap_enable_reg_pp0_iter1 <= (1'b1 ^ ap_condition_pp0_exit_iter0_state3);
         end else if ((1'b0 == ap_block_pp0_stage0_subdone)) begin
             ap_enable_reg_pp0_iter1 <= ap_enable_reg_pp0_iter0;
-        end else if (((tmp_fu_136_p3 == 1'd0) & (1'b1 == ap_CS_fsm_state2) & (icmp_ln870_fu_144_p2 == 1'd0))) begin
+        end else if (((icmp_ln890_fu_130_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2) & (icmp_ln870_fu_136_p2 == 1'd0))) begin
             ap_enable_reg_pp0_iter1 <= 1'b0;
         end
     end
@@ -163,7 +161,7 @@ always @ (posedge ap_clk) begin
     end else begin
         if (((1'b0 == ap_block_pp1_stage0_subdone) & (1'b1 == ap_CS_fsm_pp1_stage0) & (1'b1 == ap_condition_pp1_exit_iter0_state6))) begin
             ap_enable_reg_pp1_iter0 <= 1'b0;
-        end else if (((tmp_fu_136_p3 == 1'd0) & (1'b1 == ap_CS_fsm_state2) & (icmp_ln870_fu_144_p2 == 1'd1))) begin
+        end else if (((icmp_ln890_fu_130_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2) & (icmp_ln870_fu_136_p2 == 1'd1))) begin
             ap_enable_reg_pp1_iter0 <= 1'b1;
         end
     end
@@ -189,7 +187,7 @@ always @ (posedge ap_clk) begin
     end else begin
         if ((1'b0 == ap_block_pp1_stage0_subdone)) begin
             ap_enable_reg_pp1_iter2 <= ap_enable_reg_pp1_iter1;
-        end else if (((tmp_fu_136_p3 == 1'd0) & (1'b1 == ap_CS_fsm_state2) & (icmp_ln870_fu_144_p2 == 1'd1))) begin
+        end else if (((icmp_ln890_fu_130_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2) & (icmp_ln870_fu_136_p2 == 1'd1))) begin
             ap_enable_reg_pp1_iter2 <= 1'b0;
         end
     end
@@ -197,62 +195,56 @@ end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state5)) begin
-        c4_V_reg_99 <= c4_V_3_fu_161_p2;
+        c4_V_reg_97 <= c4_V_3_fu_153_p2;
     end else if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        c4_V_reg_99 <= idx_cast_fu_132_p1;
+        c4_V_reg_97 <= idx;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((tmp_fu_136_p3 == 1'd0) & (1'b1 == ap_CS_fsm_state2) & (icmp_ln870_fu_144_p2 == 1'd0))) begin
-        c5_V_3_reg_109 <= 6'd0;
-    end else if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0) & (icmp_ln890_97_fu_155_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-        c5_V_3_reg_109 <= add_ln691_72_fu_149_p2;
+    if (((icmp_ln890_fu_130_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2) & (icmp_ln870_fu_136_p2 == 1'd0))) begin
+        c5_V_3_reg_107 <= 6'd0;
+    end else if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0) & (icmp_ln890_75_fu_147_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
+        c5_V_3_reg_107 <= add_ln691_48_fu_141_p2;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((tmp_fu_136_p3 == 1'd0) & (1'b1 == ap_CS_fsm_state2) & (icmp_ln870_fu_144_p2 == 1'd1))) begin
-        c5_V_reg_120 <= 6'd0;
-    end else if (((icmp_ln890_96_reg_217 == 1'd0) & (1'b0 == ap_block_pp1_stage0_11001) & (ap_enable_reg_pp1_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp1_stage0))) begin
-        c5_V_reg_120 <= add_ln691_reg_212;
+    if (((icmp_ln890_fu_130_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2) & (icmp_ln870_fu_136_p2 == 1'd1))) begin
+        c5_V_reg_118 <= 6'd0;
+    end else if (((icmp_ln890_74_reg_209 == 1'd0) & (1'b0 == ap_block_pp1_stage0_11001) & (ap_enable_reg_pp1_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp1_stage0))) begin
+        c5_V_reg_118 <= add_ln691_reg_204;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp1_stage0_11001) & (1'b1 == ap_CS_fsm_pp1_stage0) & (ap_enable_reg_pp1_iter0 == 1'b1))) begin
-        add_ln691_reg_212 <= add_ln691_fu_167_p2;
+        add_ln691_reg_204 <= add_ln691_fu_159_p2;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp1_stage0_11001) & (1'b1 == ap_CS_fsm_pp1_stage0))) begin
-        c5_V_reg_120_pp1_iter1_reg <= c5_V_reg_120;
-        icmp_ln890_96_reg_217 <= icmp_ln890_96_fu_173_p2;
-        icmp_ln890_96_reg_217_pp1_iter1_reg <= icmp_ln890_96_reg_217;
+        c5_V_reg_118_pp1_iter1_reg <= c5_V_reg_118;
+        icmp_ln890_74_reg_209 <= icmp_ln890_74_fu_165_p2;
+        icmp_ln890_74_reg_209_pp1_iter1_reg <= icmp_ln890_74_reg_209;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        icmp_ln890_97_reg_203 <= icmp_ln890_97_fu_155_p2;
+        icmp_ln890_75_reg_195 <= icmp_ln890_75_fu_147_p2;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state1)) begin
-        idx_cast_reg_184[2 : 0] <= idx_cast_fu_132_p1[2 : 0];
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((icmp_ln890_96_reg_217 == 1'd0) & (1'b0 == ap_block_pp1_stage0_11001) & (ap_enable_reg_pp1_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp1_stage0))) begin
-        tmp_48_reg_221 <= fifo_B_B_IO_L2_in_0445_dout;
+    if (((icmp_ln890_74_reg_209 == 1'd0) & (1'b0 == ap_block_pp1_stage0_11001) & (ap_enable_reg_pp1_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp1_stage0))) begin
+        tmp_reg_213 <= fifo_B_B_IO_L2_in_01951_dout;
     end
 end
 
 always @ (*) begin
-    if ((icmp_ln890_97_fu_155_p2 == 1'd1)) begin
+    if ((icmp_ln890_75_fu_147_p2 == 1'd1)) begin
         ap_condition_pp0_exit_iter0_state3 = 1'b1;
     end else begin
         ap_condition_pp0_exit_iter0_state3 = 1'b0;
@@ -260,7 +252,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((icmp_ln890_96_fu_173_p2 == 1'd1)) begin
+    if ((icmp_ln890_74_fu_165_p2 == 1'd1)) begin
         ap_condition_pp1_exit_iter0_state6 = 1'b1;
     end else begin
         ap_condition_pp1_exit_iter0_state6 = 1'b0;
@@ -268,7 +260,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((tmp_fu_136_p3 == 1'd1) & (1'b1 == ap_CS_fsm_state2)) | ((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b0)))) begin
+    if ((((icmp_ln890_fu_130_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state2)) | ((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b0)))) begin
         ap_done = 1'b1;
     end else begin
         ap_done = 1'b0;
@@ -300,15 +292,15 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln890_96_reg_217 == 1'd0) & (1'b0 == ap_block_pp1_stage0) & (ap_enable_reg_pp1_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp1_stage0))) begin
-        ap_phi_mux_c5_V_phi_fu_124_p4 = add_ln691_reg_212;
+    if (((icmp_ln890_74_reg_209 == 1'd0) & (1'b0 == ap_block_pp1_stage0) & (ap_enable_reg_pp1_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp1_stage0))) begin
+        ap_phi_mux_c5_V_phi_fu_122_p4 = add_ln691_reg_204;
     end else begin
-        ap_phi_mux_c5_V_phi_fu_124_p4 = c5_V_reg_120;
+        ap_phi_mux_c5_V_phi_fu_122_p4 = c5_V_reg_118;
     end
 end
 
 always @ (*) begin
-    if (((tmp_fu_136_p3 == 1'd1) & (1'b1 == ap_CS_fsm_state2))) begin
+    if (((icmp_ln890_fu_130_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state2))) begin
         ap_ready = 1'b1;
     end else begin
         ap_ready = 1'b0;
@@ -316,34 +308,34 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((icmp_ln890_97_reg_203 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0)) | ((icmp_ln890_96_reg_217 == 1'd0) & (1'b0 == ap_block_pp1_stage0) & (ap_enable_reg_pp1_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp1_stage0)))) begin
-        fifo_B_B_IO_L2_in_0445_blk_n = fifo_B_B_IO_L2_in_0445_empty_n;
+    if ((((icmp_ln890_75_reg_195 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0)) | ((icmp_ln890_74_reg_209 == 1'd0) & (1'b0 == ap_block_pp1_stage0) & (ap_enable_reg_pp1_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp1_stage0)))) begin
+        fifo_B_B_IO_L2_in_01951_blk_n = fifo_B_B_IO_L2_in_01951_empty_n;
     end else begin
-        fifo_B_B_IO_L2_in_0445_blk_n = 1'b1;
+        fifo_B_B_IO_L2_in_01951_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
-    if ((((icmp_ln890_97_reg_203 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0)) | ((icmp_ln890_96_reg_217 == 1'd0) & (1'b0 == ap_block_pp1_stage0_11001) & (ap_enable_reg_pp1_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp1_stage0)))) begin
-        fifo_B_B_IO_L2_in_0445_read = 1'b1;
+    if ((((icmp_ln890_75_reg_195 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0)) | ((icmp_ln890_74_reg_209 == 1'd0) & (1'b0 == ap_block_pp1_stage0_11001) & (ap_enable_reg_pp1_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp1_stage0)))) begin
+        fifo_B_B_IO_L2_in_01951_read = 1'b1;
     end else begin
-        fifo_B_B_IO_L2_in_0445_read = 1'b0;
+        fifo_B_B_IO_L2_in_01951_read = 1'b0;
     end
 end
 
 always @ (*) begin
-    if (((icmp_ln890_97_reg_203 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        fifo_B_B_IO_L2_in_1446_blk_n = fifo_B_B_IO_L2_in_1446_full_n;
+    if (((icmp_ln890_75_reg_195 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        fifo_B_B_IO_L2_in_11952_blk_n = fifo_B_B_IO_L2_in_11952_full_n;
     end else begin
-        fifo_B_B_IO_L2_in_1446_blk_n = 1'b1;
+        fifo_B_B_IO_L2_in_11952_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
-    if (((icmp_ln890_97_reg_203 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        fifo_B_B_IO_L2_in_1446_write = 1'b1;
+    if (((icmp_ln890_75_reg_195 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        fifo_B_B_IO_L2_in_11952_write = 1'b1;
     end else begin
-        fifo_B_B_IO_L2_in_1446_write = 1'b0;
+        fifo_B_B_IO_L2_in_11952_write = 1'b0;
     end
 end
 
@@ -356,7 +348,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp1_stage0_11001) & (ap_enable_reg_pp1_iter2 == 1'b1) & (icmp_ln890_96_reg_217_pp1_iter1_reg == 1'd0))) begin
+    if (((1'b0 == ap_block_pp1_stage0_11001) & (ap_enable_reg_pp1_iter2 == 1'b1) & (icmp_ln890_74_reg_209_pp1_iter1_reg == 1'd0))) begin
         local_B_we1 = 1'b1;
     end else begin
         local_B_we1 = 1'b0;
@@ -373,18 +365,18 @@ always @ (*) begin
             end
         end
         ap_ST_fsm_state2 : begin
-            if (((tmp_fu_136_p3 == 1'd1) & (1'b1 == ap_CS_fsm_state2))) begin
+            if (((icmp_ln890_fu_130_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state2))) begin
                 ap_NS_fsm = ap_ST_fsm_state1;
-            end else if (((tmp_fu_136_p3 == 1'd0) & (1'b1 == ap_CS_fsm_state2) & (icmp_ln870_fu_144_p2 == 1'd1))) begin
+            end else if (((icmp_ln890_fu_130_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2) & (icmp_ln870_fu_136_p2 == 1'd1))) begin
                 ap_NS_fsm = ap_ST_fsm_pp1_stage0;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_pp0_stage0;
             end
         end
         ap_ST_fsm_pp0_stage0 : begin
-            if (~((1'b0 == ap_block_pp0_stage0_subdone) & (icmp_ln890_97_fu_155_p2 == 1'd1) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
+            if (~((1'b0 == ap_block_pp0_stage0_subdone) & (icmp_ln890_75_fu_147_p2 == 1'd1) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
                 ap_NS_fsm = ap_ST_fsm_pp0_stage0;
-            end else if (((1'b0 == ap_block_pp0_stage0_subdone) & (icmp_ln890_97_fu_155_p2 == 1'd1) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
+            end else if (((1'b0 == ap_block_pp0_stage0_subdone) & (icmp_ln890_75_fu_147_p2 == 1'd1) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
                 ap_NS_fsm = ap_ST_fsm_state5;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_pp0_stage0;
@@ -394,9 +386,9 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state2;
         end
         ap_ST_fsm_pp1_stage0 : begin
-            if ((~((1'b0 == ap_block_pp1_stage0_subdone) & (ap_enable_reg_pp1_iter1 == 1'b0) & (icmp_ln890_96_fu_173_p2 == 1'd1) & (ap_enable_reg_pp1_iter0 == 1'b1)) & ~((1'b0 == ap_block_pp1_stage0_subdone) & (ap_enable_reg_pp1_iter1 == 1'b0) & (ap_enable_reg_pp1_iter2 == 1'b1)))) begin
+            if ((~((1'b0 == ap_block_pp1_stage0_subdone) & (ap_enable_reg_pp1_iter1 == 1'b0) & (icmp_ln890_74_fu_165_p2 == 1'd1) & (ap_enable_reg_pp1_iter0 == 1'b1)) & ~((1'b0 == ap_block_pp1_stage0_subdone) & (ap_enable_reg_pp1_iter1 == 1'b0) & (ap_enable_reg_pp1_iter2 == 1'b1)))) begin
                 ap_NS_fsm = ap_ST_fsm_pp1_stage0;
-            end else if ((((1'b0 == ap_block_pp1_stage0_subdone) & (ap_enable_reg_pp1_iter1 == 1'b0) & (ap_enable_reg_pp1_iter2 == 1'b1)) | ((1'b0 == ap_block_pp1_stage0_subdone) & (ap_enable_reg_pp1_iter1 == 1'b0) & (icmp_ln890_96_fu_173_p2 == 1'd1) & (ap_enable_reg_pp1_iter0 == 1'b1)))) begin
+            end else if ((((1'b0 == ap_block_pp1_stage0_subdone) & (ap_enable_reg_pp1_iter1 == 1'b0) & (ap_enable_reg_pp1_iter2 == 1'b1)) | ((1'b0 == ap_block_pp1_stage0_subdone) & (ap_enable_reg_pp1_iter1 == 1'b0) & (icmp_ln890_74_fu_165_p2 == 1'd1) & (ap_enable_reg_pp1_iter0 == 1'b1)))) begin
                 ap_NS_fsm = ap_ST_fsm_state5;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_pp1_stage0;
@@ -408,9 +400,9 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln691_72_fu_149_p2 = (c5_V_3_reg_109 + 6'd1);
+assign add_ln691_48_fu_141_p2 = (c5_V_3_reg_107 + 6'd1);
 
-assign add_ln691_fu_167_p2 = (ap_phi_mux_c5_V_phi_fu_124_p4 + 6'd1);
+assign add_ln691_fu_159_p2 = (ap_phi_mux_c5_V_phi_fu_122_p4 + 6'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd2];
 
@@ -425,37 +417,37 @@ assign ap_CS_fsm_state5 = ap_CS_fsm[32'd3];
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_01001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((icmp_ln890_97_reg_203 == 1'd0) & (fifo_B_B_IO_L2_in_0445_empty_n == 1'b0)) | ((icmp_ln890_97_reg_203 == 1'd0) & (fifo_B_B_IO_L2_in_1446_full_n == 1'b0))));
+    ap_block_pp0_stage0_01001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((icmp_ln890_75_reg_195 == 1'd0) & (fifo_B_B_IO_L2_in_01951_empty_n == 1'b0)) | ((icmp_ln890_75_reg_195 == 1'd0) & (fifo_B_B_IO_L2_in_11952_full_n == 1'b0))));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((icmp_ln890_97_reg_203 == 1'd0) & (fifo_B_B_IO_L2_in_0445_empty_n == 1'b0)) | ((icmp_ln890_97_reg_203 == 1'd0) & (fifo_B_B_IO_L2_in_1446_full_n == 1'b0))));
+    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((icmp_ln890_75_reg_195 == 1'd0) & (fifo_B_B_IO_L2_in_01951_empty_n == 1'b0)) | ((icmp_ln890_75_reg_195 == 1'd0) & (fifo_B_B_IO_L2_in_11952_full_n == 1'b0))));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((icmp_ln890_97_reg_203 == 1'd0) & (fifo_B_B_IO_L2_in_0445_empty_n == 1'b0)) | ((icmp_ln890_97_reg_203 == 1'd0) & (fifo_B_B_IO_L2_in_1446_full_n == 1'b0))));
+    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((icmp_ln890_75_reg_195 == 1'd0) & (fifo_B_B_IO_L2_in_01951_empty_n == 1'b0)) | ((icmp_ln890_75_reg_195 == 1'd0) & (fifo_B_B_IO_L2_in_11952_full_n == 1'b0))));
 end
 
 assign ap_block_pp1_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp1_stage0_11001 = ((icmp_ln890_96_reg_217 == 1'd0) & (ap_enable_reg_pp1_iter1 == 1'b1) & (fifo_B_B_IO_L2_in_0445_empty_n == 1'b0));
+    ap_block_pp1_stage0_11001 = ((icmp_ln890_74_reg_209 == 1'd0) & (ap_enable_reg_pp1_iter1 == 1'b1) & (fifo_B_B_IO_L2_in_01951_empty_n == 1'b0));
 end
 
 always @ (*) begin
-    ap_block_pp1_stage0_subdone = ((icmp_ln890_96_reg_217 == 1'd0) & (ap_enable_reg_pp1_iter1 == 1'b1) & (fifo_B_B_IO_L2_in_0445_empty_n == 1'b0));
+    ap_block_pp1_stage0_subdone = ((icmp_ln890_74_reg_209 == 1'd0) & (ap_enable_reg_pp1_iter1 == 1'b1) & (fifo_B_B_IO_L2_in_01951_empty_n == 1'b0));
 end
 
 assign ap_block_state3_pp0_stage0_iter0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_state4_pp0_stage0_iter1 = (((icmp_ln890_97_reg_203 == 1'd0) & (fifo_B_B_IO_L2_in_0445_empty_n == 1'b0)) | ((icmp_ln890_97_reg_203 == 1'd0) & (fifo_B_B_IO_L2_in_1446_full_n == 1'b0)));
+    ap_block_state4_pp0_stage0_iter1 = (((icmp_ln890_75_reg_195 == 1'd0) & (fifo_B_B_IO_L2_in_01951_empty_n == 1'b0)) | ((icmp_ln890_75_reg_195 == 1'd0) & (fifo_B_B_IO_L2_in_11952_full_n == 1'b0)));
 end
 
 assign ap_block_state6_pp1_stage0_iter0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_state7_pp1_stage0_iter1 = ((icmp_ln890_96_reg_217 == 1'd0) & (fifo_B_B_IO_L2_in_0445_empty_n == 1'b0));
+    ap_block_state7_pp1_stage0_iter1 = ((icmp_ln890_74_reg_209 == 1'd0) & (fifo_B_B_IO_L2_in_01951_empty_n == 1'b0));
 end
 
 assign ap_block_state8_pp1_stage0_iter2 = ~(1'b1 == 1'b1);
@@ -464,28 +456,22 @@ assign ap_enable_pp0 = (ap_idle_pp0 ^ 1'b1);
 
 assign ap_enable_pp1 = (ap_idle_pp1 ^ 1'b1);
 
-assign c4_V_3_fu_161_p2 = (c4_V_reg_99 + 4'd1);
+assign c4_V_3_fu_153_p2 = (c4_V_reg_97 + 5'd1);
 
-assign fifo_B_B_IO_L2_in_1446_din = fifo_B_B_IO_L2_in_0445_dout;
+assign fifo_B_B_IO_L2_in_11952_din = fifo_B_B_IO_L2_in_01951_dout;
 
-assign icmp_ln870_fu_144_p2 = ((c4_V_reg_99 == idx_cast_reg_184) ? 1'b1 : 1'b0);
+assign icmp_ln870_fu_136_p2 = ((c4_V_reg_97 == idx) ? 1'b1 : 1'b0);
 
-assign icmp_ln890_96_fu_173_p2 = ((ap_phi_mux_c5_V_phi_fu_124_p4 == 6'd32) ? 1'b1 : 1'b0);
+assign icmp_ln890_74_fu_165_p2 = ((ap_phi_mux_c5_V_phi_fu_122_p4 == 6'd32) ? 1'b1 : 1'b0);
 
-assign icmp_ln890_97_fu_155_p2 = ((c5_V_3_reg_109 == 6'd32) ? 1'b1 : 1'b0);
+assign icmp_ln890_75_fu_147_p2 = ((c5_V_3_reg_107 == 6'd32) ? 1'b1 : 1'b0);
 
-assign idx_cast_fu_132_p1 = idx;
+assign icmp_ln890_fu_130_p2 = ((c4_V_reg_97 < 5'd24) ? 1'b1 : 1'b0);
 
-assign local_B_address1 = zext_ln890_fu_179_p1;
+assign local_B_address1 = zext_ln890_fu_171_p1;
 
-assign local_B_d1 = tmp_48_reg_221;
+assign local_B_d1 = tmp_reg_213;
 
-assign tmp_fu_136_p3 = c4_V_reg_99[32'd3];
-
-assign zext_ln890_fu_179_p1 = c5_V_reg_120_pp1_iter1_reg;
-
-always @ (posedge ap_clk) begin
-    idx_cast_reg_184[3] <= 1'b0;
-end
+assign zext_ln890_fu_171_p1 = c5_V_reg_118_pp1_iter1_reg;
 
 endmodule //ttmc_B_IO_L2_in_inter_trans

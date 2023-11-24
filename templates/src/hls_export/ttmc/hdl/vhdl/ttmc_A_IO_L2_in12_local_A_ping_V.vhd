@@ -10,7 +10,7 @@ use ieee.std_logic_unsigned.all;
 entity ttmc_A_IO_L2_in12_local_A_ping_V_ram is 
     generic(
             MEM_TYPE    : string := "block"; 
-            DWIDTH     : integer := 128; 
+            DWIDTH     : integer := 32; 
             AWIDTH     : integer := 8; 
             MEM_SIZE    : integer := 160
     ); 
@@ -71,7 +71,7 @@ use IEEE.std_logic_1164.all;
 
 entity ttmc_A_IO_L2_in12_local_A_ping_V is
     generic (
-        DataWidth : INTEGER := 128;
+        DataWidth : INTEGER := 32;
         AddressRange : INTEGER := 160;
         AddressWidth : INTEGER := 8);
     port (

@@ -7,13 +7,13 @@
     "ports": [
         {
             "name": "A",
-            "bitwidth": 512,
-            "depth": 4480,
+            "bitwidth": 32,
+            "depth": 8320,
             "lfsr_width": [
                 16
             ],
             "buffer_depth": [
-                4480
+                8320
             ],
             "protocol": "stream",
             "is_input": true,
@@ -21,13 +21,13 @@
         },
         {
             "name": "B",
-            "bitwidth": 512,
-            "depth": 1024,
+            "bitwidth": 32,
+            "depth": 1536,
             "lfsr_width": [
                 16
             ],
             "buffer_depth": [
-                1024
+                1536
             ],
             "protocol": "stream",
             "is_input": true,
@@ -35,13 +35,13 @@
         },
         {
             "name": "C",
-            "bitwidth": 512,
-            "depth": 512,
+            "bitwidth": 32,
+            "depth": 1536,
             "lfsr_width": [
                 16
             ],
             "buffer_depth": [
-                512
+                1536
             ],
             "protocol": "stream",
             "is_input": true,
@@ -49,13 +49,13 @@
         },
         {
             "name": "D",
-            "bitwidth": 512,
-            "depth": 17920,
+            "bitwidth": 32,
+            "depth": 49920,
             "lfsr_width": [
                 16
             ],
             "buffer_depth": [
-                12336
+                49920
             ],
             "protocol": "stream",
             "is_input": false,

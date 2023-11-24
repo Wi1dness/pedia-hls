@@ -10,9 +10,9 @@ use ieee.std_logic_unsigned.all;
 entity ttmc_PE_local_D_ram is 
     generic(
             MEM_TYPE    : string := "block"; 
-            DWIDTH     : integer := 32; 
-            AWIDTH     : integer := 10; 
-            MEM_SIZE    : integer := 640
+            DWIDTH     : integer := 8; 
+            AWIDTH     : integer := 9; 
+            MEM_SIZE    : integer := 320
     ); 
     port (
           addr0     : in std_logic_vector(AWIDTH-1 downto 0); 
@@ -82,9 +82,9 @@ use IEEE.std_logic_1164.all;
 
 entity ttmc_PE_local_D is
     generic (
-        DataWidth : INTEGER := 32;
-        AddressRange : INTEGER := 640;
-        AddressWidth : INTEGER := 10);
+        DataWidth : INTEGER := 8;
+        AddressRange : INTEGER := 320;
+        AddressWidth : INTEGER := 9);
     port (
         reset : IN STD_LOGIC;
         clk : IN STD_LOGIC;

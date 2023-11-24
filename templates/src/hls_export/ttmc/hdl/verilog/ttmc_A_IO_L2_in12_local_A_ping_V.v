@@ -5,7 +5,7 @@
 `timescale 1 ns / 1 ps
 module ttmc_A_IO_L2_in12_local_A_ping_V_ram (addr0, ce0, d0, we0, q0,  clk);
 
-parameter DWIDTH = 128;
+parameter DWIDTH = 32;
 parameter AWIDTH = 8;
 parameter MEM_SIZE = 160;
 
@@ -43,7 +43,7 @@ module ttmc_A_IO_L2_in12_local_A_ping_V(
     d0,
     q0);
 
-parameter DataWidth = 32'd128;
+parameter DataWidth = 32'd32;
 parameter AddressRange = 32'd160;
 parameter AddressWidth = 32'd8;
 input reset;

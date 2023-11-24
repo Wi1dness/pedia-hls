@@ -5,9 +5,9 @@
 `timescale 1 ns / 1 ps
 module ttmc_PE_local_D_ram (addr0, ce0, q0, addr1, ce1, d1, we1,  clk);
 
-parameter DWIDTH = 32;
-parameter AWIDTH = 10;
-parameter MEM_SIZE = 640;
+parameter DWIDTH = 8;
+parameter AWIDTH = 9;
+parameter MEM_SIZE = 320;
 
 input[AWIDTH-1:0] addr0;
 input ce0;
@@ -54,9 +54,9 @@ module ttmc_PE_local_D(
     we1,
     d1);
 
-parameter DataWidth = 32'd32;
-parameter AddressRange = 32'd640;
-parameter AddressWidth = 32'd10;
+parameter DataWidth = 32'd8;
+parameter AddressRange = 32'd320;
+parameter AddressWidth = 32'd9;
 input reset;
 input clk;
 input[AddressWidth - 1:0] address0;
