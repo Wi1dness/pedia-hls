@@ -15,9 +15,9 @@ module mttkrp_B_PE_dummy_in (
         ap_continue,
         ap_idle,
         ap_ready,
-        fifo_B_PE_3_0319_dout,
-        fifo_B_PE_3_0319_empty_n,
-        fifo_B_PE_3_0319_read
+        fifo_B_PE_24_02545_dout,
+        fifo_B_PE_24_02545_empty_n,
+        fifo_B_PE_24_02545_read
 );
 
 parameter    ap_ST_fsm_state1 = 3'd1;
@@ -31,25 +31,25 @@ output   ap_done;
 input   ap_continue;
 output   ap_idle;
 output   ap_ready;
-input  [31:0] fifo_B_PE_3_0319_dout;
-input   fifo_B_PE_3_0319_empty_n;
-output   fifo_B_PE_3_0319_read;
+input  [7:0] fifo_B_PE_24_02545_dout;
+input   fifo_B_PE_24_02545_empty_n;
+output   fifo_B_PE_24_02545_read;
 
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg fifo_B_PE_3_0319_read;
+reg fifo_B_PE_24_02545_read;
 
 reg    ap_done_reg;
 (* fsm_encoding = "none" *) reg   [2:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
-reg    fifo_B_PE_3_0319_blk_n;
+reg    fifo_B_PE_24_02545_blk_n;
 wire    ap_CS_fsm_pp0_stage0;
 reg    ap_enable_reg_pp0_iter1;
 wire    ap_block_pp0_stage0;
 reg   [0:0] icmp_ln890_reg_80;
-reg   [16:0] indvar_flatten59_reg_52;
-wire   [16:0] add_ln890_fu_63_p2;
+reg   [13:0] indvar_flatten59_reg_52;
+wire   [13:0] add_ln890_fu_63_p2;
 reg    ap_enable_reg_pp0_iter0;
 wire    ap_block_state2_pp0_stage0_iter0;
 reg    ap_block_state3_pp0_stage0_iter1;
@@ -122,7 +122,7 @@ always @ (posedge ap_clk) begin
     if (((icmp_ln890_fu_69_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         indvar_flatten59_reg_52 <= add_ln890_fu_63_p2;
     end else if ((~((ap_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
-        indvar_flatten59_reg_52 <= 17'd0;
+        indvar_flatten59_reg_52 <= 14'd0;
     end
 end
 
@@ -174,17 +174,17 @@ end
 
 always @ (*) begin
     if (((icmp_ln890_reg_80 == 1'd0) & (1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        fifo_B_PE_3_0319_blk_n = fifo_B_PE_3_0319_empty_n;
+        fifo_B_PE_24_02545_blk_n = fifo_B_PE_24_02545_empty_n;
     end else begin
-        fifo_B_PE_3_0319_blk_n = 1'b1;
+        fifo_B_PE_24_02545_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((icmp_ln890_reg_80 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        fifo_B_PE_3_0319_read = 1'b1;
+        fifo_B_PE_24_02545_read = 1'b1;
     end else begin
-        fifo_B_PE_3_0319_read = 1'b0;
+        fifo_B_PE_24_02545_read = 1'b0;
     end
 end
 
@@ -215,7 +215,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln890_fu_63_p2 = (indvar_flatten59_reg_52 + 17'd1);
+assign add_ln890_fu_63_p2 = (indvar_flatten59_reg_52 + 14'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd1];
 
@@ -226,11 +226,11 @@ assign ap_CS_fsm_state4 = ap_CS_fsm[32'd2];
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = ((icmp_ln890_reg_80 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (fifo_B_PE_3_0319_empty_n == 1'b0));
+    ap_block_pp0_stage0_11001 = ((icmp_ln890_reg_80 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (fifo_B_PE_24_02545_empty_n == 1'b0));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = ((icmp_ln890_reg_80 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (fifo_B_PE_3_0319_empty_n == 1'b0));
+    ap_block_pp0_stage0_subdone = ((icmp_ln890_reg_80 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (fifo_B_PE_24_02545_empty_n == 1'b0));
 end
 
 always @ (*) begin
@@ -240,11 +240,11 @@ end
 assign ap_block_state2_pp0_stage0_iter0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_state3_pp0_stage0_iter1 = ((icmp_ln890_reg_80 == 1'd0) & (fifo_B_PE_3_0319_empty_n == 1'b0));
+    ap_block_state3_pp0_stage0_iter1 = ((icmp_ln890_reg_80 == 1'd0) & (fifo_B_PE_24_02545_empty_n == 1'b0));
 end
 
 assign ap_enable_pp0 = (ap_idle_pp0 ^ 1'b1);
 
-assign icmp_ln890_fu_69_p2 = ((indvar_flatten59_reg_52 == 17'd65536) ? 1'b1 : 1'b0);
+assign icmp_ln890_fu_69_p2 = ((indvar_flatten59_reg_52 == 14'd8192) ? 1'b1 : 1'b0);
 
 endmodule //mttkrp_B_PE_dummy_in

@@ -40,10 +40,10 @@ output   ap_idle;
 output   ap_ready;
 output   start_out;
 output   start_write;
-input  [511:0] fifo_C_in_dout;
+input  [31:0] fifo_C_in_dout;
 input   fifo_C_in_empty_n;
 output   fifo_C_in_read;
-output  [511:0] fifo_C_local_out_din;
+output  [31:0] fifo_C_local_out_din;
 input   fifo_C_local_out_full_n;
 output   fifo_C_local_out_write;
 
@@ -65,8 +65,8 @@ reg    ap_enable_reg_pp0_iter1;
 wire    ap_block_pp0_stage0;
 reg   [0:0] icmp_ln890_reg_88;
 reg    fifo_C_local_out_blk_n;
-reg   [8:0] indvar_flatten11_reg_60;
-wire   [8:0] add_ln890_fu_71_p2;
+reg   [9:0] indvar_flatten11_reg_60;
+wire   [9:0] add_ln890_fu_71_p2;
 reg    ap_enable_reg_pp0_iter0;
 wire    ap_block_state2_pp0_stage0_iter0;
 reg    ap_block_state3_pp0_stage0_iter1;
@@ -153,7 +153,7 @@ always @ (posedge ap_clk) begin
     if (((icmp_ln890_fu_77_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         indvar_flatten11_reg_60 <= add_ln890_fu_71_p2;
     end else if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
-        indvar_flatten11_reg_60 <= 9'd0;
+        indvar_flatten11_reg_60 <= 10'd0;
     end
 end
 
@@ -278,7 +278,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln890_fu_71_p2 = (indvar_flatten11_reg_60 + 9'd1);
+assign add_ln890_fu_71_p2 = (indvar_flatten11_reg_60 + 10'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd1];
 
@@ -316,7 +316,7 @@ assign ap_ready = internal_ap_ready;
 
 assign fifo_C_local_out_din = fifo_C_in_dout;
 
-assign icmp_ln890_fu_77_p2 = ((indvar_flatten11_reg_60 == 9'd256) ? 1'b1 : 1'b0);
+assign icmp_ln890_fu_77_p2 = ((indvar_flatten11_reg_60 == 10'd960) ? 1'b1 : 1'b0);
 
 assign start_out = real_start;
 

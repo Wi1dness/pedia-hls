@@ -15,12 +15,12 @@ module mttkrp_C_IO_L2_in_boundary (
         ap_continue,
         ap_idle,
         ap_ready,
-        fifo_C_C_IO_L2_in_7288_dout,
-        fifo_C_C_IO_L2_in_7288_empty_n,
-        fifo_C_C_IO_L2_in_7288_read,
-        fifo_C_PE_0_7376_din,
-        fifo_C_PE_0_7376_full_n,
-        fifo_C_PE_0_7376_write
+        fifo_C_C_IO_L2_in_142136_dout,
+        fifo_C_C_IO_L2_in_142136_empty_n,
+        fifo_C_C_IO_L2_in_142136_read,
+        fifo_C_PE_0_143246_din,
+        fifo_C_PE_0_143246_full_n,
+        fifo_C_PE_0_143246_write
 );
 
 parameter    ap_ST_fsm_state1 = 4'd1;
@@ -35,47 +35,47 @@ output   ap_done;
 input   ap_continue;
 output   ap_idle;
 output   ap_ready;
-input  [511:0] fifo_C_C_IO_L2_in_7288_dout;
-input   fifo_C_C_IO_L2_in_7288_empty_n;
-output   fifo_C_C_IO_L2_in_7288_read;
-output  [255:0] fifo_C_PE_0_7376_din;
-input   fifo_C_PE_0_7376_full_n;
-output   fifo_C_PE_0_7376_write;
+input  [31:0] fifo_C_C_IO_L2_in_142136_dout;
+input   fifo_C_C_IO_L2_in_142136_empty_n;
+output   fifo_C_C_IO_L2_in_142136_read;
+output  [31:0] fifo_C_PE_0_143246_din;
+input   fifo_C_PE_0_143246_full_n;
+output   fifo_C_PE_0_143246_write;
 
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg fifo_C_C_IO_L2_in_7288_read;
-reg fifo_C_PE_0_7376_write;
+reg fifo_C_C_IO_L2_in_142136_read;
+reg fifo_C_PE_0_143246_write;
 
 reg    ap_done_reg;
 (* fsm_encoding = "none" *) reg   [3:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
 reg    local_C_ping_V_ce0;
-wire   [511:0] local_C_ping_V_q0;
+wire   [31:0] local_C_ping_V_q0;
+reg   [5:0] local_C_pong_V_address0;
 reg    local_C_pong_V_ce0;
-wire   [511:0] local_C_pong_V_q0;
-reg    local_C_pong_V_ce1;
-reg    local_C_pong_V_we1;
+reg    local_C_pong_V_we0;
+wire   [31:0] local_C_pong_V_q0;
 wire    grp_C_IO_L2_in_intra_trans_fu_40_ap_start;
 wire    grp_C_IO_L2_in_intra_trans_fu_40_ap_done;
 wire    grp_C_IO_L2_in_intra_trans_fu_40_ap_idle;
 wire    grp_C_IO_L2_in_intra_trans_fu_40_ap_ready;
-wire   [255:0] grp_C_IO_L2_in_intra_trans_fu_40_fifo_C_PE_0_7376_din;
-wire    grp_C_IO_L2_in_intra_trans_fu_40_fifo_C_PE_0_7376_write;
-wire   [4:0] grp_C_IO_L2_in_intra_trans_fu_40_local_C_address0;
+wire   [31:0] grp_C_IO_L2_in_intra_trans_fu_40_fifo_C_PE_0_143246_din;
+wire    grp_C_IO_L2_in_intra_trans_fu_40_fifo_C_PE_0_143246_write;
+wire   [5:0] grp_C_IO_L2_in_intra_trans_fu_40_local_C_address0;
 wire    grp_C_IO_L2_in_intra_trans_fu_40_local_C_ce0;
-reg   [511:0] grp_C_IO_L2_in_intra_trans_fu_40_local_C_q0;
+reg   [31:0] grp_C_IO_L2_in_intra_trans_fu_40_local_C_q0;
 reg   [0:0] grp_C_IO_L2_in_intra_trans_fu_40_intra_trans_en_offset;
 wire    grp_C_IO_L2_in_inter_trans_boundary_fu_51_ap_start;
 wire    grp_C_IO_L2_in_inter_trans_boundary_fu_51_ap_done;
 wire    grp_C_IO_L2_in_inter_trans_boundary_fu_51_ap_idle;
 wire    grp_C_IO_L2_in_inter_trans_boundary_fu_51_ap_ready;
-wire    grp_C_IO_L2_in_inter_trans_boundary_fu_51_fifo_C_C_IO_L2_in_7288_read;
-wire   [4:0] grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_address1;
-wire    grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_ce1;
-wire    grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_we1;
-wire   [511:0] grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_d1;
+wire    grp_C_IO_L2_in_inter_trans_boundary_fu_51_fifo_C_C_IO_L2_in_142136_read;
+wire   [5:0] grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_address0;
+wire    grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_ce0;
+wire    grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_we0;
+wire   [31:0] grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_d0;
 reg    grp_C_IO_L2_in_intra_trans_fu_40_ap_start_reg;
 reg    ap_block_state1_ignore_call9;
 wire    ap_CS_fsm_state3;
@@ -96,10 +96,10 @@ initial begin
 #0 grp_C_IO_L2_in_inter_trans_boundary_fu_51_ap_start_reg = 1'b0;
 end
 
-mttkrp_C_IO_L2_in21_local_C_ping_V #(
-    .DataWidth( 512 ),
-    .AddressRange( 32 ),
-    .AddressWidth( 5 ))
+mttkrp_C_IO_L2_in49_local_C_ping_V #(
+    .DataWidth( 32 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
 local_C_ping_V_U(
     .clk(ap_clk),
     .reset(ap_rst),
@@ -108,20 +108,18 @@ local_C_ping_V_U(
     .q0(local_C_ping_V_q0)
 );
 
-mttkrp_C_IO_L2_in21_local_C_pong_V #(
-    .DataWidth( 512 ),
-    .AddressRange( 32 ),
-    .AddressWidth( 5 ))
+mttkrp_C_IO_L2_in49_local_C_pong_V #(
+    .DataWidth( 32 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
 local_C_pong_V_U(
     .clk(ap_clk),
     .reset(ap_rst),
-    .address0(grp_C_IO_L2_in_intra_trans_fu_40_local_C_address0),
+    .address0(local_C_pong_V_address0),
     .ce0(local_C_pong_V_ce0),
-    .q0(local_C_pong_V_q0),
-    .address1(grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_address1),
-    .ce1(local_C_pong_V_ce1),
-    .we1(local_C_pong_V_we1),
-    .d1(grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_d1)
+    .we0(local_C_pong_V_we0),
+    .d0(grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_d0),
+    .q0(local_C_pong_V_q0)
 );
 
 mttkrp_C_IO_L2_in_intra_trans grp_C_IO_L2_in_intra_trans_fu_40(
@@ -131,9 +129,9 @@ mttkrp_C_IO_L2_in_intra_trans grp_C_IO_L2_in_intra_trans_fu_40(
     .ap_done(grp_C_IO_L2_in_intra_trans_fu_40_ap_done),
     .ap_idle(grp_C_IO_L2_in_intra_trans_fu_40_ap_idle),
     .ap_ready(grp_C_IO_L2_in_intra_trans_fu_40_ap_ready),
-    .fifo_C_PE_0_7376_din(grp_C_IO_L2_in_intra_trans_fu_40_fifo_C_PE_0_7376_din),
-    .fifo_C_PE_0_7376_full_n(fifo_C_PE_0_7376_full_n),
-    .fifo_C_PE_0_7376_write(grp_C_IO_L2_in_intra_trans_fu_40_fifo_C_PE_0_7376_write),
+    .fifo_C_PE_0_143246_din(grp_C_IO_L2_in_intra_trans_fu_40_fifo_C_PE_0_143246_din),
+    .fifo_C_PE_0_143246_full_n(fifo_C_PE_0_143246_full_n),
+    .fifo_C_PE_0_143246_write(grp_C_IO_L2_in_intra_trans_fu_40_fifo_C_PE_0_143246_write),
     .local_C_address0(grp_C_IO_L2_in_intra_trans_fu_40_local_C_address0),
     .local_C_ce0(grp_C_IO_L2_in_intra_trans_fu_40_local_C_ce0),
     .local_C_q0(grp_C_IO_L2_in_intra_trans_fu_40_local_C_q0),
@@ -147,13 +145,13 @@ mttkrp_C_IO_L2_in_inter_trans_boundary grp_C_IO_L2_in_inter_trans_boundary_fu_51
     .ap_done(grp_C_IO_L2_in_inter_trans_boundary_fu_51_ap_done),
     .ap_idle(grp_C_IO_L2_in_inter_trans_boundary_fu_51_ap_idle),
     .ap_ready(grp_C_IO_L2_in_inter_trans_boundary_fu_51_ap_ready),
-    .fifo_C_C_IO_L2_in_7288_dout(fifo_C_C_IO_L2_in_7288_dout),
-    .fifo_C_C_IO_L2_in_7288_empty_n(fifo_C_C_IO_L2_in_7288_empty_n),
-    .fifo_C_C_IO_L2_in_7288_read(grp_C_IO_L2_in_inter_trans_boundary_fu_51_fifo_C_C_IO_L2_in_7288_read),
-    .local_C_address1(grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_address1),
-    .local_C_ce1(grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_ce1),
-    .local_C_we1(grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_we1),
-    .local_C_d1(grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_d1)
+    .fifo_C_C_IO_L2_in_142136_dout(fifo_C_C_IO_L2_in_142136_dout),
+    .fifo_C_C_IO_L2_in_142136_empty_n(fifo_C_C_IO_L2_in_142136_empty_n),
+    .fifo_C_C_IO_L2_in_142136_read(grp_C_IO_L2_in_inter_trans_boundary_fu_51_fifo_C_C_IO_L2_in_142136_read),
+    .local_C_address0(grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_address0),
+    .local_C_ce0(grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_ce0),
+    .local_C_we0(grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_we0),
+    .local_C_d0(grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_d0)
 );
 
 always @ (posedge ap_clk) begin
@@ -226,17 +224,17 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state2)) begin
-        fifo_C_C_IO_L2_in_7288_read = grp_C_IO_L2_in_inter_trans_boundary_fu_51_fifo_C_C_IO_L2_in_7288_read;
+        fifo_C_C_IO_L2_in_142136_read = grp_C_IO_L2_in_inter_trans_boundary_fu_51_fifo_C_C_IO_L2_in_142136_read;
     end else begin
-        fifo_C_C_IO_L2_in_7288_read = 1'b0;
+        fifo_C_C_IO_L2_in_142136_read = 1'b0;
     end
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state2) | (1'b1 == ap_CS_fsm_state4))) begin
-        fifo_C_PE_0_7376_write = grp_C_IO_L2_in_intra_trans_fu_40_fifo_C_PE_0_7376_write;
+    if (((1'b1 == ap_CS_fsm_state4) | (1'b1 == ap_CS_fsm_state2))) begin
+        fifo_C_PE_0_143246_write = grp_C_IO_L2_in_intra_trans_fu_40_fifo_C_PE_0_143246_write;
     end else begin
-        fifo_C_PE_0_7376_write = 1'b0;
+        fifo_C_PE_0_143246_write = 1'b0;
     end
 end
 
@@ -269,7 +267,19 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state4)) begin
+    if ((1'b1 == ap_CS_fsm_state2)) begin
+        local_C_pong_V_address0 = grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_address0;
+    end else if ((1'b1 == ap_CS_fsm_state4)) begin
+        local_C_pong_V_address0 = grp_C_IO_L2_in_intra_trans_fu_40_local_C_address0;
+    end else begin
+        local_C_pong_V_address0 = 'bx;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state2)) begin
+        local_C_pong_V_ce0 = grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state4)) begin
         local_C_pong_V_ce0 = grp_C_IO_L2_in_intra_trans_fu_40_local_C_ce0;
     end else begin
         local_C_pong_V_ce0 = 1'b0;
@@ -278,17 +288,9 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state2)) begin
-        local_C_pong_V_ce1 = grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_ce1;
+        local_C_pong_V_we0 = grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_we0;
     end else begin
-        local_C_pong_V_ce1 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state2)) begin
-        local_C_pong_V_we1 = grp_C_IO_L2_in_inter_trans_boundary_fu_51_local_C_we1;
-    end else begin
-        local_C_pong_V_we1 = 1'b0;
+        local_C_pong_V_we0 = 1'b0;
     end
 end
 
@@ -348,7 +350,7 @@ always @ (*) begin
     ap_block_state2_on_subcall_done = ((grp_C_IO_L2_in_inter_trans_boundary_fu_51_ap_done == 1'b0) | (grp_C_IO_L2_in_intra_trans_fu_40_ap_done == 1'b0));
 end
 
-assign fifo_C_PE_0_7376_din = grp_C_IO_L2_in_intra_trans_fu_40_fifo_C_PE_0_7376_din;
+assign fifo_C_PE_0_143246_din = grp_C_IO_L2_in_intra_trans_fu_40_fifo_C_PE_0_143246_din;
 
 assign grp_C_IO_L2_in_inter_trans_boundary_fu_51_ap_start = grp_C_IO_L2_in_inter_trans_boundary_fu_51_ap_start_reg;
 

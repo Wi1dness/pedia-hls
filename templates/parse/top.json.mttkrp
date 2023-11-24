@@ -1,19 +1,19 @@
 {
     "top": "mttkrp",
     "parallelism": 1,
-    "start_trigger": 10753,
+    "start_trigger": 49152,
     "innerRB": false,
     "portnum": 4,
     "ports": [
         {
             "name": "A",
-            "bitwidth": 512,
-            "depth": 12288,
+            "bitwidth": 32,
+            "depth": 49152,
             "lfsr_width": [
                 16
             ],
             "buffer_depth": [
-                10753
+                49152
             ],
             "protocol": "stream",
             "is_input": true,
@@ -21,13 +21,13 @@
         },
         {
             "name": "B",
-            "bitwidth": 512,
-            "depth": 256,
+            "bitwidth": 32,
+            "depth": 960,
             "lfsr_width": [
                 16
             ],
             "buffer_depth": [
-                256
+                960
             ],
             "protocol": "stream",
             "is_input": true,
@@ -35,13 +35,13 @@
         },
         {
             "name": "C",
-            "bitwidth": 512,
-            "depth": 256,
+            "bitwidth": 32,
+            "depth": 960,
             "lfsr_width": [
                 16
             ],
             "buffer_depth": [
-                256
+                960
             ],
             "protocol": "stream",
             "is_input": true,
@@ -49,13 +49,13 @@
         },
         {
             "name": "D",
-            "bitwidth": 512,
-            "depth": 192,
+            "bitwidth": 32,
+            "depth": 720,
             "lfsr_width": [
                 16
             ],
             "buffer_depth": [
-                192
+                720
             ],
             "protocol": "stream",
             "is_input": false,

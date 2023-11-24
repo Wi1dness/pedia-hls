@@ -40,10 +40,10 @@ output   ap_idle;
 output   ap_ready;
 output   start_out;
 output   start_write;
-input  [255:0] fifo_B_in_dout;
+input  [31:0] fifo_B_in_dout;
 input   fifo_B_in_empty_n;
 output   fifo_B_in_read;
-output  [255:0] fifo_B_local_out_din;
+output  [31:0] fifo_B_local_out_din;
 input   fifo_B_local_out_full_n;
 output   fifo_B_local_out_write;
 
@@ -316,7 +316,7 @@ assign ap_ready = internal_ap_ready;
 
 assign fifo_B_local_out_din = fifo_B_in_dout;
 
-assign icmp_ln890_fu_77_p2 = ((indvar_flatten11_reg_60 == 10'd512) ? 1'b1 : 1'b0);
+assign icmp_ln890_fu_77_p2 = ((indvar_flatten11_reg_60 == 10'd960) ? 1'b1 : 1'b0);
 
 assign start_out = real_start;
 

@@ -21,10 +21,10 @@ port (
     ap_ready : OUT STD_LOGIC;
     start_out : OUT STD_LOGIC;
     start_write : OUT STD_LOGIC;
-    fifo_B_in_dout : IN STD_LOGIC_VECTOR (255 downto 0);
+    fifo_B_in_dout : IN STD_LOGIC_VECTOR (31 downto 0);
     fifo_B_in_empty_n : IN STD_LOGIC;
     fifo_B_in_read : OUT STD_LOGIC;
-    fifo_B_local_out_din : OUT STD_LOGIC_VECTOR (255 downto 0);
+    fifo_B_local_out_din : OUT STD_LOGIC_VECTOR (31 downto 0);
     fifo_B_local_out_full_n : IN STD_LOGIC;
     fifo_B_local_out_write : OUT STD_LOGIC );
 end;
@@ -44,7 +44,7 @@ architecture behav of mttkrp_B_IO_L3_in is
     constant ap_const_lv1_1 : STD_LOGIC_VECTOR (0 downto 0) := "1";
     constant ap_const_lv10_0 : STD_LOGIC_VECTOR (9 downto 0) := "0000000000";
     constant ap_const_lv10_1 : STD_LOGIC_VECTOR (9 downto 0) := "0000000001";
-    constant ap_const_lv10_200 : STD_LOGIC_VECTOR (9 downto 0) := "1000000000";
+    constant ap_const_lv10_3C0 : STD_LOGIC_VECTOR (9 downto 0) := "1111000000";
     constant ap_const_lv32_2 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000010";
 
 attribute shreg_extract : string;
@@ -327,7 +327,7 @@ begin
         end if; 
     end process;
 
-    icmp_ln890_fu_77_p2 <= "1" when (indvar_flatten11_reg_60 = ap_const_lv10_200) else "0";
+    icmp_ln890_fu_77_p2 <= "1" when (indvar_flatten11_reg_60 = ap_const_lv10_3C0) else "0";
 
     internal_ap_ready_assign_proc : process(ap_CS_fsm_state4)
     begin
