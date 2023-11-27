@@ -200,7 +200,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>389179ca</spirit:value>
+            <spirit:value>868c2f1c</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -216,7 +216,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>8a004747</spirit:value>
+            <spirit:value>95ddd243</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -232,7 +232,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>d229004c</spirit:value>
+            <spirit:value>fc485651</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -248,7 +248,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>f18c8dc9</spirit:value>
+            <spirit:value>8f358f21</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -309,7 +309,7 @@
         <spirit:wire>
           <spirit:direction>in</spirit:direction>
           <spirit:vector>
-            <spirit:left spirit:format="long">511</spirit:left>
+            <spirit:left spirit:format="long">31</spirit:left>
             <spirit:right spirit:format="long">0</spirit:right>
           </spirit:vector>
           <spirit:wireTypeDefs>
@@ -352,7 +352,7 @@
         <spirit:wire>
           <spirit:direction>in</spirit:direction>
           <spirit:vector>
-            <spirit:left spirit:format="long">511</spirit:left>
+            <spirit:left spirit:format="long">31</spirit:left>
             <spirit:right spirit:format="long">0</spirit:right>
           </spirit:vector>
           <spirit:wireTypeDefs>
@@ -395,7 +395,7 @@
         <spirit:wire>
           <spirit:direction>out</spirit:direction>
           <spirit:vector>
-            <spirit:left spirit:format="long">511</spirit:left>
+            <spirit:left spirit:format="long">31</spirit:left>
             <spirit:right spirit:format="long">0</spirit:right>
           </spirit:vector>
           <spirit:wireTypeDefs>
@@ -870,7 +870,7 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/mm_mul_32s_32s_32_3_1.v</spirit:name>
+        <spirit:name>hdl/verilog/mm_mul_32s_32s_32_2_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -1892,7 +1892,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/mm_mul_32s_32s_32_3_1.v</spirit:name>
+        <spirit:name>hdl/verilog/mm_mul_32s_32s_32_2_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -2966,7 +2966,7 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/mm_mul_32s_32s_32_3_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/mm_mul_32s_32s_32_2_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3548,7 +3548,7 @@
       <spirit:file>
         <spirit:name>hdl/vhdl/mm.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>CHECKSUM_46eff8c5</spirit:userFileType>
+        <spirit:userFileType>CHECKSUM_c849a274</spirit:userFileType>
       </spirit:file>
     </spirit:fileSet>
     <spirit:fileSet>
@@ -3974,7 +3974,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/mm_mul_32s_32s_32_3_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/mm_mul_32s_32s_32_2_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -4773,8 +4773,8 @@
       </xilinx:taxonomies>
       <xilinx:displayName>Mm</xilinx:displayName>
       <xilinx:definitionSource>HLS</xilinx:definitionSource>
-      <xilinx:coreRevision>2113219268</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2023-09-22T11:08:25Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>2113313946</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2023-11-27T05:06:11Z</xilinx:coreCreationDateTime>
       <xilinx:sdxKernelAttributes>
         <xilinx:sdx_kernel>true</xilinx:sdx_kernel>
         <xilinx:sdx_kernel_type>hls</xilinx:sdx_kernel_type>
@@ -4783,8 +4783,8 @@
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2020.2</xilinx:xilinxVersion>
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="5f997504"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="baf59de1"/>
-      <xilinx:checksum xilinx:scope="ports" xilinx:value="47ee10ce"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="c3d4dd24"/>
+      <xilinx:checksum xilinx:scope="ports" xilinx:value="eb5d9cce"/>
       <xilinx:checksum xilinx:scope="parameters" xilinx:value="acee0681"/>
     </xilinx:packagingInfo>
   </spirit:vendorExtensions>

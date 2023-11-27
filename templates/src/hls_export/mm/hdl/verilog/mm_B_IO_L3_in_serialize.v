@@ -40,7 +40,7 @@ output   ap_idle;
 output   ap_ready;
 output   start_out;
 output   start_write;
-input  [511:0] B_V_dout;
+input  [31:0] B_V_dout;
 input   B_V_empty_n;
 output   B_V_read;
 output  [511:0] fifo_B_local_out_din;
@@ -63,19 +63,51 @@ reg    B_V_blk_n;
 wire    ap_CS_fsm_pp0_stage0;
 reg    ap_enable_reg_pp0_iter1;
 wire    ap_block_pp0_stage0;
-reg   [0:0] icmp_ln878_reg_76;
+reg   [0:0] icmp_ln878_reg_394;
 reg    fifo_B_local_out_blk_n;
-reg   [11:0] i_V_reg_48;
-wire   [11:0] i_V_2_fu_59_p2;
+reg   [11:0] i_V_reg_111;
+wire   [11:0] i_V_2_fu_122_p2;
 reg    ap_enable_reg_pp0_iter0;
 wire    ap_block_state2_pp0_stage0_iter0;
 reg    ap_block_state3_pp0_stage0_iter1;
 reg    ap_block_pp0_stage0_11001;
-wire   [0:0] icmp_ln878_fu_65_p2;
+wire   [0:0] icmp_ln878_fu_128_p2;
 reg    ap_block_state1;
 reg    ap_block_pp0_stage0_subdone;
 reg    ap_condition_pp0_exit_iter0_state2;
 reg    ap_block_pp0_stage0_01001;
+wire   [1:0] p_Result_s_fu_134_p1;
+wire   [1:0] p_Result_2_fu_142_p4;
+wire   [1:0] p_Result_3_fu_156_p4;
+wire   [1:0] p_Result_4_fu_170_p4;
+wire   [1:0] p_Result_5_fu_184_p4;
+wire   [1:0] p_Result_6_fu_198_p4;
+wire   [1:0] p_Result_7_fu_212_p4;
+wire   [1:0] p_Result_8_fu_226_p4;
+wire   [1:0] p_Result_9_fu_240_p4;
+wire   [1:0] p_Result_10_fu_254_p4;
+wire   [1:0] p_Result_11_fu_268_p4;
+wire   [1:0] p_Result_12_fu_282_p4;
+wire   [1:0] p_Result_13_fu_296_p4;
+wire   [1:0] p_Result_14_fu_310_p4;
+wire   [1:0] p_Result_15_fu_324_p4;
+wire   [1:0] p_Result_s_407_fu_338_p4;
+wire   [31:0] zext_ln674_14_fu_334_p1;
+wire   [31:0] zext_ln674_13_fu_320_p1;
+wire   [31:0] zext_ln674_12_fu_306_p1;
+wire   [31:0] zext_ln674_11_fu_292_p1;
+wire   [31:0] zext_ln674_10_fu_278_p1;
+wire   [31:0] zext_ln674_9_fu_264_p1;
+wire   [31:0] zext_ln674_8_fu_250_p1;
+wire   [31:0] zext_ln674_7_fu_236_p1;
+wire   [31:0] zext_ln674_6_fu_222_p1;
+wire   [31:0] zext_ln674_5_fu_208_p1;
+wire   [31:0] zext_ln674_4_fu_194_p1;
+wire   [31:0] zext_ln674_3_fu_180_p1;
+wire   [31:0] zext_ln674_2_fu_166_p1;
+wire   [31:0] zext_ln674_1_fu_152_p1;
+wire   [31:0] zext_ln674_fu_138_p1;
+wire   [481:0] p_Result_16_fu_348_p17;
 wire    ap_CS_fsm_state4;
 reg   [2:0] ap_NS_fsm;
 reg    ap_idle_pp0;
@@ -150,21 +182,21 @@ always @ (posedge ap_clk) begin
 end
 
 always @ (posedge ap_clk) begin
-    if (((icmp_ln878_fu_65_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        i_V_reg_48 <= i_V_2_fu_59_p2;
+    if (((icmp_ln878_fu_128_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        i_V_reg_111 <= i_V_2_fu_122_p2;
     end else if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
-        i_V_reg_48 <= 12'd0;
+        i_V_reg_111 <= 12'd0;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        icmp_ln878_reg_76 <= icmp_ln878_fu_65_p2;
+        icmp_ln878_reg_394 <= icmp_ln878_fu_128_p2;
     end
 end
 
 always @ (*) begin
-    if (((icmp_ln878_reg_76 == 1'd0) & (1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln878_reg_394 == 1'd0) & (1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         B_V_blk_n = B_V_empty_n;
     end else begin
         B_V_blk_n = 1'b1;
@@ -172,7 +204,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln878_reg_76 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln878_reg_394 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         B_V_read = 1'b1;
     end else begin
         B_V_read = 1'b0;
@@ -180,7 +212,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((icmp_ln878_fu_65_p2 == 1'd1)) begin
+    if ((icmp_ln878_fu_128_p2 == 1'd1)) begin
         ap_condition_pp0_exit_iter0_state2 = 1'b1;
     end else begin
         ap_condition_pp0_exit_iter0_state2 = 1'b0;
@@ -212,7 +244,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln878_reg_76 == 1'd0) & (1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln878_reg_394 == 1'd0) & (1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         fifo_B_local_out_blk_n = fifo_B_local_out_full_n;
     end else begin
         fifo_B_local_out_blk_n = 1'b1;
@@ -220,7 +252,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln878_reg_76 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln878_reg_394 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         fifo_B_local_out_write = 1'b1;
     end else begin
         fifo_B_local_out_write = 1'b0;
@@ -261,9 +293,9 @@ always @ (*) begin
             end
         end
         ap_ST_fsm_pp0_stage0 : begin
-            if (~((icmp_ln878_fu_65_p2 == 1'd1) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b0 == ap_block_pp0_stage0_subdone))) begin
+            if (~((icmp_ln878_fu_128_p2 == 1'd1) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b0 == ap_block_pp0_stage0_subdone))) begin
                 ap_NS_fsm = ap_ST_fsm_pp0_stage0;
-            end else if (((icmp_ln878_fu_65_p2 == 1'd1) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b0 == ap_block_pp0_stage0_subdone))) begin
+            end else if (((icmp_ln878_fu_128_p2 == 1'd1) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b0 == ap_block_pp0_stage0_subdone))) begin
                 ap_NS_fsm = ap_ST_fsm_state4;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_pp0_stage0;
@@ -287,15 +319,15 @@ assign ap_CS_fsm_state4 = ap_CS_fsm[32'd2];
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_01001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((icmp_ln878_reg_76 == 1'd0) & (fifo_B_local_out_full_n == 1'b0)) | ((icmp_ln878_reg_76 == 1'd0) & (1'b0 == B_V_empty_n))));
+    ap_block_pp0_stage0_01001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((icmp_ln878_reg_394 == 1'd0) & (fifo_B_local_out_full_n == 1'b0)) | ((icmp_ln878_reg_394 == 1'd0) & (1'b0 == B_V_empty_n))));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((icmp_ln878_reg_76 == 1'd0) & (fifo_B_local_out_full_n == 1'b0)) | ((icmp_ln878_reg_76 == 1'd0) & (1'b0 == B_V_empty_n))));
+    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((icmp_ln878_reg_394 == 1'd0) & (fifo_B_local_out_full_n == 1'b0)) | ((icmp_ln878_reg_394 == 1'd0) & (1'b0 == B_V_empty_n))));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((icmp_ln878_reg_76 == 1'd0) & (fifo_B_local_out_full_n == 1'b0)) | ((icmp_ln878_reg_76 == 1'd0) & (1'b0 == B_V_empty_n))));
+    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((icmp_ln878_reg_394 == 1'd0) & (fifo_B_local_out_full_n == 1'b0)) | ((icmp_ln878_reg_394 == 1'd0) & (1'b0 == B_V_empty_n))));
 end
 
 always @ (*) begin
@@ -305,19 +337,83 @@ end
 assign ap_block_state2_pp0_stage0_iter0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_state3_pp0_stage0_iter1 = (((icmp_ln878_reg_76 == 1'd0) & (fifo_B_local_out_full_n == 1'b0)) | ((icmp_ln878_reg_76 == 1'd0) & (1'b0 == B_V_empty_n)));
+    ap_block_state3_pp0_stage0_iter1 = (((icmp_ln878_reg_394 == 1'd0) & (fifo_B_local_out_full_n == 1'b0)) | ((icmp_ln878_reg_394 == 1'd0) & (1'b0 == B_V_empty_n)));
 end
 
 assign ap_enable_pp0 = (ap_idle_pp0 ^ 1'b1);
 
 assign ap_ready = internal_ap_ready;
 
-assign fifo_B_local_out_din = B_V_dout;
+assign fifo_B_local_out_din = p_Result_16_fu_348_p17;
 
-assign i_V_2_fu_59_p2 = (i_V_reg_48 + 12'd1);
+assign i_V_2_fu_122_p2 = (i_V_reg_111 + 12'd1);
 
-assign icmp_ln878_fu_65_p2 = ((i_V_reg_48 == 12'd3456) ? 1'b1 : 1'b0);
+assign icmp_ln878_fu_128_p2 = ((i_V_reg_111 == 12'd3456) ? 1'b1 : 1'b0);
+
+assign p_Result_10_fu_254_p4 = {{B_V_dout[19:18]}};
+
+assign p_Result_11_fu_268_p4 = {{B_V_dout[21:20]}};
+
+assign p_Result_12_fu_282_p4 = {{B_V_dout[23:22]}};
+
+assign p_Result_13_fu_296_p4 = {{B_V_dout[25:24]}};
+
+assign p_Result_14_fu_310_p4 = {{B_V_dout[27:26]}};
+
+assign p_Result_15_fu_324_p4 = {{B_V_dout[29:28]}};
+
+assign p_Result_16_fu_348_p17 = {{{{{{{{{{{{{{{{p_Result_s_407_fu_338_p4}, {zext_ln674_14_fu_334_p1}}, {zext_ln674_13_fu_320_p1}}, {zext_ln674_12_fu_306_p1}}, {zext_ln674_11_fu_292_p1}}, {zext_ln674_10_fu_278_p1}}, {zext_ln674_9_fu_264_p1}}, {zext_ln674_8_fu_250_p1}}, {zext_ln674_7_fu_236_p1}}, {zext_ln674_6_fu_222_p1}}, {zext_ln674_5_fu_208_p1}}, {zext_ln674_4_fu_194_p1}}, {zext_ln674_3_fu_180_p1}}, {zext_ln674_2_fu_166_p1}}, {zext_ln674_1_fu_152_p1}}, {zext_ln674_fu_138_p1}};
+
+assign p_Result_2_fu_142_p4 = {{B_V_dout[3:2]}};
+
+assign p_Result_3_fu_156_p4 = {{B_V_dout[5:4]}};
+
+assign p_Result_4_fu_170_p4 = {{B_V_dout[7:6]}};
+
+assign p_Result_5_fu_184_p4 = {{B_V_dout[9:8]}};
+
+assign p_Result_6_fu_198_p4 = {{B_V_dout[11:10]}};
+
+assign p_Result_7_fu_212_p4 = {{B_V_dout[13:12]}};
+
+assign p_Result_8_fu_226_p4 = {{B_V_dout[15:14]}};
+
+assign p_Result_9_fu_240_p4 = {{B_V_dout[17:16]}};
+
+assign p_Result_s_407_fu_338_p4 = {{B_V_dout[31:30]}};
+
+assign p_Result_s_fu_134_p1 = B_V_dout[1:0];
 
 assign start_out = real_start;
+
+assign zext_ln674_10_fu_278_p1 = p_Result_11_fu_268_p4;
+
+assign zext_ln674_11_fu_292_p1 = p_Result_12_fu_282_p4;
+
+assign zext_ln674_12_fu_306_p1 = p_Result_13_fu_296_p4;
+
+assign zext_ln674_13_fu_320_p1 = p_Result_14_fu_310_p4;
+
+assign zext_ln674_14_fu_334_p1 = p_Result_15_fu_324_p4;
+
+assign zext_ln674_1_fu_152_p1 = p_Result_2_fu_142_p4;
+
+assign zext_ln674_2_fu_166_p1 = p_Result_3_fu_156_p4;
+
+assign zext_ln674_3_fu_180_p1 = p_Result_4_fu_170_p4;
+
+assign zext_ln674_4_fu_194_p1 = p_Result_5_fu_184_p4;
+
+assign zext_ln674_5_fu_208_p1 = p_Result_6_fu_198_p4;
+
+assign zext_ln674_6_fu_222_p1 = p_Result_7_fu_212_p4;
+
+assign zext_ln674_7_fu_236_p1 = p_Result_8_fu_226_p4;
+
+assign zext_ln674_8_fu_250_p1 = p_Result_9_fu_240_p4;
+
+assign zext_ln674_9_fu_264_p1 = p_Result_10_fu_254_p4;
+
+assign zext_ln674_fu_138_p1 = p_Result_s_fu_134_p1;
 
 endmodule //mm_B_IO_L3_in_serialize

@@ -7,7 +7,7 @@
 
 `timescale 1 ns / 1 ps 
 
-(* CORE_GENERATION_INFO="mm_mm,hls_ip_2020_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xczu19eg-ffvc1760-2-i,HLS_INPUT_CLOCK=3.333000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=2.433090,HLS_SYN_LAT=-1,HLS_SYN_TPT=-1,HLS_SYN_MEM=540,HLS_SYN_DSP=0,HLS_SYN_FF=154336,HLS_SYN_LUT=128137,HLS_VERSION=2020_2}" *)
+(* CORE_GENERATION_INFO="mm_mm,hls_ip_2020_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xczu19eg-ffvc1760-2-i,HLS_INPUT_CLOCK=3.333000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=2.433090,HLS_SYN_LAT=-1,HLS_SYN_TPT=-1,HLS_SYN_MEM=540,HLS_SYN_DSP=0,HLS_SYN_FF=229432,HLS_SYN_LUT=129289,HLS_VERSION=2020_2}" *)
 
 module mm (
         A_V_dout,
@@ -28,13 +28,13 @@ module mm (
 );
 
 
-input  [511:0] A_V_dout;
+input  [31:0] A_V_dout;
 input   A_V_empty_n;
 output   A_V_read;
-input  [511:0] B_V_dout;
+input  [31:0] B_V_dout;
 input   B_V_empty_n;
 output   B_V_read;
-output  [511:0] C_V_din;
+output  [31:0] C_V_din;
 input   C_V_full_n;
 output   C_V_write;
 input   ap_clk;
@@ -1277,7 +1277,7 @@ wire    C_drain_IO_L3_out_serialize_U0_ap_done;
 wire    C_drain_IO_L3_out_serialize_U0_ap_continue;
 wire    C_drain_IO_L3_out_serialize_U0_ap_idle;
 wire    C_drain_IO_L3_out_serialize_U0_ap_ready;
-wire   [511:0] C_drain_IO_L3_out_serialize_U0_C_V_din;
+wire   [31:0] C_drain_IO_L3_out_serialize_U0_C_V_din;
 wire    C_drain_IO_L3_out_serialize_U0_C_V_write;
 wire    C_drain_IO_L3_out_serialize_U0_fifo_C_drain_local_in_read;
 wire    fifo_A_A_IO_L3_in_serialize_full_n;

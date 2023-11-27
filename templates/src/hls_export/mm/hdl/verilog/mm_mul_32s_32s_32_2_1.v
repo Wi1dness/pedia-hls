@@ -5,30 +5,24 @@
 
 `timescale 1 ns / 1 ps
 
-(* use_dsp = "yes" *) module mm_mul_32s_32s_32_3_1_Mul_DSP_0(clk, ce, a, b, p);
+module mm_mul_32s_32s_32_2_1_Multiplier_0(clk, ce, a, b, p);
 input clk;
 input ce;
-input[32 - 1 : 0] a; 
-input[32 - 1 : 0] b; 
+input signed [32 - 1 : 0] a;
+input signed [32 - 1 : 0] b;
 output[32 - 1 : 0] p;
-
-reg signed [32 - 1 : 0] a_reg0;
-reg signed [32 - 1 : 0] b_reg0;
+reg signed [32 - 1 : 0] p;
 wire signed [32 - 1 : 0] tmp_product;
-reg signed [32 - 1 : 0] buff0;
 
-assign p = buff0;
-assign tmp_product = a_reg0 * b_reg0;
+assign tmp_product = $signed(a) * $signed(b);
 always @ (posedge clk) begin
     if (ce) begin
-        a_reg0 <= a;
-        b_reg0 <= b;
-        buff0 <= tmp_product;
+        p <= tmp_product;
     end
 end
 endmodule
 `timescale 1 ns / 1 ps
-module mm_mul_32s_32s_32_3_1(
+module mm_mul_32s_32s_32_2_1(
     clk,
     reset,
     ce,
@@ -50,7 +44,7 @@ output[dout_WIDTH - 1:0] dout;
 
 
 
-mm_mul_32s_32s_32_3_1_Mul_DSP_0 mm_mul_32s_32s_32_3_1_Mul_DSP_0_U(
+mm_mul_32s_32s_32_2_1_Multiplier_0 mm_mul_32s_32s_32_2_1_Multiplier_0_U(
     .clk( clk ),
     .ce( ce ),
     .a( din0 ),

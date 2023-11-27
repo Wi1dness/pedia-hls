@@ -1,10 +1,9 @@
 #include "stdio.h"
 #include "stdlib.h"
 #include "math.h"
-#include "stdint.h"
 
 //typedef float data_t;
-typedef uint8_t data_t;
+typedef int data_t;
 //#define I 1024
 //#define J 1024
 //#define K 1024

@@ -11,13 +11,13 @@ use IEEE.numeric_std.all;
 
 entity mm is
 port (
-    A_V_dout : IN STD_LOGIC_VECTOR (511 downto 0);
+    A_V_dout : IN STD_LOGIC_VECTOR (31 downto 0);
     A_V_empty_n : IN STD_LOGIC;
     A_V_read : OUT STD_LOGIC;
-    B_V_dout : IN STD_LOGIC_VECTOR (511 downto 0);
+    B_V_dout : IN STD_LOGIC_VECTOR (31 downto 0);
     B_V_empty_n : IN STD_LOGIC;
     B_V_read : OUT STD_LOGIC;
-    C_V_din : OUT STD_LOGIC_VECTOR (511 downto 0);
+    C_V_din : OUT STD_LOGIC_VECTOR (31 downto 0);
     C_V_full_n : IN STD_LOGIC;
     C_V_write : OUT STD_LOGIC;
     ap_clk : IN STD_LOGIC;
@@ -32,9 +32,9 @@ end;
 architecture behav of mm is 
     attribute CORE_GENERATION_INFO : STRING;
     attribute CORE_GENERATION_INFO of behav : architecture is
-    "mm_mm,hls_ip_2020_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xczu19eg-ffvc1760-2-i,HLS_INPUT_CLOCK=3.333000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=2.433090,HLS_SYN_LAT=-1,HLS_SYN_TPT=-1,HLS_SYN_MEM=540,HLS_SYN_DSP=0,HLS_SYN_FF=154336,HLS_SYN_LUT=128137,HLS_VERSION=2020_2}";
+    "mm_mm,hls_ip_2020_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xczu19eg-ffvc1760-2-i,HLS_INPUT_CLOCK=3.333000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=2.433090,HLS_SYN_LAT=-1,HLS_SYN_TPT=-1,HLS_SYN_MEM=540,HLS_SYN_DSP=0,HLS_SYN_FF=229432,HLS_SYN_LUT=129289,HLS_VERSION=2020_2}";
     constant ap_const_logic_0 : STD_LOGIC := '0';
-    constant ap_const_lv512_lc_1 : STD_LOGIC_VECTOR (511 downto 0) := "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+    constant ap_const_lv32_0 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant ap_const_boolean_1 : BOOLEAN := true;
 
@@ -1271,7 +1271,7 @@ architecture behav of mm is
     signal C_drain_IO_L3_out_serialize_U0_ap_continue : STD_LOGIC;
     signal C_drain_IO_L3_out_serialize_U0_ap_idle : STD_LOGIC;
     signal C_drain_IO_L3_out_serialize_U0_ap_ready : STD_LOGIC;
-    signal C_drain_IO_L3_out_serialize_U0_C_V_din : STD_LOGIC_VECTOR (511 downto 0);
+    signal C_drain_IO_L3_out_serialize_U0_C_V_din : STD_LOGIC_VECTOR (31 downto 0);
     signal C_drain_IO_L3_out_serialize_U0_C_V_write : STD_LOGIC;
     signal C_drain_IO_L3_out_serialize_U0_fifo_C_drain_local_in_read : STD_LOGIC;
     signal fifo_A_A_IO_L3_in_serialize_full_n : STD_LOGIC;
@@ -2345,7 +2345,7 @@ architecture behav of mm is
         ap_ready : OUT STD_LOGIC;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
-        A_V_dout : IN STD_LOGIC_VECTOR (511 downto 0);
+        A_V_dout : IN STD_LOGIC_VECTOR (31 downto 0);
         A_V_empty_n : IN STD_LOGIC;
         A_V_read : OUT STD_LOGIC;
         fifo_A_local_out_din : OUT STD_LOGIC_VECTOR (511 downto 0);
@@ -2528,7 +2528,7 @@ architecture behav of mm is
         ap_ready : OUT STD_LOGIC;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
-        B_V_dout : IN STD_LOGIC_VECTOR (511 downto 0);
+        B_V_dout : IN STD_LOGIC_VECTOR (31 downto 0);
         B_V_empty_n : IN STD_LOGIC;
         B_V_read : OUT STD_LOGIC;
         fifo_B_local_out_din : OUT STD_LOGIC_VECTOR (511 downto 0);
@@ -4871,7 +4871,7 @@ architecture behav of mm is
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        C_V_din : OUT STD_LOGIC_VECTOR (511 downto 0);
+        C_V_din : OUT STD_LOGIC_VECTOR (31 downto 0);
         C_V_full_n : IN STD_LOGIC;
         C_V_write : OUT STD_LOGIC;
         fifo_C_drain_local_in_dout : IN STD_LOGIC_VECTOR (127 downto 0);
