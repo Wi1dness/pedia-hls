@@ -7,7 +7,7 @@
 
 `timescale 1 ns / 1 ps 
 
-(* CORE_GENERATION_INFO="dnn_dnn,hls_ip_2020_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xczu19eg-ffvc1760-2-i,HLS_INPUT_CLOCK=3.333000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=5.830000,HLS_SYN_LAT=-1,HLS_SYN_TPT=-1,HLS_SYN_MEM=1216,HLS_SYN_DSP=0,HLS_SYN_FF=204577,HLS_SYN_LUT=158385,HLS_VERSION=2020_2}" *)
+(* CORE_GENERATION_INFO="dnn_dnn,hls_ip_2020_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xczu19eg-ffvc1760-2-i,HLS_INPUT_CLOCK=3.333000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=5.830000,HLS_SYN_LAT=-1,HLS_SYN_TPT=-1,HLS_SYN_MEM=1216,HLS_SYN_DSP=0,HLS_SYN_FF=203797,HLS_SYN_LUT=158460,HLS_VERSION=2020_2}" *)
 
 module dnn (
         fc_cin_V_dout,
@@ -28,13 +28,13 @@ module dnn (
 );
 
 
-input  [511:0] fc_cin_V_dout;
+input  [31:0] fc_cin_V_dout;
 input   fc_cin_V_empty_n;
 output   fc_cin_V_read;
-output  [511:0] fc_cout_V_din;
+output  [31:0] fc_cout_V_din;
 input   fc_cout_V_full_n;
 output   fc_cout_V_write;
-input  [511:0] fc_w_V_dout;
+input  [31:0] fc_w_V_dout;
 input   fc_w_V_empty_n;
 output   fc_w_V_read;
 input   ap_clk;
@@ -2126,7 +2126,7 @@ wire    fc_cout_1_IO_L3_out_serialize_U0_ap_done;
 wire    fc_cout_1_IO_L3_out_serialize_U0_ap_continue;
 wire    fc_cout_1_IO_L3_out_serialize_U0_ap_idle;
 wire    fc_cout_1_IO_L3_out_serialize_U0_ap_ready;
-wire   [511:0] fc_cout_1_IO_L3_out_serialize_U0_fc_cout_V_din;
+wire   [31:0] fc_cout_1_IO_L3_out_serialize_U0_fc_cout_V_din;
 wire    fc_cout_1_IO_L3_out_serialize_U0_fc_cout_V_write;
 wire    fc_cout_1_IO_L3_out_serialize_U0_fifo_fc_cout_1_local_in_read;
 wire    fifo_fc_cin_fc_cin_IO_L3_in_serialize_full_n;

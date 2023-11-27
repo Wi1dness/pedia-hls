@@ -16,7 +16,7 @@ config_compile -name_max_length 50
 csim_design
 csynth_design
 #cosim_design
-#cosim_design -trace_level all
+# cosim_design -trace_level none
+# export_design -flow impl -rtl verilog -format ip_catalog
 #cosim_design -setup -trace_level all
-#export_design -format ip_catalog
 exit

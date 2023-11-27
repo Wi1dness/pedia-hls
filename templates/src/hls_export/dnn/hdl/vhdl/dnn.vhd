@@ -11,13 +11,13 @@ use IEEE.numeric_std.all;
 
 entity dnn is
 port (
-    fc_cin_V_dout : IN STD_LOGIC_VECTOR (511 downto 0);
+    fc_cin_V_dout : IN STD_LOGIC_VECTOR (31 downto 0);
     fc_cin_V_empty_n : IN STD_LOGIC;
     fc_cin_V_read : OUT STD_LOGIC;
-    fc_cout_V_din : OUT STD_LOGIC_VECTOR (511 downto 0);
+    fc_cout_V_din : OUT STD_LOGIC_VECTOR (31 downto 0);
     fc_cout_V_full_n : IN STD_LOGIC;
     fc_cout_V_write : OUT STD_LOGIC;
-    fc_w_V_dout : IN STD_LOGIC_VECTOR (511 downto 0);
+    fc_w_V_dout : IN STD_LOGIC_VECTOR (31 downto 0);
     fc_w_V_empty_n : IN STD_LOGIC;
     fc_w_V_read : OUT STD_LOGIC;
     ap_clk : IN STD_LOGIC;
@@ -32,9 +32,9 @@ end;
 architecture behav of dnn is 
     attribute CORE_GENERATION_INFO : STRING;
     attribute CORE_GENERATION_INFO of behav : architecture is
-    "dnn_dnn,hls_ip_2020_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xczu19eg-ffvc1760-2-i,HLS_INPUT_CLOCK=3.333000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=5.830000,HLS_SYN_LAT=-1,HLS_SYN_TPT=-1,HLS_SYN_MEM=1216,HLS_SYN_DSP=0,HLS_SYN_FF=204577,HLS_SYN_LUT=158385,HLS_VERSION=2020_2}";
+    "dnn_dnn,hls_ip_2020_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xczu19eg-ffvc1760-2-i,HLS_INPUT_CLOCK=3.333000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=5.830000,HLS_SYN_LAT=-1,HLS_SYN_TPT=-1,HLS_SYN_MEM=1216,HLS_SYN_DSP=0,HLS_SYN_FF=203797,HLS_SYN_LUT=158460,HLS_VERSION=2020_2}";
     constant ap_const_logic_0 : STD_LOGIC := '0';
-    constant ap_const_lv512_lc_1 : STD_LOGIC_VECTOR (511 downto 0) := "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+    constant ap_const_lv32_0 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant ap_const_boolean_1 : BOOLEAN := true;
 
@@ -2120,7 +2120,7 @@ architecture behav of dnn is
     signal fc_cout_1_IO_L3_out_serialize_U0_ap_continue : STD_LOGIC;
     signal fc_cout_1_IO_L3_out_serialize_U0_ap_idle : STD_LOGIC;
     signal fc_cout_1_IO_L3_out_serialize_U0_ap_ready : STD_LOGIC;
-    signal fc_cout_1_IO_L3_out_serialize_U0_fc_cout_V_din : STD_LOGIC_VECTOR (511 downto 0);
+    signal fc_cout_1_IO_L3_out_serialize_U0_fc_cout_V_din : STD_LOGIC_VECTOR (31 downto 0);
     signal fc_cout_1_IO_L3_out_serialize_U0_fc_cout_V_write : STD_LOGIC;
     signal fc_cout_1_IO_L3_out_serialize_U0_fifo_fc_cout_1_local_in_read : STD_LOGIC;
     signal fifo_fc_cin_fc_cin_IO_L3_in_serialize_full_n : STD_LOGIC;
@@ -3762,7 +3762,7 @@ architecture behav of dnn is
         ap_ready : OUT STD_LOGIC;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
-        fc_cin_V_dout : IN STD_LOGIC_VECTOR (511 downto 0);
+        fc_cin_V_dout : IN STD_LOGIC_VECTOR (31 downto 0);
         fc_cin_V_empty_n : IN STD_LOGIC;
         fc_cin_V_read : OUT STD_LOGIC;
         fifo_fc_cin_local_out_din : OUT STD_LOGIC_VECTOR (255 downto 0);
@@ -5481,7 +5481,7 @@ architecture behav of dnn is
         ap_ready : OUT STD_LOGIC;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
-        fc_w_V_dout : IN STD_LOGIC_VECTOR (511 downto 0);
+        fc_w_V_dout : IN STD_LOGIC_VECTOR (31 downto 0);
         fc_w_V_empty_n : IN STD_LOGIC;
         fc_w_V_read : OUT STD_LOGIC;
         fifo_fc_w_local_out_din : OUT STD_LOGIC_VECTOR (255 downto 0);
@@ -8079,7 +8079,7 @@ architecture behav of dnn is
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        fc_cout_V_din : OUT STD_LOGIC_VECTOR (511 downto 0);
+        fc_cout_V_din : OUT STD_LOGIC_VECTOR (31 downto 0);
         fc_cout_V_full_n : IN STD_LOGIC;
         fc_cout_V_write : OUT STD_LOGIC;
         fifo_fc_cout_1_local_in_dout : IN STD_LOGIC_VECTOR (127 downto 0);

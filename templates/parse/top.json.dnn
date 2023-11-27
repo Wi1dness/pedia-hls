@@ -1,19 +1,19 @@
 {
     "top": "dnn",
     "parallelism": 1,
-    "start_trigger": 4096,
+    "start_trigger": 65536,
     "innerRB": false,
     "portnum": 3,
     "ports": [
         {
             "name": "fc_cin",
-            "bitwidth": 512,
-            "depth": 4096,
+            "bitwidth": 32,
+            "depth": 65536,
             "lfsr_width": [
                 16
             ],
             "buffer_depth": [
-                4096
+                65536
             ],
             "protocol": "stream",
             "is_input": true,
@@ -21,13 +21,13 @@
         },
         {
             "name": "fc_w",
-            "bitwidth": 512,
-            "depth": 128,
+            "bitwidth": 32,
+            "depth": 2048,
             "lfsr_width": [
                 16
             ],
             "buffer_depth": [
-                128
+                2048
             ],
             "protocol": "stream",
             "is_input": true,
@@ -35,13 +35,13 @@
         },
         {
             "name": "fc_cout",
-            "bitwidth": 512,
-            "depth": 16,
+            "bitwidth": 32,
+            "depth": 256,
             "lfsr_width": [
                 16
             ],
             "buffer_depth": [
-                16
+                256
             ],
             "protocol": "stream",
             "is_input": false,

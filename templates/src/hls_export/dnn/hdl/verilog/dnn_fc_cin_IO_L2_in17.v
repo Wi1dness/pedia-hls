@@ -87,8 +87,8 @@ wire    ap_CS_fsm_state2;
 wire   [0:0] icmp_ln890_13_fu_162_p2;
 wire   [0:0] icmp_ln89033_fu_168_p2;
 reg   [0:0] icmp_ln89033_reg_263;
-wire   [3:0] select_ln63_fu_198_p3;
-reg   [3:0] select_ln63_reg_268;
+wire   [3:0] select_ln64_fu_198_p3;
+reg   [3:0] select_ln64_reg_268;
 wire   [0:0] icmp_ln870_fu_206_p2;
 wire   [5:0] add_ln890_4_fu_212_p2;
 reg    ap_enable_reg_pp0_iter0;
@@ -115,10 +115,10 @@ reg   [4:0] indvar_flatten15_reg_111;
 reg   [3:0] c2_V_4_reg_123;
 reg    ap_block_pp0_stage0_01001;
 reg    ap_block_pp1_stage0_01001;
-wire   [0:0] icmp_ln66_fu_180_p2;
-wire   [0:0] xor_ln62_fu_174_p2;
-wire   [0:0] and_ln62_fu_186_p2;
-wire   [0:0] or_ln63_fu_192_p2;
+wire   [0:0] icmp_ln67_fu_180_p2;
+wire   [0:0] xor_ln63_fu_174_p2;
+wire   [0:0] and_ln63_fu_186_p2;
+wire   [0:0] or_ln64_fu_192_p2;
 wire   [4:0] add_ln890_5_fu_229_p2;
 reg   [4:0] ap_NS_fsm;
 reg    ap_idle_pp0;
@@ -271,7 +271,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b1 == ap_CS_fsm_state2) & (icmp_ln890_13_fu_162_p2 == 1'd0))) begin
         icmp_ln89033_reg_263 <= icmp_ln89033_fu_168_p2;
-        select_ln63_reg_268 <= select_ln63_fu_198_p3;
+        select_ln64_reg_268 <= select_ln64_fu_198_p3;
     end
 end
 
@@ -460,7 +460,7 @@ assign add_ln890_6_fu_156_p2 = (indvar_flatten27_reg_100 + 7'd1);
 
 assign add_ln890_fu_242_p2 = (indvar_flatten_reg_145 + 6'd1);
 
-assign and_ln62_fu_186_p2 = (xor_ln62_fu_174_p2 & icmp_ln66_fu_180_p2);
+assign and_ln63_fu_186_p2 = (xor_ln63_fu_174_p2 & icmp_ln67_fu_180_p2);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd2];
 
@@ -522,15 +522,15 @@ assign ap_enable_pp1 = (ap_idle_pp1 ^ 1'b1);
 
 assign ap_ready = internal_ap_ready;
 
-assign c2_V_fu_224_p2 = (select_ln63_reg_268 + 4'd1);
+assign c2_V_fu_224_p2 = (select_ln64_reg_268 + 4'd1);
 
 assign fifo_fc_cin_local_out_din = fifo_fc_cin_in_dout;
 
 assign fifo_fc_cin_out_din = fifo_fc_cin_in_dout;
 
-assign icmp_ln66_fu_180_p2 = ((c2_V_4_reg_123 == 4'd8) ? 1'b1 : 1'b0);
+assign icmp_ln67_fu_180_p2 = ((c2_V_4_reg_123 == 4'd8) ? 1'b1 : 1'b0);
 
-assign icmp_ln870_fu_206_p2 = ((select_ln63_fu_198_p3 == 4'd5) ? 1'b1 : 1'b0);
+assign icmp_ln870_fu_206_p2 = ((select_ln64_fu_198_p3 == 4'd5) ? 1'b1 : 1'b0);
 
 assign icmp_ln89033_fu_168_p2 = ((indvar_flatten15_reg_111 == 5'd12) ? 1'b1 : 1'b0);
 
@@ -540,14 +540,14 @@ assign icmp_ln890_14_fu_248_p2 = ((indvar_flatten_reg_145 == 6'd32) ? 1'b1 : 1'b
 
 assign icmp_ln890_15_fu_218_p2 = ((indvar_flatten7_reg_134 == 6'd32) ? 1'b1 : 1'b0);
 
-assign or_ln63_fu_192_p2 = (icmp_ln89033_fu_168_p2 | and_ln62_fu_186_p2);
+assign or_ln64_fu_192_p2 = (icmp_ln89033_fu_168_p2 | and_ln63_fu_186_p2);
 
-assign select_ln63_fu_198_p3 = ((or_ln63_fu_192_p2[0:0] == 1'b1) ? 4'd5 : c2_V_4_reg_123);
+assign select_ln64_fu_198_p3 = ((or_ln64_fu_192_p2[0:0] == 1'b1) ? 4'd5 : c2_V_4_reg_123);
 
 assign select_ln890_fu_235_p3 = ((icmp_ln89033_reg_263[0:0] == 1'b1) ? 5'd1 : add_ln890_5_fu_229_p2);
 
 assign start_out = real_start;
 
-assign xor_ln62_fu_174_p2 = (icmp_ln89033_fu_168_p2 ^ 1'd1);
+assign xor_ln63_fu_174_p2 = (icmp_ln89033_fu_168_p2 ^ 1'd1);
 
 endmodule //dnn_fc_cin_IO_L2_in17
