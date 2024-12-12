@@ -7,11 +7,12 @@ module lfsr_outer # (
 ) (
   input  clk,
   input  reset,
+  input  max_stall,
   input  start,
   input  param_valid,
   output reg param_ready,
   input  [LFSR_LENGTH+ID_WIDTH-1:0] param_data,
-  output reg block
+  output block
 );
   // tap coefs for lfsr lengthing from 32 downto 1
   localparam [32*32:1] COEFS = {              // len: taps
@@ -57,6 +58,8 @@ module lfsr_outer # (
 
   reg seed_threshold_flag;
 
+  reg block_r;
+
   always @(*) begin : seq_next_gen
     integer i;
     for (i=2; i<=LFSR_LENGTH; i=i+1) begin
@@ -90,10 +93,12 @@ module lfsr_outer # (
 
   always @(posedge clk) begin
     if (start)
-      block <= (seq_curr < threshold);
+      block_r <= (seq_curr < threshold);
 
     if (reset)
-      block <= 0;
+      block_r <= 0;
   end
+
+  assign block = block_r & ~max_stall;
 
 endmodule

@@ -1,6 +1,9 @@
 {
     "top": "ttmc",
     "parallelism": 1,
+    "max_stall_cycle": [
+        2147483647
+    ],
     "start_trigger": 49920,
     "innerRB": false,
     "portnum": 4,

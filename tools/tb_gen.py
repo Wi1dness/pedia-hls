@@ -69,6 +69,8 @@ instTemplate = {
 
         "{}\n"
 
+        "  .stalling     (stalling  ),\n"
+        "  .max_stall    (max_stall ),\n"
         "  .test_start   (test_start)\n"
         ");\n"
     ),
@@ -128,6 +130,8 @@ instTemplate = {
         "  .clk          (clk),\n"
         "  .reset        (rst),\n\n"
 
+        "  .stalling     ({{name}}_stalling[{index}]),\n"
+        "  .max_stall    (max_stall[{index}]),\n"
         "  .start        (test_start),\n\n"
 
         "  .param_valid  ({{name}}_param_valid[{index}]),\n"
@@ -524,6 +528,8 @@ def emitVTop(top, topConfig, prjConfig, outputdir):
             "wire [{parallelism}-1:0] {name}_o_valid;\n"
             "wire [{parallelism}-1:0] {name}_o_ready;\n"
             "wire [{bitwidth}-1:0] {name}_o_data [{parallelism}-1:0];\n"
+
+            "wire [{parallelism}-1:0] {name}_stalling;\n"
         ),
         'bram': (
             "wire [{parallelism}-1:0] {name}_pec_valid;\n"
@@ -575,6 +581,8 @@ def emitVTop(top, topConfig, prjConfig, outputdir):
         "wire test_start;\n"
         "wire pec_start;\n"
         "wire done;\n"
+        "wire [{parallelism}-1:0] stalling;\n"
+        "wire [{parallelism}-1:0] max_stall;\n"
         "reg  [{parallelism}-1:0] input_end;\n"
         "reg  [{parallelism}-1:0] output_end;\n"
         "wire [{parallelism}-1:0] check_end;\n"
@@ -651,11 +659,18 @@ def emitVTop(top, topConfig, prjConfig, outputdir):
         ]) for index in reversed(range(parallelism))
     ]
     port_error_expr = ', '.join(port_error_expr) if port_error_expr[0] != "" else "PARALLELISM{1'b0}"
+    stalling_expr = [
+        ' & '.join([
+            "{name}_stalling[{index}]".format(index=index, **port) for port in topConfig['ports'] if not port['protocol'] == "bram"
+        ]) for index in reversed(range(parallelism))
+    ]
+    stalling_expr = ', '.join(stalling_expr) if stalling_expr[0] != "" else "PARALLELISM{1'b0}"
 
     VTopConfig['logic'] += logic_fmt[topConfig['return']['protocol']].format(**topConfig)
     VTopConfig['logic'] += (
         f"assign check_end = {{{check_end_expr}}};\n"
         f"assign port_error = {{{port_error_expr}}};\n"
+        f"assign stalling = {{{stalling_expr}}};\n"
     )
     # tieUnused = [
     #     (
@@ -843,7 +858,7 @@ def emitDispatcher(topConfig, prjConfig, outputdir):
             "    if (rst) begin\n"
             "      {name}_tv_cnt <= {is_input:x} ? {depth} : 0;\n"
             "      {name}_pec_cnt <= {is_output:x} ? {depth} : 0;\n"
-            "     end\n"
+            "    end\n"
             "  end\n\n"
             "  always @(posedge clk) begin\n"
             "    {name}_tv_ready_r <= &{name}_tv_ready;\n"
@@ -889,6 +904,33 @@ def emitDispatcher(topConfig, prjConfig, outputdir):
         dispatcherConfig['def']   += def_fmt[port['protocol']].format(depth_bits=port['depth'].bit_length(), **port)
         dispatcherConfig['logic'] += logic_fmt[port['protocol']].format(index=i, **port, **topConfig)
         dispatcherConfig['inst']  += instTemplate['pipe_in_dispatcher'].format(index=i, **port)
+
+    for index in range(topConfig['parallelism']):
+        dispatcherConfig['def'] += f"  reg [32-1:0] max_stall_cnt{index};\n"
+        dispatcherConfig['logic'] += (
+            "  always @(posedge clk) begin\n"
+            "    if (stalling[{index}]) begin\n"
+            "      max_stall_cnt{index} <= max_stall_cnt{index} + 1;\n"
+            "    end else begin\n"
+            "      max_stall_cnt{index} <= 0;\n"
+            "    end\n"
+            "    if (rst) begin\n"
+            "      max_stall_cnt{index} <= 0;\n"
+            "    end\n"
+            "  end\n\n"
+        ).format(index=index)
+
+    dispatcherConfig['logic'] += "  always @(posedge clk) begin\n"
+    for index in range(topConfig['parallelism']):
+        dispatcherConfig['logic'] += (
+            "    max_stall[{index}] <= (max_stall_cnt{index} >= {{max_stall_cycle[{index}]}});\n"
+        ).format(index=index).format(**topConfig)
+    dispatcherConfig['logic'] += (
+            "    if (rst) begin\n"
+            "      max_stall <= 0;\n"
+            "    end\n"
+            "  end\n\n"
+    )
 
     with open(outputdir+"./src/hdl_components/dispatcher.v", mode="r+") as f:
         text = f.read()
@@ -944,6 +986,7 @@ def getTopConfig(top, outputdir):
         port['buffer_depth'] = padList(port['buffer_depth'], topConfig['parallelism'], port['buffer_depth'][0])
         port['lfsr_width'] = padList(port['lfsr_width'], topConfig['parallelism'], port['lfsr_width'][0])
 
+    topConfig['max_stall_cycle'] = padList(topConfig['max_stall_cycle'], topConfig['parallelism'], topConfig['max_stall_cycle'][0])
     topConfig['streamlen'] = stream_maxlen
     topConfig['bramlen'] = bram_maxlen
     topConfig['peclen'] = pec_maxlen

@@ -9,6 +9,8 @@ module rb_outer # (
   input clk,
   input reset,
 
+  output stalling,
+  input max_stall,
   input start,
 
   input  param_valid,
@@ -35,6 +37,7 @@ module rb_outer # (
   ) lfsr_inst (
     .clk            (clk            ),
     .reset          (reset          ),
+    .max_stall      (max_stall      ),
     .start          (start          ),
     .param_valid    (param_valid    ),
     .param_ready    (param_ready    ),
@@ -57,5 +60,7 @@ module rb_outer # (
     .o_ready        (o_ready        ),
     .o_data         (o_data         )
   );
+
+  assign stalling = block;
 
 endmodule

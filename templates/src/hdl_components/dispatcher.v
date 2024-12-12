@@ -6,7 +6,8 @@ module dispatcher # (
   parameter AXI_STRB_WIDTH = AXI_DATA_WIDTH/8,
   parameter AXI_ID_WIDTH   = {id_width},
   parameter AXI_USER_WIDTH = {user_width},
-  parameter AXI_RESP_WIDTH = {resp_width}
+  parameter AXI_RESP_WIDTH = {resp_width},
+  parameter PARALLELISM    = {parallelism}
 ) (
   input clk,
   input rst,
@@ -62,6 +63,8 @@ module dispatcher # (
   input  [AXI_RESP_WIDTH-1:0] bresp,
 
 {port}
+  input  [PARALLELISM-1:0] stalling,
+  output reg [PARALLELISM-1:0] max_stall,
   output test_start
 );
 
@@ -71,7 +74,6 @@ module dispatcher # (
   localparam TRANSFER_CNT_WIDTH = $clog2(TRANSFER_CNT_MAX);
   localparam NUM_PORT = {portnum};
   localparam START_TRIGGER = {start_trigger};
-  localparam PARALLELISM = {parallelism};
   localparam STREAM_LEN = {streamlen};
   localparam STREAM_LEN_WIDTH = $clog2(STREAM_LEN);
   localparam PARAM_LEN = STREAM_LEN ? (2 * PARALLELISM) : 0;

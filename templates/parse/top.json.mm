@@ -1,6 +1,9 @@
 {
     "top": "mm",
     "parallelism": 1,
+    "max_stall_cycle": [
+        2147483647
+    ],
     "start_trigger": 3456,
     "innerRB": false,
     "portnum": 3,
