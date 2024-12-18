@@ -341,7 +341,7 @@ def getRBParam(topConfig):
 
 def getTestVec(topConfig, outputdir):
     if not topConfig['return']['void']:
-        fname = outputdir + "./src/misc/output_end.dat"
+        fname = outputdir + "/./src/misc/output_end.dat"
         with open(fname, "r") as f:
                 line = f.readline()
                 while line:
@@ -353,7 +353,7 @@ def getTestVec(topConfig, outputdir):
         port['tvin'] = []
         port['tvout'] = []
         if port['is_input']:
-            fname = outputdir + "./src/misc/input_" + port['name'] + ".dat"
+            fname = outputdir + "/./src/misc/input_" + port['name'] + ".dat"
             with open(fname, "r") as f:
                 line = f.readline()
                 while line:
@@ -361,7 +361,7 @@ def getTestVec(topConfig, outputdir):
                         port['tvin'].append(int(line, 16))
                     line = f.readline()
         if port['is_output']:
-            fname = outputdir + "./src/misc/output_" + port['name'] + ".dat"
+            fname = outputdir + "/./src/misc/output_" + port['name'] + ".dat"
             with open(fname, "r") as f:
                 line = f.readline()
                 while line:
@@ -432,7 +432,7 @@ def dumpDDRInitFile(topConfig, prjConfig, outputdir):
                 ddr.append("{:08x}".format((single_transfer_data >> (32 * j)) & word_mask))
 
     topConfig['space'] = space
-    with open (outputdir+"./src/misc/ddr.tv", mode="w") as f:
+    with open (outputdir+"/./src/misc/ddr.tv", mode="w") as f:
         f.write('\n'.join(ddr))
 
 def funcSub(matchobj):
@@ -475,7 +475,7 @@ def SubstituteHLSTop(top, topConfig, outputdir):
         name_sub = r'rb_inner_\1'
         inst_pattern = r'(rb\w+?): entity work\.transpFifo\(arch\) generic map \((\d+)\D(\d+)\D(\d+)\D(\d+)\D\d+\)[\r\n\t]+port map \([\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+),[\r\n\t]+.+=> (\w+)[\r\n\t]+\);'
 
-        fname = outputdir+"./src/hls_export/"+top
+        fname = outputdir+"/./src/hls_export/"+top
         suffix = ".v" if os.path.exists(fname+".v") else ".vhd" if os.path.exists(fname+".vhd") else "_new.vhd" 
         with open(fname+suffix, "r+") as f:
             original_text = f.read()
@@ -499,7 +499,7 @@ def emitSimTop(top, topConfig, outputdir):
             "wire sigend = sim_top.dut.top_i.{top}_top_0.inst.{top}_inst_0.end_valid & sim_top.dut.top_i.{top}_top_0.inst.{top}_inst_0.end_ready;\n"
         )
     }
-    with open(outputdir+"./src/sim/simTop.sv", mode="r+") as f:
+    with open(outputdir+"/./src/sim/simTop.sv", mode="r+") as f:
         text = f.read()
         text = text.format(top, breakdown=breakdown_fmt[topConfig['return']['protocol']].format(top=top), **topConfig)
         f.seek(0, 0)
@@ -782,13 +782,13 @@ def emitVTop(top, topConfig, prjConfig, outputdir):
         VTopConfig['inst'] += HLSInst
 
     # Generate Module Top
-    with open(outputdir+"./src/hdl_components/top.v", mode="r+") as f:
+    with open(outputdir+"/./src/hdl_components/top.v", mode="r+") as f:
         text = f.read()
         f.seek(0, 0)
         f.truncate(0)
         text = text.format(top=top, parallelism=parallelism, **VTopConfig, **prjConfig)
         f.write(text)
-    shutil.move(outputdir+"./src/hdl_components/top.v", outputdir+"./src/hdl_components/top.v")
+    shutil.move(outputdir+"/./src/hdl_components/top.v", outputdir+"/./src/hdl_components/top.v")
 
 def emitDispatcher(topConfig, prjConfig, outputdir):
     bus = prjConfig['M_AXI']
@@ -932,7 +932,7 @@ def emitDispatcher(topConfig, prjConfig, outputdir):
             "  end\n\n"
     )
 
-    with open(outputdir+"./src/hdl_components/dispatcher.v", mode="r+") as f:
+    with open(outputdir+"/./src/hdl_components/dispatcher.v", mode="r+") as f:
         text = f.read()
         text = text.format(transfer_cnt=transfer_cnt, **topConfig, **bus, **dispatcherConfig)
         f.seek(0, 0)
@@ -965,7 +965,7 @@ def getPortMapping(topConfig):
 def getTopConfig(top, outputdir):
     # Parse output from HLS pass
 
-    file = outputdir + "./parse/top.json"
+    file = outputdir + "/./parse/top.json"
     with open(file, "r") as f:
         topConfig = json.load(f)
  
@@ -1005,13 +1005,13 @@ def genPediaPrj(top, rootdir, outputdir):
 
     random.seed(0)
     if not os.path.exists(outputdir):
-        os.mkdir(outputdir)
+        os.makedirs(outputdir)
 
     # Get HLS DUT Config
-    if not os.path.exists(outputdir+"./parse/"):
-        os.mkdir(outputdir+"./parse/")
+    if not os.path.exists(outputdir+"/./parse/"):
+        os.makedirs(outputdir+"/./parse/")
     if isBenchmark:
-        shutil.copy(rootdir+"./templates/parse/top.json."+top, outputdir+"./parse/top.json")
+        shutil.copy(rootdir+"/./templates/parse/top.json."+top, outputdir+"/./parse/top.json")
     topConfig = getTopConfig(top, outputdir)
 
     # Set Project Config
@@ -1038,34 +1038,34 @@ def genPediaPrj(top, rootdir, outputdir):
 }
 
     # Copy HLS Sources
-    if os.path.exists(outputdir+"./src/hls_export"):
-        shutil.rmtree(outputdir+"./src/hls_export")
+    if os.path.exists(outputdir+"/./src/hls_export"):
+        shutil.rmtree(outputdir+"/./src/hls_export")
     if isBenchmark:
         if isArchive:
-            shutil.copytree(rootdir+"./templates/src/hls_export/"+top, outputdir+"./src/hls_export/"+top, dirs_exist_ok=True)
+            shutil.copytree(rootdir+"/./templates/src/hls_export/"+top, outputdir+"/./src/hls_export/"+top, dirs_exist_ok=True)
         else:
-            shutil.copytree(rootdir+"./templates/src/hls_export/"+top, outputdir+"./src/hls_export", dirs_exist_ok=True)
+            shutil.copytree(rootdir+"/./templates/src/hls_export/"+top, outputdir+"/./src/hls_export", dirs_exist_ok=True)
     SubstituteHLSTop(top, topConfig, outputdir)
 
     # Copy Pedia Components
-    src = rootdir + "./templates/src/hdl_components/"
-    dst = outputdir + "./src/hdl_components/"
+    src = rootdir + "/./templates/src/hdl_components/"
+    dst = outputdir + "/./src/hdl_components/"
     if not os.path.exists(src):
         raise RuntimeError("Make sure PEDIA_ROOT is set properly!")
     if not os.path.exists(dst):
         os.makedirs(dst)
     shutil.copytree(src, dst, dirs_exist_ok=True)
-    src = rootdir + "./templates/src/sim/"
-    dst = outputdir + "./src/sim/"
+    src = rootdir + "/./templates/src/sim/"
+    dst = outputdir + "/./src/sim/"
     if not os.path.exists(dst):
         os.makedirs(dst)
     shutil.copytree(src, dst, dirs_exist_ok=True)
 
     # Process Test Vecs
-    if os.path.exists(outputdir+"./src/misc"):
-        shutil.rmtree(outputdir+"./src/misc")
+    if os.path.exists(outputdir+"/./src/misc"):
+        shutil.rmtree(outputdir+"/./src/misc")
     if isBenchmark:
-        shutil.copytree(rootdir+"./templates/src/misc/"+top, outputdir+"./src/misc", dirs_exist_ok=True)
+        shutil.copytree(rootdir+"/./templates/src/misc/"+top, outputdir+"/./src/misc", dirs_exist_ok=True)
     dumpDDRInitFile(topConfig, prjConfig, outputdir)
 
     # Generate Pedia Components
@@ -1075,19 +1075,19 @@ def genPediaPrj(top, rootdir, outputdir):
 
     # Generate Pedia Project
     text = ""
-    with open(rootdir + "./templates/src/bd/bd.tcl", mode="r") as f:
+    with open(rootdir + "/./templates/src/bd/bd.tcl", mode="r") as f:
         text = f.read().format(**topConfig, **prjConfig)
-    if not os.path.exists(outputdir+"./src/bd"):
-        os.mkdir(outputdir+"./src/bd")
-    with open(outputdir + "./src/bd/bd.tcl", mode="w") as f:
+    if not os.path.exists(outputdir+"/./src/bd"):
+        os.makedirs(outputdir+"/./src/bd")
+    with open(outputdir + "/./src/bd/bd.tcl", mode="w") as f:
         f.write(text)
 
     prjScript = ["Makefile", "prjconfig.tcl", "prjbuild.tcl", "prjstats.tcl"]
-    src = rootdir + "./templates/prj/"
-    dst = outputdir + "./prj/"
+    src = rootdir + "/./templates/prj/"
+    dst = outputdir + "/./prj/"
     if os.path.exists(dst):
         shutil.rmtree(dst)
-    os.mkdir(dst)
+    os.makedirs(dst)
     for file in prjScript:
         with open(src+file, mode="r") as f:
             text = f.read().format(**topConfig, **prjConfig)

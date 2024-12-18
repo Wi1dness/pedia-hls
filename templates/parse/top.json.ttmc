@@ -4,7 +4,7 @@
     "max_stall_cycle": [
         2147483647
     ],
-    "start_trigger": 49920,
+    "start_trigger": 8320,
     "innerRB": false,
     "portnum": 4,
     "ports": [
